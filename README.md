@@ -1,6 +1,6 @@
 <div align="center">
   <img src="assets/bentokit-icon.png" width="112" height="112" alt="BentoKit">
-  <h1>BentoKit</h1>
+  <h1>BentoKit, by <a href="https://getdroppy.app">Droppy for Mac</a></h1>
   <p>Apple-grade 20x12 Bento grids, native Liquid Glass, Icon Composer icons, and photorealistic hardware bezels for macOS apps and AI coding agents.</p>
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1219ED?style=flat-square" alt="MIT License"></a>
