@@ -1,8 +1,8 @@
 # Compiled native macOS Swift binaries (built locally via ./apple-bento/tools/compile.sh)
 apple-bento/bin/
 
-# Local brand config (keep brand.example.json committed; customize brand.json locally)
-brand.json
+# Local root brand config (keep brand.example.json and examples/*/brand.json committed)
+/brand.json
 
 # Scratch / build outputs
 .bento-work/

@@ -107,7 +107,7 @@ Supported `peek` values: `"bottom"`, `"top"`, `"left"`, `"right"`, `"bottom-righ
 
 Tip: Always set `peek_cut` (or `peek_cut_x` / `peek_cut_y` on corner peeks) so the cut falls cleanly in a natural gap between rows or below the focal area, never mid-line through text.
 
-**Hardware & Tilted UI Edge-Peek Rule:** Never shrink photorealistic hardware bezels (`tools/bezel.py`: MacBook Pro, MacBook Neo, Studio Display XDR, iMac, iPhone) or `tilt3d` angled cards into small centered thumbnails floating in whitespace. Render them **larger and bolder** (`--width 1800` for laptops/displays) and let them peek cleanly out of a corner or edge (`peek: "bottom-right"` for MacBooks/Studio Displays with the label cleanly above, `peek: "top"` center-top for tall cards like Floating Player with the label centered below, or `peek: "bottom"` for iPhone over sonic arcs).
+**Hardware & Tilted UI Edge-Peek Rule:** Always feed edge-to-edge screenshots into `tools/bezel.py` (never padded inside a dark frame that thickens the bezel). Never shrink photorealistic hardware bezels (MacBook Pro, MacBook Neo, Studio Display XDR, iMac, iPhone) or `tilt3d` angled cards into small centered thumbnails floating in whitespace. Render them **larger and bolder** (`--width 1800` for laptops/displays) and let them peek cleanly out of a corner or edge: `peek: "bottom-right"` for MacBooks/Studio Displays with the label cleanly above, `peek: "top"` center-top for tall cards (Floating Player) or 3D fan stacks with the label centered below, `peek: "top-right"` for tilted 3D cards bleeding off **BOTH** top and right edges (setting `peek_cut_x` / `peek_cut_y` past `tilt3d`'s transparent shadow pad), or `peek: "bottom"` for iPhone over sonic arcs and full-width hardware duos.
 
 ---
 
@@ -203,9 +203,9 @@ Built-in deterministic curved translucent studio backdrops: `aurora`, `cobalt`, 
 
 ### Liquid Glass Hero Wordmark (`tools/hero.sh`)
 ```bash
-./apple-bento/tools/hero.sh work/hero.png 1488 672 "Lumina 2" glass-refractive assets/wallpaper-hero.png
+./apple-bento/tools/hero.sh work/hero.png 1488 672 "Lumina 2" glass-milky assets/wallpaper-hero.png
 ```
-Always inspect `work/hero-proof.png` (400% optical rim refraction side-by-side confirming the wallpaper curves visibly refract through the glass letters).
+Uses single-pass `.glassEffect(.regular)` pure white `0.55` (`stack=1`, `shadow=0`) for smooth frosted Apple WWDC25 glass with zero `.clear` caustic creases. Always inspect `work/hero-proof.png` (400% rim refraction side-by-side).
 
 ### Liquid Glass SF Symbol Strip (`bin/glyph --row`)
 ```bash

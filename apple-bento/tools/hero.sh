@@ -11,12 +11,11 @@
 #   <out>.json           placed geometry (ink box, cap middle, font), wall source, and recipe metadata
 #
 # Recipes:
-#   glass-refractive (DEFAULT) single-pass true optical macOS 27 Liquid Glass (.clear, tint 0.58, shadow 0, stack 1)
-#   glass-clear      single-pass translucent optical .clear glass (tint 0.46, shadow 0, stack 1)
-#   glass-dark       dark appearance optical .clear glass (tint 0.58, shadow 0, stack 1)
-#   glass-milky      single-pass frosted .regular glass tinted pure white 0.52 (shadow 0, stack 1)
+#   glass-milky      (DEFAULT) single-pass Apple WWDC25 Liquid Glass (.regular, pure white tint 0.55, shadow 0, stack 1)
+#   glass-refractive alias for glass-milky (smooth .regular white 0.55, zero chiseled .clear caustic creases)
+#   glass-dark       dark appearance .regular glass (pure white tint 0.55, shadow 0, stack 1)
 #   aurora | cobalt | ocean | dusk | sky | indigo | ember | forest | obsidian | graphite
-#                    renders a procedural wall with bin/backdrop in that palette + true optical Liquid Glass
+#                    renders a procedural wall with bin/backdrop in that palette + Apple WWDC25 Liquid Glass
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -105,25 +104,17 @@ WALL_ARGS=()
 WALL_IMG=""
 
 case "$RECIPE" in
-  glass-refractive|refractive|glass-liquid)
+  glass-milky|milky|glass-refractive|refractive|glass-liquid|glass-clear|clear)
     WALL_ARGS=(aurora band=0.22 rim=0.65)
-    GLASS_ARGS=("$WEIGHT" clear 0 0.58 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49)
-    ;;
-  glass-clear|clear)
-    WALL_ARGS=(aurora band=0.22 rim=0.65)
-    GLASS_ARGS=("$WEIGHT" clear 0 0.46 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49)
+    GLASS_ARGS=("$WEIGHT" regular 0 0.55 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49)
     ;;
   glass-dark|dark)
     WALL_ARGS=(aurora band=0.22 rim=0.65 behind=0.8)
-    GLASS_ARGS=("$WEIGHT" clear 0 0.58 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49 --scheme dark)
-    ;;
-  glass-milky|milky)
-    WALL_ARGS=(aurora band=0.22 rim=0.65)
-    GLASS_ARGS=("$WEIGHT" regular 0 0.52 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49)
+    GLASS_ARGS=("$WEIGHT" regular 0 0.55 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49 --scheme dark)
     ;;
   aurora|cobalt|ocean|teal|dusk|sky|indigo|ember|forest|obsidian|graphite)
     WALL_ARGS=("$RECIPE")
-    GLASS_ARGS=("$WEIGHT" clear 0 0.58 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49)
+    GLASS_ARGS=("$WEIGHT" regular 0 0.55 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49)
     ;;
   *)
     echo "hero.sh: unknown recipe $RECIPE" >&2

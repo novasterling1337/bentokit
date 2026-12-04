@@ -1,0 +1,44 @@
+{
+  "name": "Kora",
+  "hero_word": "Kora 3",
+  "version": "3.1.0",
+  "channel": "Studio",
+  "tagline": "Spatial modular synthesis for Mac",
+  "social_handle": "@koraaudio",
+  "colors": {
+    "primary": "#10B981",
+    "secondary": "#F59E0B",
+    "accent_gradient": [
+      "#047857",
+      "#10B981",
+      "#F59E0B"
+    ],
+    "field": "#E9E9E9",
+    "surface_light": "#FFFFFF",
+    "surface_dark": "#0C1110",
+    "ink_light": "#1D1D1F",
+    "ink_dark": "#FFFFFF"
+  },
+  "typography": {
+    "display": "SF Pro",
+    "label_weight": "medium",
+    "hero_weight": "semibold"
+  },
+  "assets": {
+    "icon": "assets/app-icon.png",
+    "hero_wallpaper": "assets/wallpaper-hero.png",
+    "hero_focus_y": 0.5,
+    "hero_recipe": "glass-milky",
+    "accent_wallpapers": {
+      "ember": "assets/wallpaper-ember.png"
+    }
+  },
+  "proper_nouns": [
+    "Kora",
+    "Audio Units",
+    "MIDI",
+    "Mac",
+    "iPad",
+    "iPhone"
+  ]
+}

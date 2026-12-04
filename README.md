@@ -21,7 +21,7 @@
 
 ### 1. [Droppy](https://getdroppy.app)
 
-Built in production for [Droppy](https://getdroppy.app) on the `macos` 20x12 template with Clear Sky Ultramarine wallpapers, real compiled SwiftUI UI renders, native optical `.glassEffect(.clear)` hero refraction, Apple Icon Composer icons, and a cutout-matched MacBook Pro ProLED bezel.
+Built in production for [Droppy](https://getdroppy.app) on the `macos` 20x12 template with Clear Sky Ultramarine wallpapers, real compiled SwiftUI UI renders, native `.glassEffect(.regular)` hero glass, Apple Icon Composer icons, and a cutout-matched MacBook Pro ProLED bezel.
 
 <a href="examples/droppy/droppy-bento.png">
   <img src="assets/droppy-bento-1600.png" alt="Droppy Release Bento" width="100%">
@@ -29,7 +29,7 @@ Built in production for [Droppy](https://getdroppy.app) on the `macos` 20x12 tem
 
 ### 2. Lumina 2 (Creative Studio)
 
-Runnable open-source example (`examples/lumina/`) on the `macos` template showcasing bespoke multi-layer Icon Composer studio icons, concentric ripples, dark pulse rings, a 3D-tilted color inspector, and Liquid Glass keycaps.
+Runnable open-source example (`examples/lumina/`) on the `watchos` 20x12 template showcasing bespoke multi-layer Icon Composer studio icons, concentric ripples, dark pulse rings, a 3D-tilted color inspector, and Liquid Glass keycaps.
 
 <a href="examples/lumina/lumina-bento.png">
   <img src="assets/lumina-bento-1600.png" alt="Lumina 2 Release Bento" width="100%">
@@ -55,7 +55,7 @@ One command slices a seamless `4800 x 1500` canvas into four `1200 x 1500` panel
 python3 apple-bento/tools/render_bento.py \
   --tiles examples/lumina/tiles.json \
   --brand examples/lumina/brand.json \
-  --template macos \
+  --template watchos \
   --carousel carousel-b \
   --carousel-dir examples/carousel \
   --out examples/lumina/lumina-bento.png
@@ -63,8 +63,8 @@ python3 apple-bento/tools/render_bento.py \
 
 ## What's Inside
 
-- **Six Apple 20x12 Bento templates and three 4-panel carousels**: `macos`, `ios`, `ipados`, `tvos`, `visionos`, `watchos` (`3840 x 2160` 16:9 and `3200 x 2000` 16:10) plus `carousel-a`, `carousel-b`, `carousel-c` (`4800 x 1500` -> four `1200 x 1500` panels).
-- **True optical macOS 27 Liquid Glass (`bin/glassword`, `bin/glyph`, `bin/keycaps`)**: offscreen Metal `CARenderer` captures of `.glassEffect(.clear)` hero wordmarks with automatic 400% rim refraction proofs, brand-gradient SF Symbol strips, and borderless shortcut keycaps.
+- **Six Apple 20x12 Bento templates and three 4-panel carousels**: `macos`, `ios`, `ipados`, `tvos`, `visionos`, `watchos` (`3840 x 2160` 16:9 and `3200 x 2000` 16:10, showcased above across `tvos`, `macos`, `watchos`, and `ios`) plus `carousel-a`, `carousel-b`, `carousel-c` (`4800 x 1500` -> four `1200 x 1500` panels).
+- **Native macOS 27 Liquid Glass (`bin/glassword`, `bin/glyph`, `bin/keycaps`)**: offscreen Metal `CARenderer` captures of smooth `.glassEffect(.regular)` hero wordmarks with automatic 400% rim refraction proofs, brand-gradient SF Symbol strips, and borderless shortcut keycaps.
 - **SOTA multi-layer Apple Icon Composer builder (`tools/make_icon.py`)**: authors overlapping vector SVG `.icon` bundles and renders them via Xcode's `ictool --platform macOS --design-generation 27` (`Default`, `Dark`, `ClearLight`, `ClearDark`).
 - **Nine bundled photorealistic hardware bezels (`apple-bento/bezels/` + `tools/bezel.py`)**: MacBook Pro 16" ProLED (with and without Camera Island), MacBook Pro 16" Notch, MacBook Neo Citrus, MacBook Air Midnight, Studio Display XDR (Silver and Dark), iMac 24", and iPhone Pro Natural Titanium, with fail-closed cutout matching (`proled`, `notch`, `notchless`, `dynamic-island`).
 - **Core Animation 3D tilted UI stages (`bin/tilt3d`)**: hardware-accelerated 3D perspective transforms (`left`, `right`, `hero-back`, `isometric`, `fan-stack`) with studio sheen and soft grounded shadows.
@@ -88,7 +88,7 @@ cp brand.example.json brand.json
 python3 apple-bento/tools/render_bento.py \
   --tiles examples/lumina/tiles.json \
   --brand examples/lumina/brand.json \
-  --template macos \
+  --template watchos \
   --out lumina-preview.png \
   --export-1600 \
   --review-dir review

@@ -47,7 +47,7 @@ def load_manifest():
 
 
 def composite_bezel(screen_path, out_png, bezel_name, screenshot_cutout=None,
-                    tilt='none', target_width=0, pad=24):
+                    tilt='none', target_width=0, pad=24, anchor='top'):
     bezels = load_manifest()
     if bezel_name not in bezels:
         raise SystemExit(f'bezel: unknown bezel "{bezel_name}". Available: {", ".join(sorted(bezels))}')
@@ -68,21 +68,28 @@ def composite_bezel(screen_path, out_png, bezel_name, screenshot_cutout=None,
     sx, sy, sw, sh = meta['screen_rect']
     radius = int(meta.get('corner_radius', 12))
 
-    # Aspect-fill screenshot into exact screen rect (anchored top-center so menu bar / notch / island aligns 1:1!)
-    scale = max(sw / scr.width, sh / scr.height)
+    # Bleed 3 px under the opaque bezel inner edge so corners never show even a 1 px hairline seam
+    bleed = 3
+    bx = max(0, sx - bleed)
+    by = max(0, sy - bleed)
+    bw = min(bezel_img.width - bx, sw + 2 * bleed)
+    bh = min(bezel_img.height - by, sh + 2 * bleed)
+
+    # Aspect-fill (cover) screenshot cleanly edge-to-edge into the screen opening
+    scale = max(bw / scr.width, bh / scr.height)
     dw = round(scr.width * scale)
     dh = round(scr.height * scale)
     scr_fit = scr.resize((dw, dh), Image.LANCZOS)
-    cx = (dw - sw) // 2
-    cy = 0  # ALWAYS anchor top edge so menu bar / notch / Dynamic Island sits pixel-exact!
-    scr_crop = scr_fit.crop((cx, cy, cx + sw, cy + sh))
+    cx = (dw - bw) // 2
+    cy = 0 if anchor == 'top' else (dh - bh) // 2
+    scr_crop = scr_fit.crop((cx, cy, cx + bw, cy + bh))
 
-    # Continuous rounded screen mask
-    smask = Image.new('L', (sw, sh), 0)
-    ImageDraw.Draw(smask).rounded_rectangle((0, 0, sw - 1, sh - 1), radius=radius, fill=255)
+    # Continuous rounded screen mask (slightly larger than cutout, cleanly masked by bezel overlay)
+    smask = Image.new('L', (bw, bh), 0)
+    ImageDraw.Draw(smask).rounded_rectangle((0, 0, bw - 1, bh - 1), radius=max(4, radius), fill=255)
 
     canvas = Image.new('RGBA', bezel_img.size, (0, 0, 0, 0))
-    canvas.paste(scr_crop, (sx, sy), smask)
+    canvas.paste(scr_crop, (bx, by), smask)
     # Composite photorealistic bezel hardware OVER the screen glass
     canvas = Image.alpha_composite(canvas, bezel_img)
 
@@ -138,13 +145,15 @@ def main():
                      help='Optional subtle 3D perspective tilt via bin/tilt3d')
     p_c.add_argument('--width', type=int, default=1800, help='Max output width before padding (never upscales)')
     p_c.add_argument('--pad', type=int, default=24, help='Outer transparent alpha=0 ring padding')
+    p_c.add_argument('--anchor', default='top', choices=['top', 'center'],
+                     help='Vertical crop anchor when aspect-filling screen (top keeps menu bar / notch aligned)')
 
     a = ap.parse_args()
     if a.cmd == 'list':
         for k, v in sorted(load_manifest().items()):
             print(f'{k:28s} cutout={v["cutout_type"]:14s} {v["size"][0]}x{v["size"][1]}  {v["label"]}')
     else:
-        composite_bezel(a.screen, a.out, a.bezel, a.screenshot_cutout or None, a.tilt, a.width, a.pad)
+        composite_bezel(a.screen, a.out, a.bezel, a.screenshot_cutout or None, a.tilt, a.width, a.pad, a.anchor)
 
 
 if __name__ == '__main__':

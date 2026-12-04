@@ -198,10 +198,10 @@
     ],
     "peek": "top-right",
     "label_pos": "bottom",
-    "peek_width_frac": 0.96,
-    "peek_height_frac": 1.12,
-    "peek_cut_x": 56,
-    "peek_cut_y": 36
+    "peek_width_frac": 1.18,
+    "peek_height_frac": 1.32,
+    "peek_cut_x": 135,
+    "peek_cut_y": 115
   },
   {
     "id": "patch-bay",

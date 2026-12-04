@@ -25,80 +25,8 @@
     ]
   },
   {
-    "id": "quick-palette",
-    "slot": "l2",
-    "label": "Quick Palette",
-    "kind": "render-peek",
-    "peek": "bottom",
-    "peek_cut": 180,
-    "sources": [
-      {
-        "image": "assets/ui-palette.png",
-        "render_scale": 3,
-        "native": true,
-        "min_text_pt": 14
-      }
-    ]
-  },
-  {
-    "id": "version",
-    "slot": "l3",
-    "label": "Lumina 2.4.0",
-    "sublabel": "Release",
-    "kind": "version-lockup",
-    "sources": [
-      {
-        "image": "assets/app-icon.png",
-        "min_text_pt": 0
-      }
-    ]
-  },
-  {
-    "id": "flow-timer",
-    "slot": "l4",
-    "label": "Flow Timer",
-    "kind": "icon",
-    "bg": {
-      "rings": {
-        "base": "#FFFFFF",
-        "color": "#F97316",
-        "center": [
-          0.5,
-          0.42
-        ],
-        "count": 7,
-        "spacing": 42,
-        "width": 16,
-        "opacity": 0.13,
-        "start": 95,
-        "falloff": 0.25
-      }
-    },
-    "sources": [
-      {
-        "image": "assets/icon-timer.png",
-        "min_text_pt": 0
-      }
-    ]
-  },
-  {
-    "id": "metal-toggle",
-    "slot": "l5",
-    "label": "Instant toggle controls",
-    "kind": "render-float",
-    "shadow": false,
-    "sources": [
-      {
-        "image": "assets/ui-toggle-pill.png",
-        "render_scale": 3,
-        "native": true,
-        "min_text_pt": 23
-      }
-    ]
-  },
-  {
     "id": "studio-tools",
-    "slot": "c1",
+    "slot": "l2",
     "label": "Six new studio tools",
     "kind": "icon-row",
     "sources": [
@@ -129,35 +57,21 @@
     ]
   },
   {
-    "id": "unified-search",
-    "slot": "c2",
-    "label": "Unified search bar",
-    "kind": "render-float",
-    "shadow": false,
+    "id": "version",
+    "slot": "l3",
+    "label": "Lumina 2.4.0",
+    "sublabel": "Release",
+    "kind": "version-lockup",
     "sources": [
       {
-        "image": "assets/ui-search-pill.png",
-        "render_scale": 3,
-        "native": true,
-        "min_text_pt": 18
-      }
-    ]
-  },
-  {
-    "id": "glass-actions",
-    "slot": "c3",
-    "label": "Liquid Glass actions",
-    "kind": "icon-row",
-    "sources": [
-      {
-        "image": "assets/glyph-row.png",
+        "image": "assets/app-icon.png",
         "min_text_pt": 0
       }
     ]
   },
   {
     "id": "ambient-audio",
-    "slot": "c4",
+    "slot": "l4",
     "label": "Ambient soundscapes",
     "kind": "wall-float",
     "bg": {
@@ -173,63 +87,13 @@
     ]
   },
   {
-    "id": "color-loupe",
-    "slot": "r1",
-    "label": "Color Loupe",
-    "kind": "render-float",
-    "shadow": false,
-    "bg": {
-      "pulse_rings": {
-        "base": "#0C0E14",
-        "color": "#3B82F6",
-        "center": [
-          0.5,
-          0.36
-        ],
-        "count": 5,
-        "spacing": 72,
-        "width": 24,
-        "opacity": 0.16,
-        "start": 96,
-        "glow": 0.22
-      }
-    },
-    "sources": [
-      {
-        "image": "assets/ui-color-loupe.png",
-        "render_scale": 3,
-        "native": true,
-        "min_text_pt": 14
-      }
-    ]
-  },
-  {
-    "id": "macbook-studio",
-    "slot": "r2",
-    "label": "Built for MacBook Pro",
-    "kind": "render-peek",
-    "shadow": false,
-    "sources": [
-      {
-        "image": "assets/device-macbook.png",
-        "min_text_pt": 0
-      }
-    ],
-    "peek": "bottom-right",
-    "label_pos": "top",
-    "peek_width_frac": 0.86,
-    "peek_height_frac": 1.48,
-    "peek_cut_x": 88,
-    "peek_cut_y": 148
-  },
-  {
     "id": "iphone-companion",
-    "slot": "r3",
+    "slot": "c1",
     "label": "iPhone companion",
     "kind": "render-peek",
     "peek": "bottom",
-    "peek_width_frac": 0.56,
-    "peek_cut": 250,
+    "peek_width_frac": 0.66,
+    "peek_cut": 210,
     "bg": {
       "sonic_arcs": {
         "base": "#FFFFFF",
@@ -255,26 +119,26 @@
   },
   {
     "id": "live-inspector",
-    "slot": "r4",
+    "slot": "c2",
     "label": "Live color inspector",
     "kind": "render-peek",
+    "peek": "top-right",
+    "label_pos": "bottom",
+    "peek_width_frac": 1.16,
+    "peek_height_frac": 1.32,
+    "peek_cut_x": 115,
+    "peek_cut_y": 112,
     "shadow": false,
     "sources": [
       {
         "image": "assets/ui-inspector-3d.png",
         "min_text_pt": 0
       }
-    ],
-    "peek": "top-right",
-    "label_pos": "bottom",
-    "peek_width_frac": 0.96,
-    "peek_height_frac": 1.15,
-    "peek_cut_x": 42,
-    "peek_cut_y": 32
+    ]
   },
   {
     "id": "keyboard-shortcuts",
-    "slot": "r5",
+    "slot": "c3",
     "label": "Keyboard shortcuts",
     "kind": "wall-float",
     "bg": {
@@ -285,6 +149,143 @@
       {
         "image": "assets/ui-shortcuts.png",
         "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "glass-actions",
+    "slot": "c4",
+    "label": "Liquid Glass actions",
+    "kind": "icon-row",
+    "sources": [
+      {
+        "image": "assets/glyph-row.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "unified-search",
+    "slot": "c5",
+    "label": "Unified search bar",
+    "kind": "render-float",
+    "shadow": false,
+    "sources": [
+      {
+        "image": "assets/ui-search-pill.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 18
+      }
+    ]
+  },
+  {
+    "id": "metal-toggle",
+    "slot": "c6",
+    "label": "Instant toggle controls",
+    "kind": "render-float",
+    "shadow": false,
+    "sources": [
+      {
+        "image": "assets/ui-toggle-pill.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 23
+      }
+    ]
+  },
+  {
+    "id": "flow-timer",
+    "slot": "r1",
+    "label": "Flow Timer",
+    "kind": "icon",
+    "bg": {
+      "rings": {
+        "base": "#FFFFFF",
+        "color": "#F97316",
+        "center": [
+          0.5,
+          0.42
+        ],
+        "count": 7,
+        "spacing": 38,
+        "width": 14,
+        "opacity": 0.13,
+        "start": 88,
+        "falloff": 0.25
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/icon-timer.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "macbook-studio",
+    "slot": "r2",
+    "label": "Built for MacBook Pro",
+    "kind": "render-peek",
+    "peek": "bottom-right",
+    "label_pos": "top",
+    "peek_width_frac": 0.96,
+    "peek_height_frac": 1.24,
+    "peek_cut_x": 76,
+    "peek_cut_y": 54,
+    "shadow": false,
+    "sources": [
+      {
+        "image": "assets/device-macbook.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "quick-palette",
+    "slot": "r3",
+    "label": "Quick Palette",
+    "kind": "render-peek",
+    "peek": "bottom",
+    "peek_width_frac": 0.92,
+    "peek_cut": 118,
+    "sources": [
+      {
+        "image": "assets/ui-palette.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 14
+      }
+    ]
+  },
+  {
+    "id": "color-loupe",
+    "slot": "r4",
+    "label": "Color Loupe",
+    "kind": "render-float",
+    "shadow": false,
+    "bg": {
+      "pulse_rings": {
+        "base": "#0C0E14",
+        "color": "#3B82F6",
+        "center": [
+          0.5,
+          0.38
+        ],
+        "count": 5,
+        "spacing": 72,
+        "width": 24,
+        "opacity": 0.16,
+        "start": 96,
+        "glow": 0.22
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/ui-color-loupe.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 14
       }
     ]
   }

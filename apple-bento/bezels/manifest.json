@@ -98,17 +98,17 @@
     },
     "macbook-air-midnight": {
       "file": "macbook-air-midnight.png",
-      "label": "MacBook Air (Midnight, Physical Notch)",
+      "label": "MacBook Air (Sky Blue, Physical Notch)",
       "cutout_type": "notch",
       "size": [
         1800,
-        1084
+        1076
       ],
       "screen_rect": [
-        148,
-        4,
-        1505,
-        1024
+        180,
+        33,
+        1440,
+        935
       ],
       "corner_radius": 20
     },

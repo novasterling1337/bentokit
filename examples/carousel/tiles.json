@@ -142,10 +142,10 @@
     "kind": "render-peek",
     "peek": "top-right",
     "label_pos": "bottom",
-    "peek_width_frac": 0.96,
-    "peek_height_frac": 1.16,
-    "peek_cut_x": 28,
-    "peek_cut_y": 18,
+    "peek_width_frac": 1.16,
+    "peek_height_frac": 1.3,
+    "peek_cut_x": 112,
+    "peek_cut_y": 104,
     "shadow": false,
     "sources": [
       {

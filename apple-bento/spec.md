@@ -55,7 +55,7 @@ Configure your wallpapers once in `brand.json`:
 - `assets.hero_wallpaper`: high-resolution (`>= 1600 px` wide, ideally `3840x2160`) atmospheric or studio wallpaper for the centre hero tile. If left empty, `tools/hero.sh` generates a deterministic studio backdrop with `bin/backdrop`.
 - `assets.accent_wallpapers`: named dictionary (e.g. `"ocean"`, `"dusk"`, `"slate"`) referenced in `tiles.json` as `"bg": {"wallpaper": "ocean"}`. Never repeat the same wallpaper on two non-hero tiles.
 - Procedural palettes built into `bin/backdrop`: `aurora`, `cobalt`, `ocean`, `dusk`, `sky`, `indigo`, `ember`, `forest`, `obsidian`, `graphite`. Reference them as `"bg": {"palette": "ocean"}`.
-- Keep the Liquid Glass hero single-pass and zero-shadow (`clear` with pure white `1,1,1` tint at `0.58`, `stack=1`, `shadow=0`). Never stack two `.clear` passes (`--stack 2` creates chrome bevel creases) and never add muddy shadow halos behind hero glass letters.
+- Keep the Liquid Glass hero single-pass and zero-shadow using `.regular` tinted pure white (`1,1,1` at `0.55`, `stack=1`, `shadow=0`). Never use `.clear` on hero wordmarks (unfrosted caustics crease down narrow letter strokes), never use `--stack 2`, and never add muddy shadow halos behind hero glass letters.
 
 ## 5. 4-Panel Social Carousel (`4800 x 1500`)
 
