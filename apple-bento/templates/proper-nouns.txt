@@ -1,0 +1,81 @@
+# Proper nouns a Bento or carousel label may capitalise (tools/lint.py).
+# One name per line, exact case. Multi-word names match as a phrase.
+# Acronyms of two or more capitals (CPU, HUD, OCR, PDF, AI, API) and tokens with digits (2.0, 120Hz) always pass.
+# Put your own product and feature names in brand.json under "proper_nouns" rather than editing this baseline list.
+
+# Apple platforms, devices, and system names
+Mac
+MacBook
+MacBook Pro
+MacBook Air
+iMac
+Mac Studio
+Mac mini
+iPhone
+iPad
+Apple Watch
+Apple TV
+Vision Pro
+macOS
+iOS
+iPadOS
+watchOS
+tvOS
+visionOS
+Apple
+Apple Music
+Apple Intelligence
+Music
+Safari
+Finder
+Dock
+Spotlight
+Siri
+Shortcuts
+Settings
+System Settings
+Focus
+Control Center
+Notification Center
+Lock Screen
+Dynamic Island
+Liquid Glass
+Live Activities
+Quick Look
+Full Disk Access
+AirPods
+AirDrop
+NameDrop
+iCloud
+Wi-Fi
+Bluetooth
+FaceTime
+SF Symbols
+SF Pro
+WidgetKit
+App Intents
+Handoff
+Continuity
+Force Touch
+Touch ID
+Face ID
+
+# Common third-party platforms and standards
+Spotify
+YouTube
+Discord
+Slack
+Figma
+Notion
+Linear
+GitHub
+GitLab
+Dropbox
+Google Drive
+Markdown
+JSON
+SVG
+PDF
+HTML
+CSS
+SwiftUI

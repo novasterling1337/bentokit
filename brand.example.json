@@ -1,0 +1,45 @@
+{
+  "_comment": "Copy this file to brand.json and replace with your own app name, palette, wallpapers, icon, and proper nouns. All relative paths resolve from the folder containing brand.json.",
+  "name": "Lumina",
+  "hero_word": "Lumina 2",
+  "version": "2.4.0",
+  "channel": "Release",
+  "tagline": "Calm, fast creative tools for your Mac",
+  "social_handle": "@luminaapp",
+  "colors": {
+    "primary": "#2563EB",
+    "secondary": "#06B6D4",
+    "accent_gradient": ["#1D4ED8", "#3B82F6", "#06B6D4"],
+    "field": "#E9E9E9",
+    "surface_light": "#FFFFFF",
+    "surface_dark": "#111218",
+    "ink_light": "#1D1D1F",
+    "ink_dark": "#FFFFFF"
+  },
+  "typography": {
+    "display": "SF Pro",
+    "label_weight": "medium",
+    "hero_weight": "semibold"
+  },
+  "assets": {
+    "icon": "examples/lumina/assets/app-icon.png",
+    "hero_wallpaper": "examples/lumina/assets/wallpaper-hero.png",
+    "hero_focus_y": 0.55,
+    "hero_recipe": "glass-milky",
+    "accent_wallpapers": {
+      "ocean": "examples/lumina/assets/wallpaper-ocean.png",
+      "dusk": "examples/lumina/assets/wallpaper-dusk.png",
+      "slate": "examples/lumina/assets/wallpaper-slate.png"
+    }
+  },
+  "proper_nouns": [
+    "Lumina",
+    "Lumina Studio",
+    "Focus Bar",
+    "Quick Palette",
+    "Smart Canvas",
+    "Color Loupe",
+    "Flow Timer",
+    "Cloud Sync"
+  ]
+}

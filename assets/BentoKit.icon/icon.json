@@ -1,0 +1,212 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "srgb:0.23137,0.50980,0.96471,1.00000",
+          "srgb:0.07059,0.09804,0.92941,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.5,
+            "y": 0.0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": "system-dark"
+    }
+  ],
+  "groups": [
+    {
+      "name": "HeroGlassTile",
+      "layers": [
+        {
+          "image-name": "01-heroglasstile.svg",
+          "name": "heroglasstile",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": {
+                "linear-gradient": [
+                  "srgb:1.00000,1.00000,1.00000,0.98039",
+                  "srgb:0.92157,0.94902,1.00000,0.92549"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.5,
+                    "y": 0.0
+                  },
+                  "stop": {
+                    "x": 0.5,
+                    "y": 1.0
+                  }
+                }
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.57647,0.77255,0.99216,1.00000",
+                  "srgb:0.23137,0.50980,0.96471,1.00000"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.5,
+                    "y": 0.0
+                  },
+                  "stop": {
+                    "x": 0.5,
+                    "y": 1.0
+                  }
+                }
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "gray:1.000,0.920"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow-specializations": [
+        {
+          "value": {
+            "kind": "neutral",
+            "opacity": 0.62
+          }
+        },
+        {
+          "appearance": "dark",
+          "value": {
+            "kind": "layer-color",
+            "opacity": 0.32
+          }
+        }
+      ],
+      "position": {
+        "scale": 1.0,
+        "translation-in-points": [
+          0,
+          0
+        ]
+      },
+      "translucency-specializations": [
+        {
+          "value": {
+            "enabled": true,
+            "value": 0.4
+          }
+        }
+      ],
+      "specular": true,
+      "refractivity": true,
+      "refractivity-strength": 0.64,
+      "refractivity-depth": 0.34
+    },
+    {
+      "name": "GridSlots",
+      "layers": [
+        {
+          "image-name": "02-gridslots.svg",
+          "name": "gridslots",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.49020,0.82745,0.98824,0.90196",
+                  "srgb:0.21961,0.74118,0.97255,0.78431"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.5,
+                    "y": 0.0
+                  },
+                  "stop": {
+                    "x": 0.5,
+                    "y": 1.0
+                  }
+                }
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.37647,0.64706,0.98039,0.81569",
+                  "srgb:0.11373,0.30588,0.84706,0.72157"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.5,
+                    "y": 0.0
+                  },
+                  "stop": {
+                    "x": 0.5,
+                    "y": 1.0
+                  }
+                }
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "gray:1.000,0.920"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow-specializations": [
+        {
+          "value": {
+            "kind": "neutral",
+            "opacity": 0.4
+          }
+        },
+        {
+          "appearance": "dark",
+          "value": {
+            "kind": "layer-color",
+            "opacity": 0.32
+          }
+        }
+      ],
+      "position": {
+        "scale": 1.0,
+        "translation-in-points": [
+          0,
+          0
+        ]
+      },
+      "translucency-specializations": [
+        {
+          "value": {
+            "enabled": true,
+            "value": 0.18
+          }
+        }
+      ],
+      "specular": true,
+      "refractivity": true,
+      "refractivity-strength": 0.46,
+      "refractivity-depth": 0.22
+    }
+  ],
+  "supported-platforms": {
+    "circles": [
+      "watchOS"
+    ],
+    "squares": "shared"
+  }
+}

@@ -1,0 +1,250 @@
+[
+  {
+    "id": "hero",
+    "carousel_slot": "hero",
+    "kind": "hero",
+    "sources": [
+      "work-{profile}/hero.png"
+    ]
+  },
+  {
+    "id": "version",
+    "carousel_slot": "lockup",
+    "label": "Lumina 2.4",
+    "sublabel": "Release",
+    "kind": "version-lockup",
+    "sources": [
+      {
+        "image": "../lumina/assets/app-icon.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "keyboard-shortcuts",
+    "carousel_slot": "p1-small",
+    "label": "Shortcuts",
+    "kind": "wall-float",
+    "bg": {
+      "palette": "indigo"
+    },
+    "shadow": false,
+    "sources": [
+      {
+        "image": "../lumina/assets/ui-shortcuts.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "studio-tools",
+    "carousel_slot": "cards-s1",
+    "label": "Six studio tools",
+    "kind": "icon-row",
+    "sources": [
+      {
+        "image": "../lumina/assets/tool-1.png",
+        "min_text_pt": 0
+      },
+      {
+        "image": "../lumina/assets/tool-2.png",
+        "min_text_pt": 0
+      },
+      {
+        "image": "../lumina/assets/tool-3.png",
+        "min_text_pt": 0
+      },
+      {
+        "image": "../lumina/assets/tool-4.png",
+        "min_text_pt": 0
+      },
+      {
+        "image": "../lumina/assets/tool-5.png",
+        "min_text_pt": 0
+      },
+      {
+        "image": "../lumina/assets/tool-6.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "quick-palette",
+    "carousel_slot": "p2-top",
+    "label": "Quick Palette",
+    "kind": "render-peek",
+    "peek": "bottom",
+    "peek_width_frac": 0.88,
+    "peek_cut": 72,
+    "sources": [
+      {
+        "image": "../lumina/assets/ui-palette.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 14
+      }
+    ]
+  },
+  {
+    "id": "color-loupe",
+    "carousel_slot": "p2-tall",
+    "label": "Color Loupe",
+    "kind": "render-float",
+    "shadow": false,
+    "bg": {
+      "pulse_rings": {
+        "base": "#0C0E14",
+        "color": "#3B82F6",
+        "center": [
+          0.5,
+          0.36
+        ],
+        "count": 5,
+        "spacing": 66,
+        "width": 22,
+        "opacity": 0.16,
+        "start": 88,
+        "glow": 0.22
+      }
+    },
+    "sources": [
+      {
+        "image": "../lumina/assets/ui-color-loupe.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 14
+      }
+    ]
+  },
+  {
+    "id": "macbook-studio",
+    "carousel_slot": "p3-big",
+    "label": "Built for MacBook Pro",
+    "kind": "render-peek",
+    "peek": "bottom-right",
+    "label_pos": "top",
+    "peek_width_frac": 0.96,
+    "peek_height_frac": 1.15,
+    "peek_cut_x": 76,
+    "peek_cut_y": 40,
+    "shadow": false,
+    "sources": [
+      {
+        "image": "../lumina/assets/device-macbook.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "live-inspector",
+    "carousel_slot": "p3-square",
+    "label": "Live inspector",
+    "kind": "render-peek",
+    "peek": "top-right",
+    "label_pos": "bottom",
+    "peek_width_frac": 0.96,
+    "peek_height_frac": 1.16,
+    "peek_cut_x": 28,
+    "peek_cut_y": 18,
+    "shadow": false,
+    "sources": [
+      {
+        "image": "../lumina/assets/ui-inspector-3d.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "flow-timer",
+    "carousel_slot": "wall-s3",
+    "label": "Flow Timer",
+    "kind": "wall-float",
+    "label_color": "#1D1D1F",
+    "bg": {
+      "rings": {
+        "base": "#FFFFFF",
+        "color": "#F97316",
+        "center": [
+          0.76,
+          0.42
+        ],
+        "count": 14,
+        "spacing": 46,
+        "width": 16,
+        "opacity": 0.14,
+        "start": 115,
+        "falloff": 0.3
+      }
+    },
+    "shadow": false,
+    "sources": [
+      {
+        "image": "../lumina/assets/icon-timer.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "focus-bar",
+    "carousel_slot": "p4-wide",
+    "label": "Focus Bar",
+    "kind": "wall-float",
+    "bg": {
+      "wallpaper": "ocean"
+    },
+    "sources": [
+      {
+        "image": "../lumina/assets/ui-focus-bar.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 14
+      }
+    ]
+  },
+  {
+    "id": "metal-toggle",
+    "carousel_slot": "p4-small",
+    "label": "Instant toggles",
+    "kind": "render-float",
+    "shadow": false,
+    "sources": [
+      {
+        "image": "../lumina/assets/ui-toggle-pill.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 23
+      }
+    ]
+  },
+  {
+    "id": "iphone-companion",
+    "carousel_slot": "p4-tall",
+    "label": "iPhone sync",
+    "kind": "render-peek",
+    "peek": "bottom",
+    "peek_width_frac": 0.8,
+    "peek_cut": 110,
+    "bg": {
+      "sonic_arcs": {
+        "base": "#FFFFFF",
+        "color": "#2563EB",
+        "center": [
+          0.5,
+          0.68
+        ],
+        "count": 5,
+        "spacing": 52,
+        "width": 12,
+        "opacity": 0.14,
+        "start": 135,
+        "spread": 40
+      }
+    },
+    "sources": [
+      {
+        "image": "../lumina/assets/device-iphone.png",
+        "min_text_pt": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,148 @@
+{
+  "bezels": {
+    "mbp16-proled-black": {
+      "file": "mbp16-proled-black.png",
+      "label": "MacBook Pro 16\" ProLED (Space Black, Camera Island)",
+      "cutout_type": "proled",
+      "size": [
+        2400,
+        1600
+      ],
+      "screen_rect": [
+        226,
+        171,
+        1948,
+        1258
+      ],
+      "corner_radius": 34
+    },
+    "mbp16-proled-black-nopill": {
+      "file": "mbp16-proled-black-nopill.png",
+      "label": "MacBook Pro 16\" ProLED (Space Black, Clean Screen)",
+      "cutout_type": "proled-nopill",
+      "size": [
+        2400,
+        1600
+      ],
+      "screen_rect": [
+        226,
+        171,
+        1948,
+        1258
+      ],
+      "corner_radius": 34
+    },
+    "mbp16-black-notch": {
+      "file": "mbp16-black-notch.png",
+      "label": "MacBook Pro 16\" (Space Black, Physical Notch)",
+      "cutout_type": "notch",
+      "size": [
+        2400,
+        1600
+      ],
+      "screen_rect": [
+        226,
+        171,
+        1948,
+        1258
+      ],
+      "corner_radius": 34
+    },
+    "studio-xdr-light": {
+      "file": "studio-xdr-light.png",
+      "label": "Apple Studio Display XDR (Silver)",
+      "cutout_type": "notchless",
+      "size": [
+        2400,
+        1849
+      ],
+      "screen_rect": [
+        62,
+        62,
+        2276,
+        1280
+      ],
+      "corner_radius": 6
+    },
+    "studio-xdr-dark": {
+      "file": "studio-xdr-dark.png",
+      "label": "Apple Studio Display XDR (Dark)",
+      "cutout_type": "notchless",
+      "size": [
+        2400,
+        1849
+      ],
+      "screen_rect": [
+        62,
+        62,
+        2276,
+        1280
+      ],
+      "corner_radius": 6
+    },
+    "macbook-neo-citrus": {
+      "file": "macbook-neo-citrus.png",
+      "label": "MacBook Neo (Citrus, Notchless)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1092
+      ],
+      "screen_rect": [
+        175,
+        48,
+        1451,
+        909
+      ],
+      "corner_radius": 22
+    },
+    "macbook-air-midnight": {
+      "file": "macbook-air-midnight.png",
+      "label": "MacBook Air (Midnight, Physical Notch)",
+      "cutout_type": "notch",
+      "size": [
+        1800,
+        1084
+      ],
+      "screen_rect": [
+        148,
+        4,
+        1505,
+        1024
+      ],
+      "corner_radius": 20
+    },
+    "imac-green": {
+      "file": "imac-green.png",
+      "label": "iMac 24\" (Green, Notchless)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1511
+      ],
+      "screen_rect": [
+        44,
+        18,
+        1713,
+        988
+      ],
+      "corner_radius": 4
+    },
+    "iphone-titanium": {
+      "file": "iphone-titanium.png",
+      "label": "iPhone Pro (Natural Titanium, Dynamic Island)",
+      "cutout_type": "dynamic-island",
+      "size": [
+        1000,
+        2040
+      ],
+      "screen_rect": [
+        70,
+        70,
+        860,
+        1900
+      ],
+      "corner_radius": 118
+    }
+  }
+}

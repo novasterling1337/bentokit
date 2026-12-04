@@ -1,0 +1,374 @@
+{
+ "_about": "20x12 Bento slide template 'macos' (measured Apple keynote recap rhythm). Cells are col [c0, c1) and row [r0, r1). grid.load_template(name, W, H) turns them into rects for any canvas.",
+ "name": "macos",
+ "type": "bento",
+ "module": {
+  "cols": 20,
+  "rows": 12,
+  "group_cols": [
+   6,
+   8,
+   6
+  ]
+ },
+ "reference_skeleton": "apple-pushed",
+ "apple_stats": {
+  "tiles": 15,
+  "non_hero_coloured": 5,
+  "non_hero_dark": 0,
+  "coloured_share": 0.36
+ },
+ "slots": [
+  {
+   "id": "l1",
+   "col": [
+    0,
+    6
+   ],
+   "row": [
+    0,
+    4
+   ],
+   "size_class": "full-wide",
+   "span": "6x4",
+   "kinds": [
+    "wall-float",
+    "render-peek",
+    "full-bleed"
+   ],
+   "apple": {
+    "bg": "colour",
+    "label": "bottom",
+    "shows": "floating UI over a blurred photo wall"
+   }
+  },
+  {
+   "id": "l2",
+   "col": [
+    0,
+    6
+   ],
+   "row": [
+    4,
+    7
+   ],
+   "size_class": "wide",
+   "span": "6x3",
+   "kinds": [
+    "wall-float",
+    "icon-row",
+    "card-sequence",
+    "full-bleed"
+   ],
+   "apple": {
+    "bg": "colour",
+    "label": "bottom",
+    "shows": "icon row floating on the system wall"
+   }
+  },
+  {
+   "id": "l3",
+   "col": [
+    0,
+    3
+   ],
+   "row": [
+    7,
+    10
+   ],
+   "size_class": "square",
+   "span": "3x3",
+   "kinds": [
+    "icon",
+    "render-float",
+    "version-lockup"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "app icon 296 px"
+   }
+  },
+  {
+   "id": "l4",
+   "col": [
+    3,
+    6
+   ],
+   "row": [
+    7,
+    10
+   ],
+   "size_class": "square",
+   "span": "3x3",
+   "kinds": [
+    "icon",
+    "render-float",
+    "version-lockup"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "app icon 296 px"
+   }
+  },
+  {
+   "id": "l5",
+   "col": [
+    0,
+    6
+   ],
+   "row": [
+    10,
+    12
+   ],
+   "size_class": "wide-short",
+   "span": "6x2",
+   "kinds": [
+    "icon-row",
+    "render-float",
+    "icon-beside",
+    "wall-float"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "left",
+    "shows": "label left, three icons right"
+   }
+  },
+  {
+   "id": "c1",
+   "col": [
+    6,
+    14
+   ],
+   "row": [
+    0,
+    2
+   ],
+   "size_class": "wide-short",
+   "span": "8x2",
+   "kinds": [
+    "icon-row",
+    "render-float",
+    "icon-beside",
+    "wall-float"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "row of eight folder icons"
+   }
+  },
+  {
+   "id": "c2",
+   "col": [
+    6,
+    14
+   ],
+   "row": [
+    2,
+    4
+   ],
+   "size_class": "wide-short",
+   "span": "8x2",
+   "kinds": [
+    "icon-row",
+    "render-float",
+    "icon-beside",
+    "wall-float"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "one UI pill floating"
+   }
+  },
+  {
+   "id": "hero",
+   "col": [
+    6,
+    14
+   ],
+   "row": [
+    4,
+    8
+   ],
+   "size_class": "hero",
+   "span": "8x4",
+   "kinds": [
+    "hero"
+   ],
+   "apple": {
+    "bg": "colour",
+    "label": "none",
+    "shows": "hero word in Liquid Glass"
+   }
+  },
+  {
+   "id": "c3",
+   "col": [
+    6,
+    14
+   ],
+   "row": [
+    8,
+    10
+   ],
+   "size_class": "wide-short",
+   "span": "8x2",
+   "kinds": [
+    "icon-row",
+    "render-float",
+    "icon-beside",
+    "wall-float"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "row of eight glyphs"
+   }
+  },
+  {
+   "id": "c4",
+   "col": [
+    6,
+    14
+   ],
+   "row": [
+    10,
+    12
+   ],
+   "size_class": "wide-short",
+   "span": "8x2",
+   "kinds": [
+    "icon-row",
+    "render-float",
+    "icon-beside",
+    "wall-float"
+   ],
+   "apple": {
+    "bg": "colour",
+    "label": "none",
+    "shows": "search bar floating on the wall"
+   }
+  },
+  {
+   "id": "r1",
+   "col": [
+    14,
+    20
+   ],
+   "row": [
+    0,
+    4
+   ],
+   "size_class": "full-wide",
+   "span": "6x4",
+   "kinds": [
+    "wall-float",
+    "render-peek",
+    "full-bleed"
+   ],
+   "apple": {
+    "bg": "colour",
+    "label": "bottom",
+    "shows": "control grid floating on a wall"
+   }
+  },
+  {
+   "id": "r2",
+   "col": [
+    14,
+    20
+   ],
+   "row": [
+    4,
+    7
+   ],
+   "size_class": "wide",
+   "span": "6x3",
+   "kinds": [
+    "wall-float",
+    "icon-row",
+    "card-sequence",
+    "full-bleed"
+   ],
+   "apple": {
+    "bg": "colour",
+    "label": "bottom",
+    "shows": "notification card floating on a wall"
+   }
+  },
+  {
+   "id": "r3",
+   "col": [
+    14,
+    17
+   ],
+   "row": [
+    7,
+    10
+   ],
+   "size_class": "square",
+   "span": "3x3",
+   "kinds": [
+    "icon",
+    "render-float",
+    "version-lockup"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "app icon 296 px"
+   }
+  },
+  {
+   "id": "r4",
+   "col": [
+    17,
+    20
+   ],
+   "row": [
+    7,
+    10
+   ],
+   "size_class": "square",
+   "span": "3x3",
+   "kinds": [
+    "icon",
+    "render-float",
+    "version-lockup"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "app icon 296 px"
+   }
+  },
+  {
+   "id": "r5",
+   "col": [
+    14,
+    20
+   ],
+   "row": [
+    10,
+    12
+   ],
+   "size_class": "wide-short",
+   "span": "6x2",
+   "kinds": [
+    "icon-row",
+    "render-float",
+    "icon-beside",
+    "wall-float"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "center",
+    "shows": "emphasis type"
+   }
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "_about": "Cover plus three bridges: the top feature's wall flows into panel 2, an icon row splits across seam 2, a card run across seam 3; panel 4 ends on the version lockup. Cells: 24 columns (6 per 1200 px panel) x 8 rows; grid.load_template(name) gives rects, seams_local and the label_box a bridge label must stay inside. Check with lint.py --carousel.",
+ "name": "carousel-a",
+ "type": "carousel",
+ "module": {
+  "panels": 4,
+  "panel_cols": 6,
+  "rows": 8
+ },
+ "bridged_seams": [
+  1,
+  2,
+  3
+ ],
+ "suggested_coloured_share": 0.27,
+ "slots": [
+  {
+   "id": "hero",
+   "col": [
+    0,
+    6
+   ],
+   "row": [
+    0,
+    4
+   ],
+   "size_class": "hero",
+   "span": "6x4",
+   "kinds": [
+    "hero"
+   ],
+   "suggest_bg": "brand-wall",
+   "role": "cover: your brand hero word in real Liquid Glass"
+  },
+  {
+   "id": "feature",
+   "col": [
+    0,
+    7
+   ],
+   "row": [
+    4,
+    8
+   ],
+   "size_class": "full-wide",
+   "span": "7x4",
+   "kinds": [
+    "wall-float"
+   ],
+   "suggest_bg": "colour",
+   "role": "cover: the release's top feature",
+   "seam_bridge": true,
+   "bridge": {
+    "kind": "wall-flow",
+    "label_side": "left",
+    "rule": "one full-bleed wall (bin/backdrop palette or the feature's own photo) across the seam; the floating element and the label sit whole inside the keep_whole panel part, the wall alone flows on",
+    "keep_whole": "left"
+   }
+  },
+  {
+   "id": "p2-top",
+   "col": [
+    6,
+    12
+   ],
+   "row": [
+    0,
+    4
+   ],
+   "size_class": "full-wide",
+   "span": "6x4",
+   "kinds": [
+    "wall-float",
+    "render-peek",
+    "full-bleed"
+   ],
+   "suggest_bg": "white"
+  },
+  {
+   "id": "p2-narrow",
+   "col": [
+    7,
+    9
+   ],
+   "row": [
+    4,
+    8
+   ],
+   "size_class": "tall-narrow",
+   "span": "2x4",
+   "kinds": [
+    "icon",
+    "render-peek"
+   ],
+   "suggest_bg": "white"
+  },
+  {
+   "id": "row-s2",
+   "col": [
+    9,
+    15
+   ],
+   "row": [
+    4,
+    6
+   ],
+   "size_class": "wide-short",
+   "span": "6x2",
+   "kinds": [
+    "icon-row"
+   ],
+   "suggest_bg": "white",
+   "seam_bridge": true,
+   "bridge": {
+    "kind": "icon-row-split",
+    "label_side": "left",
+    "rule": "an icon or glyph row whose items split at a natural gap: no icon within 40 px of the seam, the label under the label_side part only"
+   }
+  },
+  {
+   "id": "p2-small",
+   "col": [
+    9,
+    12
+   ],
+   "row": [
+    6,
+    8
+   ],
+   "size_class": "small",
+   "span": "3x2",
+   "kinds": [
+    "icon-beside",
+    "version-lockup",
+    "render-float"
+   ],
+   "suggest_bg": "white"
+  },
+  {
+   "id": "p3-top",
+   "col": [
+    12,
+    18
+   ],
+   "row": [
+    0,
+    4
+   ],
+   "size_class": "full-wide",
+   "span": "6x4",
+   "kinds": [
+    "wall-float",
+    "render-peek",
+    "full-bleed"
+   ],
+   "suggest_bg": "colour"
+  },
+  {
+   "id": "p3-small",
+   "col": [
+    15,
+    18
+   ],
+   "row": [
+    4,
+    6
+   ],
+   "size_class": "small",
+   "span": "3x2",
+   "kinds": [
+    "icon-beside",
+    "version-lockup",
+    "render-float"
+   ],
+   "suggest_bg": "white"
+  },
+  {
+   "id": "p3-small2",
+   "col": [
+    12,
+    15
+   ],
+   "row": [
+    6,
+    8
+   ],
+   "size_class": "small",
+   "span": "3x2",
+   "kinds": [
+    "icon-beside",
+    "version-lockup",
+    "render-float"
+   ],
+   "suggest_bg": "white"
+  },
+  {
+   "id": "cards-s3",
+   "col": [
+    15,
+    21
+   ],
+   "row": [
+    6,
+    8
+   ],
+   "size_class": "wide-short",
+   "span": "6x2",
+   "kinds": [
+    "card-sequence"
+   ],
+   "suggest_bg": "white",
+   "seam_bridge": true,
+   "bridge": {
+    "kind": "card-sequence-split",
+    "label_side": "right",
+    "rule": "a run of cards (feature cards, widgets, posters, or plugin cards) split between two cards: the seam falls in the gap, never through a card, face, control or text"
+   }
+  },
+  {
+   "id": "p4-big",
+   "col": [
+    18,
+    24
+   ],
+   "row": [
+    0,
+    6
+   ],
+   "size_class": "big",
+   "span": "6x6",
+   "kinds": [
+    "render-peek",
+    "wall-float",
+    "full-bleed"
+   ],
+   "suggest_bg": "colour"
+  },
+  {
+   "id": "lockup",
+   "col": [
+    21,
+    24
+   ],
+   "row": [
+    6,
+    8
+   ],
+   "size_class": "small",
+   "span": "3x2",
+   "kinds": [
+    "version-lockup"
+   ],
+   "suggest_bg": "white",
+   "role": "end card: version lockup"
+  }
+ ]
+}

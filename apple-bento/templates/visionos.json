@@ -1,0 +1,459 @@
+{
+ "_about": "20x12 Bento slide template 'visionos' (measured Apple keynote recap rhythm). Cells are col [c0, c1) and row [r0, r1). grid.load_template(name, W, H) turns them into rects for any canvas.",
+ "name": "visionos",
+ "type": "bento",
+ "module": {
+  "cols": 20,
+  "rows": 12,
+  "group_cols": [
+   6,
+   8,
+   6
+  ]
+ },
+ "reference_skeleton": "apple-pushed",
+ "apple_stats": {
+  "tiles": 19,
+  "non_hero_coloured": 4,
+  "non_hero_dark": 2,
+  "coloured_share": 0.22
+ },
+ "slots": [
+  {
+   "id": "l1",
+   "col": [
+    0,
+    4
+   ],
+   "row": [
+    0,
+    4
+   ],
+   "size_class": "medium",
+   "span": "4x4",
+   "kinds": [
+    "render-peek",
+    "wall-float",
+    "card-sequence",
+    "render-float"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "top",
+    "shows": "device render and button, two-line label"
+   }
+  },
+  {
+   "id": "l2",
+   "col": [
+    4,
+    6
+   ],
+   "row": [
+    0,
+    4
+   ],
+   "size_class": "tall-narrow",
+   "span": "2x4",
+   "kinds": [
+    "icon",
+    "render-peek"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "stylus render bleeding off the top edge, two-line label"
+   }
+  },
+  {
+   "id": "l3",
+   "col": [
+    0,
+    3
+   ],
+   "row": [
+    4,
+    6
+   ],
+   "size_class": "small",
+   "span": "3x2",
+   "kinds": [
+    "icon-beside",
+    "version-lockup",
+    "render-float"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "center",
+    "shows": "emphasis type"
+   }
+  },
+  {
+   "id": "l4",
+   "col": [
+    0,
+    3
+   ],
+   "row": [
+    6,
+    9
+   ],
+   "size_class": "square",
+   "span": "3x3",
+   "kinds": [
+    "icon",
+    "render-float",
+    "version-lockup"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "glyph over a two-line label"
+   }
+  },
+  {
+   "id": "l5",
+   "col": [
+    3,
+    6
+   ],
+   "row": [
+    4,
+    7
+   ],
+   "size_class": "square",
+   "span": "3x3",
+   "kinds": [
+    "icon",
+    "render-float",
+    "version-lockup"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "controller render, two-line label"
+   }
+  },
+  {
+   "id": "l6",
+   "col": [
+    3,
+    6
+   ],
+   "row": [
+    7,
+    9
+   ],
+   "size_class": "small",
+   "span": "3x2",
+   "kinds": [
+    "icon-beside",
+    "version-lockup",
+    "render-float"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "center",
+    "shows": "emphasis number over label"
+   }
+  },
+  {
+   "id": "l7",
+   "col": [
+    0,
+    6
+   ],
+   "row": [
+    9,
+    12
+   ],
+   "size_class": "wide",
+   "span": "6x3",
+   "kinds": [
+    "wall-float",
+    "icon-row",
+    "card-sequence",
+    "full-bleed"
+   ],
+   "apple": {
+    "bg": "colour",
+    "label": "top",
+    "shows": "photo full bleed"
+   }
+  },
+  {
+   "id": "c1",
+   "col": [
+    6,
+    11
+   ],
+   "row": [
+    0,
+    4
+   ],
+   "size_class": "medium-wide",
+   "span": "5x4",
+   "kinds": [
+    "render-peek",
+    "card-sequence",
+    "wall-float"
+   ],
+   "apple": {
+    "bg": "colour",
+    "label": "bottom",
+    "shows": "photo floating over its own blur"
+   }
+  },
+  {
+   "id": "c2",
+   "col": [
+    11,
+    14
+   ],
+   "row": [
+    0,
+    4
+   ],
+   "size_class": "tall",
+   "span": "3x4",
+   "kinds": [
+    "render-peek",
+    "full-bleed",
+    "icon"
+   ],
+   "apple": {
+    "bg": "dark",
+    "label": "top",
+    "shows": "portrait on black"
+   }
+  },
+  {
+   "id": "hero",
+   "col": [
+    6,
+    14
+   ],
+   "row": [
+    4,
+    8
+   ],
+   "size_class": "hero",
+   "span": "8x4",
+   "kinds": [
+    "hero"
+   ],
+   "apple": {
+    "bg": "colour",
+    "label": "none",
+    "shows": "hero word in Liquid Glass"
+   }
+  },
+  {
+   "id": "c3",
+   "col": [
+    6,
+    10
+   ],
+   "row": [
+    8,
+    12
+   ],
+   "size_class": "medium",
+   "span": "4x4",
+   "kinds": [
+    "render-peek",
+    "wall-float",
+    "card-sequence",
+    "render-float"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "widget render"
+   }
+  },
+  {
+   "id": "c4",
+   "col": [
+    10,
+    14
+   ],
+   "row": [
+    8,
+    10
+   ],
+   "size_class": "short",
+   "span": "4x2",
+   "kinds": [
+    "icon-beside",
+    "render-float",
+    "version-lockup"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "right",
+    "shows": "icon left, two-line label right"
+   }
+  },
+  {
+   "id": "c5",
+   "col": [
+    10,
+    14
+   ],
+   "row": [
+    10,
+    12
+   ],
+   "size_class": "short",
+   "span": "4x2",
+   "kinds": [
+    "icon-beside",
+    "render-float",
+    "version-lockup"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "right",
+    "shows": "icon left, label right"
+   }
+  },
+  {
+   "id": "r1",
+   "col": [
+    14,
+    17
+   ],
+   "row": [
+    0,
+    3
+   ],
+   "size_class": "square",
+   "span": "3x3",
+   "kinds": [
+    "icon",
+    "render-float",
+    "version-lockup"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "app icon"
+   }
+  },
+  {
+   "id": "r2",
+   "col": [
+    17,
+    20
+   ],
+   "row": [
+    0,
+    3
+   ],
+   "size_class": "square",
+   "span": "3x3",
+   "kinds": [
+    "icon",
+    "render-float",
+    "version-lockup"
+   ],
+   "apple": {
+    "bg": "dark",
+    "label": "bottom",
+    "shows": "dark photo full bleed"
+   }
+  },
+  {
+   "id": "r3",
+   "col": [
+    14,
+    18
+   ],
+   "row": [
+    3,
+    6
+   ],
+   "size_class": "medium-short",
+   "span": "4x3",
+   "kinds": [
+    "render-float",
+    "wall-float",
+    "icon-row"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "glyph grid"
+   }
+  },
+  {
+   "id": "r4",
+   "col": [
+    18,
+    20
+   ],
+   "row": [
+    3,
+    6
+   ],
+   "size_class": "narrow",
+   "span": "2x3",
+   "kinds": [
+    "icon"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "glyph over a three-line label"
+   }
+  },
+  {
+   "id": "r5",
+   "col": [
+    14,
+    20
+   ],
+   "row": [
+    6,
+    8
+   ],
+   "size_class": "wide-short",
+   "span": "6x2",
+   "kinds": [
+    "icon-row",
+    "render-float",
+    "icon-beside",
+    "wall-float"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "center",
+    "shows": "emphasis type over label"
+   }
+  },
+  {
+   "id": "r6",
+   "col": [
+    14,
+    20
+   ],
+   "row": [
+    8,
+    12
+   ],
+   "size_class": "full-wide",
+   "span": "6x4",
+   "kinds": [
+    "wall-float",
+    "render-peek",
+    "full-bleed"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "top",
+    "shows": "devices and screen render"
+   }
+  }
+ ]
+}

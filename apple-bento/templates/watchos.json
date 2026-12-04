@@ -1,0 +1,365 @@
+{
+ "_about": "20x12 Bento slide template 'watchos' (measured Apple keynote recap rhythm). Cells are col [c0, c1) and row [r0, r1). grid.load_template(name, W, H) turns them into rects for any canvas.",
+ "name": "watchos",
+ "type": "bento",
+ "module": {
+  "cols": 20,
+  "rows": 12,
+  "group_cols": [
+   6,
+   8,
+   6
+  ]
+ },
+ "reference_skeleton": "apple",
+ "apple_stats": {
+  "tiles": 15,
+  "non_hero_coloured": 3,
+  "non_hero_dark": 0,
+  "coloured_share": 0.21
+ },
+ "slots": [
+  {
+   "id": "l1",
+   "col": [
+    0,
+    6
+   ],
+   "row": [
+    0,
+    5
+   ],
+   "size_class": "big",
+   "span": "6x5",
+   "kinds": [
+    "render-peek",
+    "wall-float",
+    "full-bleed"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "watch render peeking from the top edge"
+   }
+  },
+  {
+   "id": "l2",
+   "col": [
+    0,
+    6
+   ],
+   "row": [
+    5,
+    8
+   ],
+   "size_class": "wide",
+   "span": "6x3",
+   "kinds": [
+    "wall-float",
+    "icon-row",
+    "card-sequence",
+    "full-bleed"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "top",
+    "shows": "arm photo bleeding off the side"
+   }
+  },
+  {
+   "id": "l3",
+   "col": [
+    0,
+    3
+   ],
+   "row": [
+    8,
+    12
+   ],
+   "size_class": "tall",
+   "span": "3x4",
+   "kinds": [
+    "render-peek",
+    "full-bleed",
+    "icon"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "watch render"
+   }
+  },
+  {
+   "id": "l4",
+   "col": [
+    3,
+    9
+   ],
+   "row": [
+    8,
+    12
+   ],
+   "size_class": "full-wide",
+   "span": "6x4",
+   "kinds": [
+    "wall-float",
+    "render-peek",
+    "full-bleed"
+   ],
+   "apple": {
+    "bg": "colour",
+    "label": "left",
+    "shows": "photo full bleed (crosses the side and centre groups)"
+   }
+  },
+  {
+   "id": "c1",
+   "col": [
+    6,
+    9
+   ],
+   "row": [
+    0,
+    4
+   ],
+   "size_class": "tall",
+   "span": "3x4",
+   "kinds": [
+    "render-peek",
+    "full-bleed",
+    "icon"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "large icon"
+   }
+  },
+  {
+   "id": "c2",
+   "col": [
+    9,
+    12
+   ],
+   "row": [
+    0,
+    4
+   ],
+   "size_class": "tall",
+   "span": "3x4",
+   "kinds": [
+    "render-peek",
+    "full-bleed",
+    "icon"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "watch render"
+   }
+  },
+  {
+   "id": "hero",
+   "col": [
+    6,
+    14
+   ],
+   "row": [
+    4,
+    8
+   ],
+   "size_class": "hero",
+   "span": "8x4",
+   "kinds": [
+    "hero"
+   ],
+   "apple": {
+    "bg": "colour",
+    "label": "none",
+    "shows": "hero word in Liquid Glass"
+   }
+  },
+  {
+   "id": "c3",
+   "col": [
+    9,
+    12
+   ],
+   "row": [
+    8,
+    12
+   ],
+   "size_class": "tall",
+   "span": "3x4",
+   "kinds": [
+    "render-peek",
+    "full-bleed",
+    "icon"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "watch render"
+   }
+  },
+  {
+   "id": "c4",
+   "col": [
+    12,
+    16
+   ],
+   "row": [
+    0,
+    2
+   ],
+   "size_class": "short",
+   "span": "4x2",
+   "kinds": [
+    "icon-beside",
+    "render-float",
+    "version-lockup"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "right",
+    "shows": "icon left, two-line label right (crosses into the right group)"
+   }
+  },
+  {
+   "id": "c5",
+   "col": [
+    12,
+    16
+   ],
+   "row": [
+    2,
+    4
+   ],
+   "size_class": "short",
+   "span": "4x2",
+   "kinds": [
+    "icon-beside",
+    "render-float",
+    "version-lockup"
+   ],
+   "apple": {
+    "bg": "colour",
+    "label": "left",
+    "shows": "label left, glyph grid right (crosses into the right group)"
+   }
+  },
+  {
+   "id": "c6",
+   "col": [
+    12,
+    15
+   ],
+   "row": [
+    8,
+    12
+   ],
+   "size_class": "tall",
+   "span": "3x4",
+   "kinds": [
+    "render-peek",
+    "full-bleed",
+    "icon"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "two widget renders stacked"
+   }
+  },
+  {
+   "id": "r1",
+   "col": [
+    14,
+    16
+   ],
+   "row": [
+    4,
+    8
+   ],
+   "size_class": "tall-narrow",
+   "span": "2x4",
+   "kinds": [
+    "icon",
+    "render-peek"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "glyph over a three-line label"
+   }
+  },
+  {
+   "id": "r2",
+   "col": [
+    15,
+    20
+   ],
+   "row": [
+    8,
+    12
+   ],
+   "size_class": "medium-wide",
+   "span": "5x4",
+   "kinds": [
+    "render-peek",
+    "card-sequence",
+    "wall-float"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "watch render with an album row bleeding off both sides"
+   }
+  },
+  {
+   "id": "r3",
+   "col": [
+    16,
+    20
+   ],
+   "row": [
+    0,
+    3
+   ],
+   "size_class": "medium-short",
+   "span": "4x3",
+   "kinds": [
+    "render-float",
+    "wall-float",
+    "icon-row"
+   ],
+   "apple": {
+    "bg": "colour",
+    "label": "bottom",
+    "shows": "UI floating on a photo"
+   }
+  },
+  {
+   "id": "r4",
+   "col": [
+    16,
+    20
+   ],
+   "row": [
+    3,
+    8
+   ],
+   "size_class": "tall-wide",
+   "span": "4x5",
+   "kinds": [
+    "render-peek",
+    "render-float"
+   ],
+   "apple": {
+    "bg": "white",
+    "label": "bottom",
+    "shows": "chat bubble render"
+   }
+  }
+ ]
+}

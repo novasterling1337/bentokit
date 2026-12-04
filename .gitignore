@@ -1,0 +1,17 @@
+# Compiled native macOS Swift binaries (built locally via ./apple-bento/tools/compile.sh)
+apple-bento/bin/
+
+# Local brand config (keep brand.example.json committed; customize brand.json locally)
+brand.json
+
+# Scratch / build outputs
+.bento-work/
+work-*/
+review*/
+releases/
+
+# Python & OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
