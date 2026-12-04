@@ -392,17 +392,17 @@ def build_tile(slot, e, ctx, base, work, brand=None):
                              'box': [round(bx, 2), 0, round(w - bx - 30 * s, 2), h]}
         else:
             # Stack icon cleanly above two centered lines and optically center the ENTIRE lockup group together
-            sz_top = min(0.42 * h, 0.44 * w)
+            sz_top = min(0.38 * h, 0.42 * w)
             k_top = fit_k(srcs[0], sz_top, sz_top, tid)
             icon_h = ih * k_top
-            gap_y = 32 * s
-            txt_h = (title_px * 1.18 + sub_px) if sub_txt else title_px
+            gap_y = min(28 * s, h * 0.065)
+            txt_h = (title_px * 1.15 + sub_px) if sub_txt else title_px
             group_h = icon_h + gap_y + txt_h
-            iy = max(36 * s, (h - group_h) * 0.48)
+            iy = max(20 * s, (h - group_h) * 0.46)
             t['layers'] = [layer(srcs[0], k_top, (w - iw * k_top) / 2, iy, {'y': round(7 * s), 'blur': round(20 * s), 'alpha': 0.16})]
             ty = iy + icon_h + gap_y
-            t['headline'] = {'lines': lines, 'leading': 1.15, 'align': 'center', 'pos': 'center',
-                             'box': [round(30 * s, 2), round(ty, 2), round(w - 60 * s, 2), round(txt_h + 14 * s, 2)]}
+            t['headline'] = {'lines': lines, 'leading': 1.14, 'align': 'center', 'pos': 'center',
+                             'box': [round(30 * s, 2), round(ty, 2), round(w - 60 * s, 2), round(txt_h + 10 * s, 2)]}
         return _finish(t, e, kind)
     else:
         raise SystemExit(f'{tid}: unknown kind {kind}')

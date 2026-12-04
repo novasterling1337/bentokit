@@ -1,0 +1,41 @@
+{
+  "name": "Facebook",
+  "hero_word": "Facebook",
+  "version": "2026",
+  "channel": "Social platform",
+  "social_handle": "@facebook",
+  "colors": {
+    "primary": "#0866FF",
+    "secondary": "#4998FF",
+    "field": "#E9E9E9",
+    "surface_light": "#FFFFFF",
+    "surface_dark": "#18191A",
+    "ink_light": "#050505",
+    "ink_dark": "#FFFFFF",
+    "accent": "#0866FF",
+    "accent_gradient": ["#0044C4", "#0866FF", "#4998FF"]
+  },
+  "typography": {
+    "display": "SF Pro",
+    "hero_weight": "bold"
+  },
+  "assets": {
+    "icon": "assets/fb-app-icon.png",
+    "hero_recipe": "glass-milky"
+  },
+  "proper_nouns": [
+    "Facebook",
+    "Facebook Live",
+    "Messenger",
+    "Stories",
+    "Reels",
+    "Groups",
+    "Marketplace",
+    "Events",
+    "Pages",
+    "Insights",
+    "Reactions",
+    "Watch",
+    "Memories"
+  ]
+}

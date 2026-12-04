@@ -46,8 +46,8 @@ def slice_panels(canvas, out_dir=None):
     return panels
 
 
-def strip_preview(panels, path, gap=6):
-    pw, ph = 600, round(600 * panels[0].height / panels[0].width)
+def strip_preview(panels, path, gap=6, panel_w=800):
+    pw, ph = panel_w, round(panel_w * panels[0].height / panels[0].width)
     out = Image.new('RGB', (len(panels) * pw + (len(panels) + 1) * gap, ph + 2 * gap), (12, 12, 14))
     for i, p in enumerate(panels):
         out.paste(p.resize((pw, ph), Image.LANCZOS), (gap + i * (pw + gap), gap))

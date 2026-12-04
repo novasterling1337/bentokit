@@ -1,0 +1,342 @@
+[
+  {
+    "id": "hero",
+    "slot": "hero",
+    "kind": "hero",
+    "sources": [
+      "work-{profile}/hero.png"
+    ]
+  },
+  {
+    "id": "communities",
+    "slot": "l1",
+    "label": "Communities",
+    "kind": "render-peek",
+    "peek": "bottom-right",
+    "label_pos": "top",
+    "peek_width_frac": 0.94,
+    "peek_height_frac": 1.04,
+    "peek_cut_x": 92,
+    "peek_cut_y": 64,
+    "shadow": false,
+    "sources": [
+      {
+        "image": "assets/device-macbook.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "awards",
+    "slot": "l2",
+    "label": "Awards and karma",
+    "kind": "icon-row",
+    "bg": {
+      "caustic_bands": {
+        "base": "#FFFFFF",
+        "color": "#FF4500",
+        "accent_color": "#FF9838",
+        "angle": -22,
+        "bands": 3,
+        "opacity": 0.13,
+        "curve": 0.18
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/awards-glyph-row.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "custom-feeds",
+    "slot": "l3",
+    "label": "Custom feeds",
+    "kind": "staggered-pills",
+    "pill_width_frac": 1.04,
+    "pill_gap": 28,
+    "peek_bleed": 0.14,
+    "shadow": false,
+    "sources": [
+      {
+        "image": "assets/ui-feed-1.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 16
+      },
+      {
+        "image": "assets/ui-feed-2.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 16
+      },
+      {
+        "image": "assets/ui-feed-3.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 16
+      }
+    ]
+  },
+  {
+    "id": "reddit-answers",
+    "slot": "l4",
+    "label": "Reddit Answers",
+    "kind": "wall-float",
+    "shadow": false,
+    "bg": {
+      "mesh": {
+        "colors": ["#FF5A1F", "#FF4500", "#D93200", "#9E1F00"],
+        "points": [[0.14, 0.18], [0.86, 0.22], [0.22, 0.84], [0.84, 0.86]]
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/ui-answers.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 15
+      }
+    ]
+  },
+  {
+    "id": "live-amas",
+    "slot": "c1",
+    "label": "Live AMAs",
+    "kind": "render-peek",
+    "peek": "bottom",
+    "label_pos": "top",
+    "peek_width_frac": 0.66,
+    "peek_cut": 205,
+    "shadow": false,
+    "bg": {
+      "sonic_arcs": {
+        "base": "#FFFFFF",
+        "color": "#FF4500",
+        "center": [0.5, 0.72],
+        "count": 4,
+        "spacing": 52,
+        "width": 12,
+        "opacity": 0.14,
+        "start": 130,
+        "spread": 40
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/device-iphone.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "dark-mode",
+    "slot": "c2",
+    "label": "Dark Mode",
+    "kind": "render-float",
+    "shadow": false,
+    "bg": {
+      "pulse_rings": {
+        "base": "#0B1416",
+        "color": "#FF4500",
+        "center": [0.5, 0.40],
+        "count": 5,
+        "spacing": 72,
+        "width": 24,
+        "opacity": 0.18,
+        "start": 94,
+        "glow": 0.24
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/ui-darkmode.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 15
+      }
+    ]
+  },
+  {
+    "id": "saved",
+    "slot": "c3",
+    "label": "Saved",
+    "kind": "icon",
+    "bg": {
+      "rings": {
+        "base": "#FFFFFF",
+        "color": "#FF4500",
+        "center": [0.5, 0.58],
+        "count": 7,
+        "spacing": 38,
+        "width": 14,
+        "opacity": 0.13,
+        "start": 88,
+        "falloff": 0.25
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/icon-saved.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "search",
+    "slot": "c4",
+    "label": "Search",
+    "kind": "render-float",
+    "shadow": false,
+    "bg": {
+      "dot_matrix": {
+        "base": "#FFFFFF",
+        "color": "#FF4500",
+        "spacing": 24,
+        "dot_radius": 2.2,
+        "opacity": 0.14,
+        "center": [0.5, 0.42],
+        "falloff": 0.46
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/ui-search.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 18
+      }
+    ]
+  },
+  {
+    "id": "shortcuts",
+    "slot": "c5",
+    "label": "Keyboard shortcuts",
+    "kind": "wall-float",
+    "shadow": false,
+    "bg": {
+      "linear": {
+        "angle": 148,
+        "stops": ["#D93200", "#FF4500", "#FF7833"]
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/ui-shortcuts.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "live-threads",
+    "slot": "c6",
+    "label": "Live threads",
+    "kind": "render-float",
+    "shadow": false,
+    "bg": {
+      "caustic_bands": {
+        "base": "#0B1416",
+        "color": "#FF4500",
+        "accent_color": "#FF8C42",
+        "angle": -26,
+        "bands": 3,
+        "opacity": 0.22,
+        "curve": 0.20
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/ui-live.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 15
+      }
+    ]
+  },
+  {
+    "id": "upvotes",
+    "slot": "r1",
+    "label": "Upvotes",
+    "kind": "icon",
+    "bg": {
+      "radial_ticks": {
+        "base": "#FFFFFF",
+        "color": "#FF4500",
+        "count": 60,
+        "major_every": 5,
+        "inner_r": 112,
+        "outer_r": 196,
+        "minor_width": 1.6,
+        "major_width": 3.0,
+        "opacity": 0.24,
+        "center": [0.5, 0.65],
+        "falloff": 0.30
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/icon-upvotes.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "mod-tools",
+    "slot": "r2",
+    "label": "Mod Tools",
+    "kind": "render-peek",
+    "peek": "top-right",
+    "label_pos": "bottom",
+    "peek_width_frac": 1.24,
+    "peek_height_frac": 1.24,
+    "peek_cut_x": 100,
+    "peek_cut_y": 118,
+    "shadow": false,
+    "sources": [
+      {
+        "image": "assets/ui-modtools-3d.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "version",
+    "slot": "r3",
+    "label": "reddit",
+    "sublabel": "Community app",
+    "kind": "version-lockup",
+    "sources": [
+      {
+        "image": "assets/reddit-app-icon.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "notifications",
+    "slot": "r4",
+    "label": "Notifications",
+    "kind": "render-float",
+    "shadow": false,
+    "bg": {
+      "dot_matrix": {
+        "base": "#FFFFFF",
+        "color": "#0B1416",
+        "spacing": 28,
+        "dot_radius": 2.2,
+        "opacity": 0.11,
+        "center": [0.5, 0.45],
+        "falloff": 0.48
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/ui-notifications.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 16
+      }
+    ]
+  }
+]

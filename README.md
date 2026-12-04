@@ -35,38 +35,36 @@ Built in production for [Droppy](https://getdroppy.app) on the `macos` 20x12 tem
   <img src="assets/droppy-bento-1600.png" alt="Droppy Release Bento" width="100%">
 </a>
 
-### 2. Lumina 2 (Creative Studio)
+### 2. X (Dark Mode Showcase)
 
-Runnable open-source example (`examples/lumina/`) on the `watchos` 20x12 template showcasing bespoke multi-layer Icon Composer studio icons, concentric ripples, dark pulse rings, a 3D-tilted color inspector, and Liquid Glass keycaps.
+Runnable open-source example (`examples/x/`) on the `ios` 20x12 template with first-class dark theme support (`#000000` obsidian field, `#12161C` charcoal tiles, `#1D9BF0` X Blue accents), native `.glassEffect(.regular)` hero glass, MacBook Pro Space Black and Studio Display XDR Dark bezels, 3D tilted analytics, Liquid Glass keycaps, and multi-layer Icon Composer icons.
 
-<a href="examples/lumina/lumina-bento.png">
-  <img src="assets/lumina-bento-1600.png" alt="Lumina 2 Release Bento" width="100%">
+<a href="examples/x/x-bento.png">
+  <img src="assets/x-bento-1600.png" alt="X Dark Brand Bento Showcase" width="100%">
 </a>
 
-### 3. Kora 3 (Spatial Audio Studio)
+### 3. Reddit (Warm Editorial Showcase)
 
-Runnable open-source example (`examples/kora/`) on the `ios` 20x12 template with a warm emerald, obsidian, and amber-gold palette, MacBook Neo Citrus and Studio Display XDR bezels, isometric EQ stage, and bespoke acoustic Icon Composer icons.
+Runnable open-source example (`examples/reddit/`) on the `watchos` 20x12 template with signature Reddit Orange-Red (`#FF4500`), crisp white tiles, and deep Reddit charcoal (`#0B1416`) contrast, combining bespoke Snoo and Upvotes Icon Composer icons, staggered custom-feed pills, dark pulse rings, chronograph radial ticks, and 3D Mod Tools.
 
-<a href="examples/kora/kora-bento.png">
-  <img src="assets/kora-bento-1600.png" alt="Kora 3 Release Bento" width="100%">
+<a href="examples/reddit/reddit-bento.png">
+  <img src="assets/reddit-bento-1600.png" alt="Reddit Brand Bento Showcase" width="100%">
 </a>
 
-### 4. Flowing 4-Panel Social Media Carousels (`4800 x 1500`)
+### 4. Facebook: Flowing 4-Panel Social Media Carousel (`4800 x 1500`)
 
-One command slices a seamless `4800 x 1500` canvas into four `1200 x 1500` panels (`examples/carousel/panel-{1,2,3,4}.png`) ready for X, Threads, and Instagram, bridging tiles across seams without cutting through text, icons, controls, or the Liquid Glass hero.
+One command slices a seamless `4800 x 1500` canvas into four `1200 x 1500` panels (`examples/carousel/panel-{1,2,3,4}.png`) ready for X, Threads, and Instagram, bridging tiles across seams without cutting through text, icons, controls, or the Liquid Glass hero. Shown below in signature Facebook Blue (`#0866FF`) on `carousel-b`.
 
 <a href="assets/bentokit-carousel-preview.png">
-  <img src="assets/bentokit-carousel-preview.png" alt="Four-Panel Flowing Social Media Carousel" width="100%">
+  <img src="assets/bentokit-carousel-preview.png" alt="Facebook Four-Panel Flowing Social Media Carousel" width="100%">
 </a>
 
 ```bash
 python3 apple-bento/tools/render_bento.py \
-  --tiles examples/lumina/tiles.json \
-  --brand examples/lumina/brand.json \
+  --tiles examples/reddit/tiles.json \
+  --brand examples/reddit/brand.json \
   --template watchos \
-  --carousel carousel-b \
-  --carousel-dir examples/carousel \
-  --out examples/lumina/lumina-bento.png
+  --out examples/reddit/reddit-bento.png
 ```
 
 ### 5. Apple-Grade Procedural Tile Effects
@@ -98,15 +96,15 @@ git clone https://gitlab.com/droppyformac1/bentokit.git
 cd bentokit
 python3 -m pip install pillow numpy
 
-# 2. Customize brand.json (or test directly with examples/lumina/brand.json)
+# 2. Customize brand.json (or test directly with examples/reddit/brand.json or examples/x/brand.json)
 cp brand.example.json brand.json
 
 # 3. Compile native Swift renderers, compose, and run the visual linter
 python3 apple-bento/tools/render_bento.py \
-  --tiles examples/lumina/tiles.json \
-  --brand examples/lumina/brand.json \
+  --tiles examples/reddit/tiles.json \
+  --brand examples/reddit/brand.json \
   --template watchos \
-  --out lumina-preview.png \
+  --out reddit-preview.png \
   --export-1600 \
   --review-dir review
 ```
