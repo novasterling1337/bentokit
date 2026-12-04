@@ -7,7 +7,19 @@ description: "Create Apple-grade release Bentos (3840x2160 20x12 grid) and 4-pan
 
 Build crisp, Apple-keynote-grade release Bentos (`3840 x 2160`, `3200 x 2000`) and 4-panel swipeable social carousels (`4800 x 1500` -> four `1200 x 1500` panels) customized for any product via `brand.json`.
 
-Before composing a slide, read `brand.json` (or `brand.example.json`), `apple-bento/spec.md`, and `CATALOG.md`.
+Before composing a slide, read `apple-bento/spec.md` and `CATALOG.md`.
+
+## 0. One-Prompt Autonomous Workflow (`"Use BentoKit for my next release"`)
+
+When the user says `"use BentoKit for my next release"` (or `"make a Bento and carousel for v2.4"`) in ANY repository, execute end-to-end without asking for boilerplate:
+
+1. **Auto-discover the repo first:** Run `python3 apple-bento/tools/discover_brand.py <repo_root> --write-brand brand.json`.
+   - Read every discovered brand doc (`AGENTS.md`, `CLAUDE.md`, `DESIGN*.md`, existing `brand.json`).
+   - **NEVER override an existing brand with generic defaults.** Adopt the project's existing on-brand wallpapers, color palette, custom fonts, and real `.icon` / app icons automatically.
+2. **Identify what is genuinely new:** Read the discovered `release/notes/upcoming.md`, `CHANGELOG.md`, and recent `git log <last-tag>..HEAD` so every tile showcases real new/upgraded features.
+3. **Capture real app UI (never fake mockups):** Follow `project.ui_capture_strategy` (offscreen compiled SwiftUI/AppKit views for macOS/iOS at 3x; real 2x-3x headless element captures for web; real 3x terminal output for CLI).
+4. **Rotate template & vary tile craft:** Pick `template_rotation.recommended_next_template` so consecutive Bentos never repeat the same 20x12 grid. Mix subtle procedural backgrounds (`bg.rings`, `bg.dot_matrix`, `bg.radial_ticks`, `bg.caustic_bands`, `bg.sonic_arcs`, `bg.pulse_rings`), cutout-matched bezels (`tools/bezel.py`), dual-edge corner peeks, and `staggered-pills` on tall control tiles.
+5. **Render, lint, and visually inspect everything:** Render 4K Bento (`3840 x 2160`) + 1600w web card + 4-panel social carousel (`carousel-b`), verify `lint.py` exits `0` with `0` errors, inspect `hero-proof.png` at 400% and every rendered Bento/carousel image directly before handing off.
 
 ## 1. Mandatory Anti-Slop & Icon Composer Gate (NON-NEGOTIABLE)
 
@@ -53,8 +65,13 @@ Combine at least 6 distinct visual recipes across your 12 to 20 tiles (see `CATA
 - **Photorealistic Hardware Bezels (`tools/bezel.py` + `apple-bento/bezels/`):** 9 transparent-screen Apple hardware frames (MacBook Pro 16" ProLED / Notch, MacBook Neo Citrus, MacBook Air Midnight, Studio Display XDR Silver / Dark, iMac 24", iPhone Pro Titanium) with fail-closed `--screenshot-cutout` validation and optional 3D tilt.
 - **Real 3D Tilted UI Stages (`bin/tilt3d`):** Hardware-accelerated 3D perspective (`left | right | hero-back | isometric | fan-stack`) of ANY real app screenshot PNG with subtle studio sheen and natural grounded shadow.
 - **7-Direction Edge Peeks (`kind: "render-peek"`):** `peek: "bottom" | "top" | "left" | "right" | "bottom-right" | "bottom-left" | "top-right" | "top-left"` with `peek_cut` and `peek_width_frac`, label automatically opposite the bleed.
+- **Staggered Portrait Pills (`kind: "staggered-pills"`):** In tall/portrait tiles (`height >= 0.85 * width`), NEVER float one lonely horizontal toggle or pill in empty whitespace. Stack **3 full-scale borderless pills underneath each other**, alternating edge peeks (**Row 1 peeking off the right edge, Row 2 peeking off the left edge, Row 3 peeking off the right edge**) cleanly above the bottom label.
+- **Optically Centered Stacked Lockups (`kind: "version-lockup"`):** When a narrow tile stacks the app icon above two centered headline lines, `kinds.py` optically centers the entire `[icon + tight gap + text]` lockup together (never pinning the icon to the top edge).
 - **Procedural Tile Effects (`compose.swift`):**
   - `bg.rings` / `bg.ripples`: crisp concentric ripples on white tiles
+  - `bg.dot_matrix`: Apple precision studio micro-dot grid with smooth radial vignette
+  - `bg.radial_ticks`: Apple chronograph / dial major + minor radial ticks (ideal behind timers/tempo/HUD icons)
+  - `bg.caustic_bands`: delicate sweeping Liquid Glass optical light ribbons on white or obsidian tiles
   - `bg.sonic_arcs`: bilateral directional acoustic/signal arcs
   - `bg.pulse_rings`: luminous concentric halos on dark or light tiles
   - `bg.mesh` / `bg.linear`: zero-banding dithered studio gradients

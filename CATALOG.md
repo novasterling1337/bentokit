@@ -133,6 +133,76 @@ Ideal behind an `ictool` timer, audio, alert, or sync icon on a crisp white tile
 }
 ```
 
+### Precision Studio Dot Matrix (`bg.dot_matrix`)
+Ultra-clean micro-dot grid fading smoothly toward the tile edges (razor-sharp on white or obsidian technical/pro tiles):
+```json
+"bg": {
+  "dot_matrix": {
+    "base": "#FFFFFF",
+    "color": "#1D4ED8",
+    "spacing": 26,
+    "dot_radius": 2.6,
+    "opacity": 0.16,
+    "center": [0.5, 0.42],
+    "falloff": 0.46
+  }
+}
+```
+
+### Chronograph Radial Ticks (`bg.radial_ticks`)
+Precision major + minor radial dial tick marks around an icon (ideal for timers, tempo, audio dials, or telemetry):
+```json
+"bg": {
+  "radial_ticks": {
+    "base": "#FFFFFF",
+    "color": "#059669",
+    "count": 60,
+    "major_every": 5,
+    "inner_r": 146,
+    "outer_r": 236,
+    "opacity": 0.24,
+    "center": [0.5, 0.42],
+    "falloff": 0.30
+  }
+}
+```
+
+### Liquid Glass Optical Caustics (`bg.caustic_bands`)
+Delicate sweeping translucent optical light ribbons across a crisp white or obsidian tile (zero harsh neon, zero borders):
+```json
+"bg": {
+  "caustic_bands": {
+    "base": "#FFFFFF",
+    "color": "#2563EB",
+    "accent_color": "#06B6D4",
+    "angle": -26,
+    "bands": 3,
+    "opacity": 0.14,
+    "curve": 0.18
+  }
+}
+```
+
+### Staggered Portrait Pills (`kind: "staggered-pills"`)
+For tall/portrait tiles showcasing horizontal toggles or chips, NEVER float one lonely pill. Stack 3 full-scale pills alternating Right -> Left -> Right edge peeks:
+```json
+{
+  "id": "metal-toggle",
+  "slot": "c6",
+  "label": "Instant toggle controls",
+  "kind": "staggered-pills",
+  "pill_width_frac": 1.04,
+  "pill_gap": 28,
+  "peek_bleed": 0.14,
+  "shadow": false,
+  "sources": [
+    {"image": "assets/ui-toggle-pill.png", "render_scale": 3, "native": true, "min_text_pt": 23},
+    {"image": "assets/ui-toggle-2.png", "render_scale": 3, "native": true, "min_text_pt": 23},
+    {"image": "assets/ui-toggle-3.png", "render_scale": 3, "native": true, "min_text_pt": 23}
+  ]
+}
+```
+
 ### Directional Sonic / Wireless Arcs (`bg.sonic_arcs`)
 Bilateral acoustic or signal arcs radiating cleanly left and right behind a device, speaker, or AirPods tile:
 ```json
@@ -222,7 +292,13 @@ Uses single-pass `.glassEffect(.regular)` pure white `0.55` (`stack=1`, `shadow=
 
 ---
 
-## 7. Templates Included
+## 7. Zero-Config Repo Auto-Discovery (`tools/discover_brand.py`)
+
+```bash
+python3 apple-bento/tools/discover_brand.py /path/to/your/repo --write-brand brand.json
+```
+
+## 8. Templates Included
 
 - **16:9 / 16:10 Bento Slides (`20x12` module):** `macos`, `ios`, `ipados`, `tvos`, `visionos`, `watchos`
 - **4-Panel Social Carousels (`4800x1500` -> four `1200x1500` panels):** `carousel-a`, `carousel-b`, `carousel-c`

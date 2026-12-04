@@ -17,6 +17,14 @@
   </a>
 </p>
 
+## One Prompt: `"Use BentoKit for my next release"`
+
+Install `skill/bentokit/` into Claude Code, Codex, Antigravity, or Cursor and ask your agent to build your release Bento and 4-panel social carousel. Built-in `apple-bento/tools/discover_brand.py` automatically scans your repository for existing brand docs, color tokens, fonts, `.icon` bundles, high-resolution wallpapers, changelog deltas, and previously used templates so your agent adopts your real brand and real rendered app UI automatically with zero boilerplate.
+
+```bash
+python3 apple-bento/tools/discover_brand.py /path/to/your/repo --write-brand brand.json
+```
+
 ## Showcase
 
 ### 1. [Droppy](https://getdroppy.app)
@@ -61,14 +69,23 @@ python3 apple-bento/tools/render_bento.py \
   --out examples/lumina/lumina-bento.png
 ```
 
+### 5. Apple-Grade Procedural Tile Effects
+
+Beyond concentric ripples, BentoKit's Swift CoreGraphics composer renders precision studio dot matrices (`bg.dot_matrix`), chronograph dial ticks (`bg.radial_ticks`), sweeping Liquid Glass optical caustics (`bg.caustic_bands`), bilateral sonic arcs (`bg.sonic_arcs`), and dark pulse rings (`bg.pulse_rings`) natively with triangular dithering and zero banding.
+
+<a href="assets/bentokit-effects-preview.png">
+  <img src="assets/bentokit-effects-preview.png" alt="Procedural Apple-Grade Tile Effects" width="100%">
+</a>
+
 ## What's Inside
 
+- **Zero-config brand and release auto-discovery (`tools/discover_brand.py`)**: inspects any Mac, iOS, web, or CLI repo for brand guidelines, `.icon` bundles, wallpapers, color tokens, changelog changes, and template rotation.
 - **Six Apple 20x12 Bento templates and three 4-panel carousels**: `macos`, `ios`, `ipados`, `tvos`, `visionos`, `watchos` (`3840 x 2160` 16:9 and `3200 x 2000` 16:10, showcased above across `tvos`, `macos`, `watchos`, and `ios`) plus `carousel-a`, `carousel-b`, `carousel-c` (`4800 x 1500` -> four `1200 x 1500` panels).
 - **Native macOS 27 Liquid Glass (`bin/glassword`, `bin/glyph`, `bin/keycaps`)**: offscreen Metal `CARenderer` captures of smooth `.glassEffect(.regular)` hero wordmarks with automatic 400% rim refraction proofs, brand-gradient SF Symbol strips, and borderless shortcut keycaps.
 - **SOTA multi-layer Apple Icon Composer builder (`tools/make_icon.py`)**: authors overlapping vector SVG `.icon` bundles and renders them via Xcode's `ictool --platform macOS --design-generation 27` (`Default`, `Dark`, `ClearLight`, `ClearDark`).
-- **Nine bundled photorealistic hardware bezels (`apple-bento/bezels/` + `tools/bezel.py`)**: MacBook Pro 16" ProLED (with and without Camera Island), MacBook Pro 16" Notch, MacBook Neo Citrus, MacBook Air Midnight, Studio Display XDR (Silver and Dark), iMac 24", and iPhone Pro Natural Titanium, with fail-closed cutout matching (`proled`, `notch`, `notchless`, `dynamic-island`).
-- **Core Animation 3D tilted UI stages (`bin/tilt3d`)**: hardware-accelerated 3D perspective transforms (`left`, `right`, `hero-back`, `isometric`, `fan-stack`) with studio sheen and soft grounded shadows.
-- **7-direction edge peeks and procedural backgrounds**: `top`, `bottom`, `left`, `right`, `bottom-right`, `bottom-left`, `top-right`, `top-left` peeks plus concentric ripples (`bg.rings`), bilateral sonic arcs (`bg.sonic_arcs`), luminous pulse rings (`bg.pulse_rings`), dithered meshes (`bg.mesh`), and 10 studio wave backdrops (`bin/backdrop`).
+- **Nine bundled photorealistic hardware bezels (`apple-bento/bezels/` + `tools/bezel.py`)**: MacBook Pro 16" ProLED (with and without Camera Island), MacBook Pro 16" Notch, MacBook Neo Citrus, MacBook Air, Studio Display XDR (Silver and Dark), iMac 24", and iPhone Pro Natural Titanium, with fail-closed cutout matching (`proled`, `notch`, `notchless`, `dynamic-island`).
+- **Core Animation 3D tilted UI stages (`bin/tilt3d`) and staggered portrait pills (`staggered-pills`)**: hardware-accelerated 3D perspective stages (`left`, `right`, `hero-back`, `isometric`, `fan-stack`) plus alternating Right -> Left -> Right edge-peeking control stacks for tall tiles.
+- **7-direction edge peeks and procedural backgrounds**: `top`, `bottom`, `left`, `right`, `bottom-right`, `bottom-left`, `top-right`, `top-left` peeks plus `bg.rings`, `bg.dot_matrix`, `bg.radial_ticks`, `bg.caustic_bands`, `bg.sonic_arcs`, `bg.pulse_rings`, `bg.mesh`, and 10 studio wave backdrops (`bin/backdrop`).
 - **Automated zero-upscale composer and visual linter (`bin/compose`, `tools/lint.py`)**: enforces 1:1 sharpness, clean transparent edges, UI text legibility floors (`>= 20 px` on Bentos, `>= 25 px` on carousels), white-tile balance, sentence case, and carousel seam safety.
 
 ## Quickstart

@@ -43,10 +43,11 @@ Rotate templates across releases (`macos`, `ios`, `ipados`, `tvos`, `visionos`, 
 | R9 | Side / version lockup | App icon beside (or stacked above) brand-gradient release title + channel/version | `version-lockup` / `icon-beside` |
 | R10 | Card sequence | 3+ related cards/covers side by side at uniform height | `card-sequence` |
 | R11 | Text UI | Real typographic UI component (command output, lyrics, transcript, code snippet) rendered large | `render-float` / `render-peek` |
-| R12 | Concentric ripples / sonic arcs / pulse rings | Soft procedural `bg.rings`, `bg.sonic_arcs`, or `bg.pulse_rings` behind one focal icon, device, or lens | `icon` / `render-float` / `render-peek` |
+| R12 | Procedural studio effects | Soft code-drawn `bg.rings`, `bg.dot_matrix`, `bg.radial_ticks`, `bg.caustic_bands`, `bg.sonic_arcs`, or `bg.pulse_rings` behind one focal icon, device, glyph row, or control | `icon` / `icon-row` / `render-float` / `render-peek` |
 | R13 | Photorealistic hardware bezel | Transparent-screen Apple hardware bezel (`tools/bezel.py` + `apple-bento/bezels/` with fail-closed `--screenshot-cutout`: MacBook Pro ProLED/Notch, MacBook Neo, Studio Display XDR, iMac, iPhone) rendered **large and bold**, peeking cleanly from a tile corner/edge (`bottom-right`, `bottom`) with the label anchored opposite | `render-peek` |
-| R14 | 3D tilted UI stage | Real app UI screenshot rendered in crisp 3D perspective (`bin/tilt3d`: `left`, `right`, `hero-back`, `isometric`, `fan-stack`), peeking boldly from a corner/edge (e.g. `top-right` with label below) | `render-peek` / `render-float` |
+| R14 | 3D tilted UI stage | Real app UI screenshot rendered in crisp 3D perspective (`bin/tilt3d`: `left`, `right`, `hero-back`, `isometric`, `fan-stack`), peeking boldly from a corner/edge (`top-right` bleeding off both top and right edges, or `top` center-top) | `render-peek` / `render-float` |
 | R15 | Liquid Glass keycaps | Real `.glassEffect` shortcut keycaps (`bin/keycaps`) over a coloured studio wall or white tile | `wall-float` / `render-float` |
+| R16 | Staggered portrait pills | 3 full-scale horizontal control pills stacked cleanly inside a tall/portrait tile, alternating Right -> Left -> Right edge peeks above the bottom label | `staggered-pills` |
 | Hero | Liquid Glass wordmark | Brand + major version (e.g. `"Lumina 2"`) in real `.glassEffect`, vertically centred (`capmid=0.49`) over hero wallpaper | `hero` |
 
 ## 4. Hero & Accent Wallpapers

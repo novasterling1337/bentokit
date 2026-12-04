@@ -169,7 +169,7 @@ def classify_bg(bg, base):
     if isinstance(bg, str):
         L = lum(hex_rgb(bg))
         return ('white' if L >= 0.92 else 'dark' if L <= 0.13 else 'coloured'), bg.upper()[:7], L
-    if any(k in bg for k in ('linear', 'rings', 'ripples', 'sonic_arcs', 'pulse_rings', 'mesh')):
+    if any(k in bg for k in ('linear', 'rings', 'ripples', 'sonic_arcs', 'pulse_rings', 'dot_matrix', 'radial_ticks', 'caustic_bands', 'mesh')):
         if 'linear' in bg:
             stops = [c if isinstance(c, str) else c.get('color', '#808080') for c in bg['linear'].get('stops', [])]
             key = 'linear:' + ','.join(stops)
@@ -177,7 +177,7 @@ def classify_bg(bg, base):
             stops = [c for c in bg['mesh'].get('colors', []) if isinstance(c, str)]
             key = 'mesh:' + ','.join(stops)
         else:
-            pk = next(k for k in ('rings', 'ripples', 'sonic_arcs', 'pulse_rings') if k in bg)
+            pk = next(k for k in ('rings', 'ripples', 'sonic_arcs', 'pulse_rings', 'dot_matrix', 'radial_ticks', 'caustic_bands') if k in bg)
             r = bg[pk]
             key = f'{pk}:' + ','.join(c for c in (r.get('base'), r.get('color')) if isinstance(c, str))
             stops = [r.get('base') if isinstance(r.get('base'), str) else '#FFFFFF']

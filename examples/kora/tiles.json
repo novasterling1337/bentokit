@@ -45,19 +45,21 @@
     "label": "Adaptive tempo",
     "kind": "icon",
     "bg": {
-      "rings": {
+      "radial_ticks": {
         "base": "#FFFFFF",
-        "color": "#10B981",
+        "color": "#059669",
+        "count": 60,
+        "major_every": 5,
+        "inner_r": 146,
+        "outer_r": 236,
+        "minor_width": 1.6,
+        "major_width": 3.0,
+        "opacity": 0.24,
         "center": [
           0.5,
           0.42
         ],
-        "count": 7,
-        "spacing": 42,
-        "width": 16,
-        "opacity": 0.13,
-        "start": 95,
-        "falloff": 0.25
+        "falloff": 0.3
       }
     },
     "sources": [
@@ -291,7 +293,21 @@
         "image": "assets/icon-midi.png",
         "min_text_pt": 0
       }
-    ]
+    ],
+    "bg": {
+      "dot_matrix": {
+        "base": "#FFFFFF",
+        "color": "#059669",
+        "spacing": 26,
+        "dot_radius": 2.6,
+        "opacity": 0.16,
+        "center": [
+          0.5,
+          0.42
+        ],
+        "falloff": 0.46
+      }
+    }
   },
   {
     "id": "audio-units",

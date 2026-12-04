@@ -162,7 +162,18 @@
         "image": "assets/glyph-row.png",
         "min_text_pt": 0
       }
-    ]
+    ],
+    "bg": {
+      "caustic_bands": {
+        "base": "#FFFFFF",
+        "color": "#2563EB",
+        "accent_color": "#06B6D4",
+        "angle": -24,
+        "bands": 3,
+        "opacity": 0.13,
+        "curve": 0.18
+      }
+    }
   },
   {
     "id": "unified-search",
@@ -177,13 +188,27 @@
         "native": true,
         "min_text_pt": 18
       }
-    ]
+    ],
+    "bg": {
+      "dot_matrix": {
+        "base": "#FFFFFF",
+        "color": "#2563EB",
+        "spacing": 26,
+        "dot_radius": 2.4,
+        "opacity": 0.14,
+        "center": [
+          0.5,
+          0.44
+        ],
+        "falloff": 0.48
+      }
+    }
   },
   {
     "id": "metal-toggle",
     "slot": "c6",
     "label": "Instant toggle controls",
-    "kind": "render-float",
+    "kind": "staggered-pills",
     "shadow": false,
     "sources": [
       {
@@ -191,8 +216,23 @@
         "render_scale": 3,
         "native": true,
         "min_text_pt": 23
+      },
+      {
+        "image": "assets/ui-toggle-2.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 23
+      },
+      {
+        "image": "assets/ui-toggle-3.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 23
       }
-    ]
+    ],
+    "pill_width_frac": 1.04,
+    "pill_gap": 28,
+    "peek_bleed": 0.14
   },
   {
     "id": "flow-timer",

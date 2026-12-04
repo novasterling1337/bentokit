@@ -172,7 +172,7 @@ def build_tile(slot, e, ctx, base, work, brand=None):
         t['seam_bridge'] = True
 
     bg_raw = e.get('bg')
-    proc_light_key = next((k for k in ('rings', 'ripples', 'sonic_arcs', 'pulse_rings') if isinstance(bg_raw, dict) and k in bg_raw), None)
+    proc_light_key = next((k for k in ('rings', 'ripples', 'sonic_arcs', 'pulse_rings', 'dot_matrix', 'radial_ticks', 'caustic_bands') if isinstance(bg_raw, dict) and k in bg_raw), None)
     is_proc_light = bool(proc_light_key) and _hex_lum(bg_raw[proc_light_key].get('base', '#FFFFFF')) >= 0.7
     is_dark_hex = isinstance(bg_raw, str) and _hex_lum(bg_raw) < 0.35
     on_colour = (kind in COLOUR_KINDS) or is_dark_hex or (isinstance(bg_raw, dict) and not is_proc_light and kind not in ('hero',))
@@ -343,6 +343,31 @@ def build_tile(slot, e, ctx, base, work, brand=None):
                 t['layers'].append(layer(sv, k * f, xx, (h - band - size(sv)[1] * k * f) / 2 + 10 * s, sh))
                 xx += wd * f + gap
         t['bg'] = wall_bg(e, slot['rect'], work, tid, base, brand) if isinstance(bg_raw, dict) else (bg_raw or surface_light)
+    elif kind == 'staggered-pills':
+        # Tall/portrait tile alternating edge-peeking pills: Row 1 right, Row 2 left, Row 3 right
+        n = len(srcs)
+        avail_h = h - band - 48 * s
+        gap = e.get('pill_gap', 28) * s
+        max_ph = (avail_h - gap * max(n - 1, 0)) / max(n, 1)
+        wf = e.get('pill_width_frac', 0.96)
+        bleed_frac = e.get('peek_bleed', 0.14)
+        ks = [fit_k(sv, w * wf, max_ph, tid, ctx['floor'], w * max(1.12, wf), max_ph * 1.12) for sv in srcs]
+        k_uni = min(ks) if e.get('uniform_scale', True) else None
+        if k_uni is not None:
+            ks = [k_uni] * n
+        hs = [size(sv)[1] * k for sv, k in zip(srcs, ks)]
+        tot_h = sum(hs) + gap * max(n - 1, 0)
+        y0 = (h - band - tot_h) / 2 + 12 * s if pos == 'bottom' else band + (h - band - tot_h) / 2 - 12 * s
+        t['layers'] = []
+        yy = y0
+        for i, (sv, k, ph) in enumerate(zip(srcs, ks, hs)):
+            pw = size(sv)[0] * k
+            bleed = pw * bleed_frac
+            # Alternating Right -> Left -> Right edge peeks
+            x0 = (w - pw + bleed) if (i % 2 == 0) else (-bleed)
+            t['layers'].append(layer(sv, k, x0, yy, sh))
+            yy += ph + gap
+        t['bg'] = wall_bg(e, slot['rect'], work, tid, base, brand) if isinstance(bg_raw, dict) else (bg_raw or surface_light)
     elif kind == 'version-lockup':
         title_px = round(ctx['label_px'] * 1.17, 2)
         sub_px = ctx['label_px']
@@ -366,14 +391,18 @@ def build_tile(slot, e, ctx, base, work, brand=None):
             t['headline'] = {'lines': lines, 'leading': 1.18, 'align': 'left', 'pos': 'center',
                              'box': [round(bx, 2), 0, round(w - bx - 30 * s, 2), h]}
         else:
-            # Stack icon cleanly above two centered lines so text is never shrunk
-            sz_top = min(0.42 * h, 0.42 * w)
+            # Stack icon cleanly above two centered lines and optically center the ENTIRE lockup group together
+            sz_top = min(0.42 * h, 0.44 * w)
             k_top = fit_k(srcs[0], sz_top, sz_top, tid)
-            iy = 46 * s
+            icon_h = ih * k_top
+            gap_y = 32 * s
+            txt_h = (title_px * 1.18 + sub_px) if sub_txt else title_px
+            group_h = icon_h + gap_y + txt_h
+            iy = max(36 * s, (h - group_h) * 0.48)
             t['layers'] = [layer(srcs[0], k_top, (w - iw * k_top) / 2, iy, {'y': round(7 * s), 'blur': round(20 * s), 'alpha': 0.16})]
-            ty = iy + ih * k_top + 28 * s
+            ty = iy + icon_h + gap_y
             t['headline'] = {'lines': lines, 'leading': 1.15, 'align': 'center', 'pos': 'center',
-                             'box': [round(30 * s, 2), round(ty, 2), round(w - 60 * s, 2), round(h - ty - 28 * s, 2)]}
+                             'box': [round(30 * s, 2), round(ty, 2), round(w - 60 * s, 2), round(txt_h + 14 * s, 2)]}
         return _finish(t, e, kind)
     else:
         raise SystemExit(f'{tid}: unknown kind {kind}')

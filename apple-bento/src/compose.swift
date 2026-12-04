@@ -433,6 +433,117 @@ func meshBG(_ j: J, _ w: Int, _ h: Int, _ id: String) -> CGImage {
     }
 }
 
+/// Smoothstep helper for razor-sharp analytic anti-aliasing
+@inline(__always) func smoothstep(_ e0: Double, _ e1: Double, _ x: Double) -> Double {
+    let t = max(0.0, min(1.0, (x - e0) / max(e1 - e0, 1e-9)))
+    return t * t * (3.0 - 2.0 * t)
+}
+/// bg.dot_matrix: Apple precision studio micro-dot grid with smooth radial edge vignette.
+func dotMatrixBG(_ j: J, _ w: Int, _ h: Int) -> CGImage {
+    let base = rgbOf(color(j["base"] ?? "#FFFFFF"))
+    let col = rgbOf(color(j["color"] ?? "#1D4ED8"))
+    let sp = max(num(j["spacing"], 26), 6.0)
+    let rad = max(num(j["dot_radius"], 2.8), 0.7)
+    let op = num(j["opacity"], 0.18)
+    let ctr = (j["center"] as? [Any]).map { (num($0[0], 0.5), num($0[1], 0.45)) } ?? (num(j["cx"], 0.5), num(j["cy"], 0.45))
+    let falloff = max(num(j["falloff"], 0.44), 0.12)
+    let innerClear = max(num(j["inner_clear"], 0.0), 0.0)
+    let cx = ctr.0 * Double(w), cy = ctr.1 * Double(h)
+    let maxR = hypot(Double(w) * 0.5, Double(h) * 0.5) * (falloff * 1.45)
+    return ditheredImage(w, h) { x, y in
+        let dx = x - cx, dy = y - cy
+        let gx = dx - (dx / sp).rounded() * sp
+        let gy = dy - (dy / sp).rounded() * sp
+        let d = hypot(gx, gy)
+        let r = hypot(dx, dy)
+        let vig = exp(-pow(r / max(maxR, 1.0), 2.3))
+        let clearMask = innerClear > 0 ? smoothstep(innerClear * 0.65, innerClear, r) : 1.0
+        // Gentle optical dot-size taper near perimeter for Apple studio refinement
+        let localRad = rad * (0.72 + 0.28 * vig)
+        let dotA = (1.0 - smoothstep(localRad - 0.65, localRad + 0.65, d)) * vig * clearMask
+        return lerp(base, col, min(1.0, op * dotA))
+    }
+}
+/// bg.radial_ticks: Apple chronograph / precision dial radial ticks (major + minor hairlines).
+func radialTicksBG(_ j: J, _ w: Int, _ h: Int) -> CGImage {
+    let base = rgbOf(color(j["base"] ?? "#FFFFFF"))
+    let col = rgbOf(color(j["color"] ?? "#10B981"))
+    let count = max(Int(num(j["count"], 60)), 12)
+    let majorEvery = max(Int(num(j["major_every"], 5)), 1)
+    let innerR = max(num(j["inner_r"], 148), 20.0)
+    let outerR = max(num(j["outer_r"], 238), innerR + 12.0)
+    let minorW = max(num(j["minor_width"], 1.5), 0.5)
+    let majorW = max(num(j["major_width"], 2.8), minorW)
+    let op = num(j["opacity"], 0.24)
+    let ctr = (j["center"] as? [Any]).map { (num($0[0], 0.5), num($0[1], 0.42)) } ?? (num(j["cx"], 0.5), num(j["cy"], 0.42))
+    let falloff = num(j["falloff"], 0.35)
+    let cx = ctr.0 * Double(w), cy = ctr.1 * Double(h)
+    let step = (2.0 * .pi) / Double(count)
+    return ditheredImage(w, h) { x, y in
+        let dx = x - cx, dy = y - cy
+        let r = hypot(dx, dy)
+        if r < innerR - 4 || r > outerR + 4 { return base }
+        var th = atan2(dy, dx) + .pi * 0.5
+        if th < 0 { th += 2.0 * .pi }
+        let rawIdx = (th / step).rounded()
+        let idx = (Int(rawIdx) % count + count) % count
+        let isMajor = (idx % majorEvery == 0)
+        let dTheta = abs(th - rawIdx * step)
+        let dPerp = r * dTheta
+        let halfW = (isMajor ? majorW : minorW) * 0.5
+        let span = outerR - innerR
+        let r0 = isMajor ? innerR : innerR + span * 0.22
+        let r1 = isMajor ? outerR : outerR - span * 0.22
+        let capIn = smoothstep(r0 - 0.8, r0 + 0.8, r)
+        let capOut = 1.0 - smoothstep(r1 - 0.8, r1 + 0.8, r)
+        let lineA = (1.0 - smoothstep(halfW - 0.65, halfW + 0.65, dPerp)) * capIn * capOut
+        let tRad = max(0.0, min(1.0, (r - r0) / max(r1 - r0, 1.0)))
+        let radFade = 1.0 - falloff * tRad
+        let strength = (isMajor ? 1.0 : 0.52) * radFade
+        return lerp(base, col, min(1.0, op * strength * lineA))
+    }
+}
+/// bg.caustic_bands: delicate Apple Liquid Glass sweeping optical caustic light ribbons.
+func causticBandsBG(_ j: J, _ w: Int, _ h: Int) -> CGImage {
+    let base = rgbOf(color(j["base"] ?? "#FFFFFF"))
+    let col = rgbOf(color(j["color"] ?? "#2563EB"))
+    let acc = rgbOf(color(j["accent_color"] ?? j["accent"] ?? j["color"] ?? "#06B6D4"))
+    let angleDeg = num(j["angle"], -26.0)
+    let bands = max(Int(num(j["bands"], 3)), 1)
+    let op = num(j["opacity"], 0.14)
+    let curve = num(j["curve"], 0.18)
+    let th = angleDeg * .pi / 180.0
+    let ca = cos(th), sa = sin(th)
+    return ditheredImage(w, h) { x, y in
+        let u = (x / Double(w)) - 0.5
+        let v = (y / Double(h)) - 0.5
+        // Rotated coordinates along and across the ribbon sweep
+        let s = u * ca - v * sa
+        let t = u * sa + v * ca
+        var total = 0.0
+        var mixW = 0.0
+        for k in 0..<bands {
+            let kf = Double(k) / Double(max(bands - 1, 1))
+            let centerT = (kf - 0.5) * 0.56
+            let phase = s * (3.1 + Double(k) * 0.55) + Double(k) * 1.15
+            let bend = curve * sin(phase) + (curve * 0.35) * cos(phase * 1.7)
+            let dist = t - (centerT + bend)
+            let wMain = 0.11 + 0.03 * sin(s * 2.2 + Double(k))
+            // Soft translucent glass ribbon + crisp delicate specular caustic ridge
+            let body = exp(-pow(dist / wMain, 2.0))
+            let ridge = 0.55 * exp(-pow((dist - wMain * 0.32) / (wMain * 0.24), 2.0))
+            let bandVal = (body * 0.72 + ridge) * (1.0 - 0.16 * Double(k))
+            total += bandVal
+            mixW += bandVal * kf
+        }
+        // Soft natural vignette so ribbons breathe smoothly inside the squircle without edge harshness
+        let edge = exp(-pow(hypot(u * 1.15, v * 1.25), 2.8) * 0.9)
+        let a = min(1.0, op * total * edge)
+        let ribbonCol = lerp(col, acc, total > 1e-6 ? min(1.0, mixW / total) : 0.5)
+        return lerp(base, ribbonCol, a)
+    }
+}
+
 // MARK: - tiles
 var manifestTiles: [J] = []
 var guideRects: [(CGRect, CGRect)] = []
@@ -465,6 +576,9 @@ func renderTile(_ t: J, into c: CGContext, origin: CGPoint) -> J {
             if let rj = (bg["rings"] ?? bg["ripples"]) as? J { proc = ringsBG(rj, Int(local.width), Int(local.height)); procName = "rings" }
             if let aj = bg["sonic_arcs"] as? J { proc = sonicArcsBG(aj, Int(local.width), Int(local.height)); procName = "sonic_arcs" }
             if let pj = bg["pulse_rings"] as? J { proc = pulseRingsBG(pj, Int(local.width), Int(local.height)); procName = "pulse_rings" }
+            if let dj = bg["dot_matrix"] as? J { proc = dotMatrixBG(dj, Int(local.width), Int(local.height)); procName = "dot_matrix" }
+            if let tj = bg["radial_ticks"] as? J { proc = radialTicksBG(tj, Int(local.width), Int(local.height)); procName = "radial_ticks" }
+            if let cj = bg["caustic_bands"] as? J { proc = causticBandsBG(cj, Int(local.width), Int(local.height)); procName = "caustic_bands" }
             if let mj = bg["mesh"] as? J { proc = meshBG(mj, Int(local.width), Int(local.height), id); procName = "mesh" }
             if let p = proc {
                 c.saveGState(); c.translateBy(x: 0, y: local.height); c.scaleBy(x: 1, y: -1)
