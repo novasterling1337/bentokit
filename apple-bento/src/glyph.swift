@@ -12,7 +12,9 @@
 //   --pitch PX       centre-to-centre distance in a row (Apple reference: ~155 px for ~115 px glyphs at 3840)
 //   --stops          row colours swept left to right (default #1D4ED8,#3B82F6,#06B6D4)
 //   --weight         regular|medium|semibold|bold|heavy (default semibold)
-//   --glass clear|regular (default clear), --tint A (default 1.0), --tint-rgb r,g,b or glyph, --stack N
+//   --glass clear|regular (default: auto, .clear on light tiles / .regular on dark tiles for zero dark cutout pools)
+//   --tint A         glass tint opacity (default 0.88 light / 0.76 dark, auto-clamped to 0.62 for near-white dark-tile glyphs)
+//   --spill PX       outline mask dilation (default 0 for razor-sharp inner cutouts like >_ and lock keyholes)
 //   --scale S        render scale in px per point (default 3)
 //   --bg #hex        tile colour the glass sees and is matted against (default #FFFFFF)
 //   --matte          write an opaque PNG on --bg instead of a transparent un-matted PNG
@@ -49,7 +51,7 @@ let pitch = named["pitch"].flatMap(Double.init) ?? 0
 if names.count > 1 && pitch <= 0 { fail("a row needs --pitch PX") }
 let scale = CGFloat(named["scale"].flatMap(Double.init) ?? 3)
 let pad = CGFloat(named["pad"].flatMap(Double.init) ?? 12)
-let spill = CGFloat(named["spill"].flatMap(Double.init) ?? 2)
+let spill = CGFloat(named["spill"].flatMap(Double.init) ?? 0)
 let weights: [String: NSFont.Weight] = ["regular": .regular, "medium": .medium, "semibold": .semibold, "bold": .bold, "heavy": .heavy]
 let weight = weights[named["weight"] ?? "semibold"] ?? .semibold
 
@@ -290,18 +292,30 @@ struct OutlineShape: Shape {
         return Path(path.copy(using: &t)!)
     }
 }
-let glassKind = named["glass"] ?? "clear"
+let bgLum = 0.2126 * bgRGB.r + 0.7152 * bgRGB.g + 0.0722 * bgRGB.b
+let isDarkBg = (named["scheme"] == "dark") || (named["scheme"] == nil && bgLum < 0.25)
+let glassKind = named["glass"] ?? (isDarkBg ? "regular" : "clear")
 let usesGlass = mode == "jelly" || mode == "glass"
 func swiftColor(_ c: RGB) -> Color { Color(.sRGB, red: c.r, green: c.g, blue: c.b) }
-let tintA = named["tint"].flatMap(Double.init) ?? 1.0
+let tintA = named["tint"].flatMap(Double.init) ?? (isDarkBg ? 0.76 : 0.88)
 let stack = Int(named["stack"] ?? "1") ?? 1
 func tintColor(_ i: Int) -> Color {
     if let t = named["tint-rgb"], t != "glyph" { let v = t.split(separator: ",").map { Double($0)! }; return Color(.sRGB, red: v[0], green: v[1], blue: v[2]) }
     let c = colors[i]; return Color(.sRGB, red: c.r, green: c.g, blue: c.b)
 }
+func effectiveTint(_ i: Int) -> Double {
+    if tintA <= 0 { return 0 }
+    if named["tint"] != nil { return tintA }
+    let c = colors[i]
+    let cLum = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b
+    // Keep pure white / near-white glyphs translucent with visible glass rim depth instead of flat blowout
+    if isDarkBg && cLum > 0.86 { return min(tintA, 0.62) }
+    return tintA
+}
 func glass(_ i: Int) -> Glass {
     let base: Glass = glassKind == "regular" ? .regular : .clear
-    return tintA > 0 ? base.tint(tintColor(i).opacity(tintA)) : base
+    let a = effectiveTint(i)
+    return a > 0 ? base.tint(tintColor(i).opacity(a)) : base
 }
 struct Scene: View {
     let withGlass: Bool
@@ -345,7 +359,7 @@ final class OffscreenWindow: NSWindow {
     let host = NSHostingView(rootView: Scene(withGlass: withGlass))
     let win = OffscreenWindow(contentRect: CGRect(x: -20000, y: -20000, width: Wpt, height: Hpt), styleMask: [.borderless], backing: .buffered, defer: true)
     win.isReleasedWhenClosed = false; win.isOpaque = false; win.backgroundColor = .clear; win.hasShadow = false
-    win.appearance = NSAppearance(named: named["scheme"] == "dark" ? .darkAqua : .aqua)
+    win.appearance = NSAppearance(named: isDarkBg ? .darkAqua : .aqua)
     host.frame = CGRect(x: 0, y: 0, width: Wpt, height: Hpt); win.contentView = host; host.wantsLayer = true
     let dev = MTLCreateSystemDefaultDevice()!, q = dev.makeCommandQueue()!
     let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: pw, height: ph, mipmapped: false)
