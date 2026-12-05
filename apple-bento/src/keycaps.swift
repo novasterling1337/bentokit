@@ -27,7 +27,7 @@ let keySizePx = CGFloat(max(16.0, named["size"].flatMap(Double.init) ?? 156))
 let gapPx = CGFloat(named["gap"].flatMap(Double.init) ?? 28)
 let scheme = (named["scheme"] ?? "dark").lowercased()
 let isLight = (scheme == "light")
-let tintOpacity = Double(named["tint"] ?? (isLight ? "0.42" : "0.26")) ?? (isLight ? 0.42 : 0.26)
+let tintOpacity = Double(named["tint"] ?? (isLight ? "0.42" : "0.30")) ?? (isLight ? 0.42 : 0.30)
 let shadowScale = max(0.0, Double(named["shadow"] ?? "1.0") ?? 1.0)
 
 // Render at true 2x Retina scale while preserving exact requested pixel dimensions
@@ -42,8 +42,16 @@ func parseHex(_ s: String) -> (Double, Double, Double) {
     guard t.count == 6, let v = Int(t, radix: 16) else { return isLight ? (0.93, 0.94, 0.97) : (0.14, 0.19, 0.58) }
     return (Double((v >> 16) & 255) / 255, Double((v >> 8) & 255) / 255, Double(v & 255) / 255)
 }
+func wcagLuminance(_ rgb: (Double, Double, Double)) -> Double {
+    func lin(_ c: Double) -> Double {
+        c <= 0.04045 ? (c / 12.92) : pow((c + 0.055) / 1.055, 2.4)
+    }
+    return 0.2126 * lin(rgb.0) + 0.7152 * lin(rgb.1) + 0.0722 * lin(rgb.2)
+}
+
 // For light mode on white tiles, sample real .glassEffect over a cool alabaster studio surface so frosted glass has crisp physical materiality
 let bgRGB = parseHex(named["bg"] ?? (isLight ? "#ECEDF4" : "#2638A8"))
+let bgLum = wcagLuminance(bgRGB)
 let lightSurfaceRGB: (Double, Double, Double) = {
     if !isLight { return bgRGB }
     // If caller passed pure white #FFFFFF for a white tile, lift glass surface slightly to cool studio pearl so frosted glass reads crisply
@@ -128,19 +136,63 @@ struct KeycapLabelView: View {
 struct KeycapRowView: View {
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: cornerPt, style: .continuous)
-        let ink = isLight ? Color(.sRGB, red: 0.11, green: 0.115, blue: 0.125, opacity: 0.94) : Color.white.opacity(0.96)
+        let ink = isLight ? Color(.sRGB, red: 0.11, green: 0.115, blue: 0.125, opacity: 0.95) : Color.white.opacity(0.98)
         let sampleRGB = isLight ? lightSurfaceRGB : bgRGB
+        // Adaptive smoked-glass depth for dark scheme: deepen bright coloured tiles (#1D9BF0, #FF4500) so white
+        // SF Symbols always achieve >= 7:1 contrast, while softly lifting deep obsidian (#0C0E14) tiles.
+        let isObsidianBg = !isLight && bgLum < 0.025
+        let smokeUnderOpacity: Double = {
+            if isLight || isObsidianBg { return 0.0 }
+            // Target deepened body luminance <= 0.075 across any vivid colour while preserving tile hue
+            let scaled = 0.28 + min(0.42, sqrt(max(0.0, bgLum)) * 0.70)
+            return min(0.68, max(0.30, scaled))
+        }()
+        // Keep .glassEffect's own tint restrained so native Liquid Glass specular edge refraction shines crisply
+        let darkGlassTint = Color.black.opacity(
+            isObsidianBg
+                ? min(0.26, max(0.14, tintOpacity * 0.65))
+                : min(0.24, max(0.12, tintOpacity * 0.58))
+        )
         ZStack {
             Color(.sRGB, red: sampleRGB.0, green: sampleRGB.1, blue: sampleRGB.2)
             HStack(spacing: gapPt) {
                 ForEach(Array(keys.enumerated()), id: \.offset) { idx, label in
                     let kw = widthsPt[idx]
                     ZStack {
-                        // Pure native SwiftUI Liquid Glass body (zero fake stroke bevels)
-                        Color.clear
-                            .glassEffect(.regular.tint(Color.white.opacity(tintOpacity)), in: shape)
+                        if !isLight {
+                            if isObsidianBg {
+                                // Subtle elevated smoked-slate base so dark keycaps separate crisply on obsidian tiles
+                                shape.fill(
+                                    LinearGradient(
+                                        stops: [
+                                            .init(color: Color(.sRGB, red: 0.20, green: 0.22, blue: 0.28, opacity: 0.62), location: 0.0),
+                                            .init(color: Color(.sRGB, red: 0.13, green: 0.15, blue: 0.20, opacity: 0.56), location: 1.0)
+                                        ],
+                                        startPoint: .top,
+                                        endPoint: .bottom
+                                    )
+                                )
+                            } else {
+                                // Hue-preserving dark smoked glass base under .glassEffect (never chalky white wash)
+                                shape.fill(
+                                    LinearGradient(
+                                        stops: [
+                                            .init(color: Color(.sRGB, red: 0.02, green: 0.03, blue: 0.06, opacity: smokeUnderOpacity * 0.88), location: 0.0),
+                                            .init(color: Color(.sRGB, red: 0.01, green: 0.02, blue: 0.05, opacity: smokeUnderOpacity), location: 1.0)
+                                        ],
+                                        startPoint: .top,
+                                        endPoint: .bottom
+                                    )
+                                )
+                            }
+                            // Pure native dark-smoked SwiftUI Liquid Glass body (zero fake stroke bevels)
+                            Color.clear
+                                .glassEffect(.regular.tint(darkGlassTint), in: shape)
+                        } else {
+                            // Pure native SwiftUI Liquid Glass body (zero fake stroke bevels)
+                            Color.clear
+                                .glassEffect(.regular.tint(Color.white.opacity(tintOpacity)), in: shape)
 
-                        if isLight {
                             // Subtle cool-alabaster frosted studio gradient so light glass keycaps separate cleanly on #FFFFFF
                             shape.fill(
                                 LinearGradient(
@@ -244,8 +296,8 @@ func renderKeycapShadowLayer() -> CGImage {
     let host = NSHostingView(rootView: KeycapRowView())
     let win = OffscreenWindow(contentRect: CGRect(x: -20000, y: -20000, width: Wpt, height: Hpt), styleMask: [.borderless], backing: .buffered, defer: true)
     win.isReleasedWhenClosed = false; win.isOpaque = false; win.backgroundColor = .clear; win.hasShadow = false
-    // Always use .aqua so Liquid Glass catches luminous crisp highlights in both dark-tile and light-tile modes
-    win.appearance = NSAppearance(named: .aqua)
+    // Use .darkAqua for dark-scheme smoked Liquid Glass so bright tiles never wash into milky pastel white
+    win.appearance = NSAppearance(named: isLight ? .aqua : .darkAqua)
     host.frame = CGRect(x: 0, y: 0, width: Wpt, height: Hpt); win.contentView = host; host.wantsLayer = true
 
     let dev = MTLCreateSystemDefaultDevice()!, q = dev.makeCommandQueue()!

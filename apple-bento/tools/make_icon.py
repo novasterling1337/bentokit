@@ -90,7 +90,57 @@ def _make_fill_val(fill_spec):
     }
 
 
+def _validate_svg(svg_text, group_name):
+    """Sanity-check SVG markup for Icon Composer 1024x1024 vector hygiene."""
+    if not svg_text or '<svg' not in svg_text:
+        raise SystemExit(f'make_icon: group "{group_name}" does not contain valid <svg> markup')
+    if 'viewBox' not in svg_text:
+        sys.stderr.write(
+            f'make_icon: warning: group "{group_name}" SVG has no viewBox; '
+            'recommended viewBox="0 0 1024 1024" for optical alignment\n'
+        )
+
+
+def validate_rendered_png(out_png, pad=8):
+    """Verify rendered icon PNG resolution, clean outer transparent ring, and optical centering."""
+    from PIL import Image
+    im = Image.open(out_png).convert('RGBA')
+    w, h = im.size
+    alpha = im.getchannel('A')
+    bbox = alpha.getbbox()
+    if bbox is None:
+        raise SystemExit(f'make_icon: rendered icon {out_png} is completely transparent')
+
+    if pad >= 2:
+        # Check the outer 2px ring around all 4 edges is completely transparent.
+        rings = [
+            alpha.crop((0, 0, w, 2)),
+            alpha.crop((0, h - 2, w, h)),
+            alpha.crop((0, 0, 2, h)),
+            alpha.crop((w - 2, 0, w, h)),
+        ]
+        outer2_max = max(r.getextrema()[1] for r in rings)
+        if outer2_max != 0:
+            raise SystemExit(
+                f'make_icon: rendered icon {out_png} has dirty outer 2px ring '
+                f'(max alpha={outer2_max}, expected 0 with pad={pad})'
+            )
+
+    cx = (bbox[0] + bbox[2]) / 2.0
+    cy = (bbox[1] + bbox[3]) / 2.0
+    dx = abs(cx - w / 2.0)
+    dy = abs(cy - h / 2.0)
+    if dx > 4.0 or dy > 4.0:
+        sys.stderr.write(
+            f'make_icon: warning: {out_png} tile bbox center ({cx:.1f}, {cy:.1f}) '
+            f'drifts from canvas center ({w / 2.0:.1f}, {h / 2.0:.1f})\n'
+        )
+    return {'width': w, 'height': h, 'bbox': bbox, 'center': (cx, cy)}
+
+
 def render_icon(icon_bundle, out_png, width=512, rendition='Default', platform='macOS', pad=8):
+    if not os.path.isdir(icon_bundle) or not os.path.isfile(os.path.join(icon_bundle, 'icon.json')):
+        raise SystemExit(f'make_icon: invalid .icon bundle (missing icon.json): {icon_bundle}')
     ictool = find_ictool()
     os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
     cmd = [
@@ -115,6 +165,7 @@ def render_icon(icon_bundle, out_png, width=512, rendition='Default', platform='
         out = Image.new('RGBA', (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
         out.paste(im, (pad, pad))
         out.save(out_png)
+    validate_rendered_png(out_png, pad=pad)
     print(f'make_icon: rendered {out_png} ({width}x{width}, pad={pad}, {rendition}, design-generation 27)')
 
 
@@ -132,16 +183,19 @@ def build_custom_icon(out_bundle, spec):
             "fill": ["#FFFFFFFA", "#EEF4FFE0"],
             "fill_dark": ["#60A5FAFF", "#2563EBFF"],
             "glass": true,
-            "translucency": 0.34,
-            "refractivity": 0.55,
-            "depth": 0.28,
+            "translucency": 0.38,
+            "refractivity": 0.58,
+            "depth": 0.30,
             "blur": 0.0,
-            "shadow": 0.52,
+            "shadow": 0.45,
             "specular": true
           }
         ]
       }
     """
+    if not isinstance(spec, dict) or 'bg' not in spec or not spec.get('groups'):
+        raise SystemExit('make_icon: spec must be a JSON object with "bg" and a non-empty "groups" list')
+
     assets_dir = os.path.join(out_bundle, 'Assets')
     os.makedirs(assets_dir, exist_ok=True)
     # Remove stale SVGs if rebuilding in place
@@ -149,23 +203,32 @@ def build_custom_icon(out_bundle, spec):
         if existing.endswith('.svg'):
             os.remove(os.path.join(assets_dir, existing))
 
+    default_tinted_ladder = (0.96, 0.62, 0.44, 0.36)
     groups = []
     for idx, g in enumerate(spec['groups']):
+        if not isinstance(g, dict) or not g.get('name'):
+            raise SystemExit(f'make_icon: group at index {idx} must be an object with a "name"')
         svg_name = f'{idx + 1:02d}-{g["name"].lower().replace(" ", "-")}.svg'
         svg_dst = os.path.join(assets_dir, svg_name)
         if g.get('svg'):
-            with open(svg_dst, 'w') as f:
-                f.write(g['svg'])
+            svg_text = g['svg']
         elif g.get('svg_path'):
-            with open(g['svg_path']) as src_f, open(svg_dst, 'w') as dst_f:
-                dst_f.write(src_f.read())
+            if not os.path.isfile(g['svg_path']):
+                raise SystemExit(f'make_icon: group "{g["name"]}" svg_path not found: {g["svg_path"]}')
+            with open(g['svg_path']) as src_f:
+                svg_text = src_f.read()
         else:
-            raise SystemExit(f'make_icon: group {g["name"]} missing svg or svg_path')
+            raise SystemExit(f'make_icon: group "{g["name"]}" missing svg or svg_path')
+        _validate_svg(svg_text, g['name'])
+        with open(svg_dst, 'w') as dst_f:
+            dst_f.write(svg_text)
 
         fill_specs = [{'value': _make_fill_val(g.get('fill', ['#FFFFFFFF', '#FFFFFFE0']))}]
         if g.get('fill_dark'):
             fill_specs.append({'appearance': 'dark', 'value': _make_fill_val(g['fill_dark'])})
-        fill_specs.append({'appearance': 'tinted', 'value': {'solid': f'gray:1.000,{g.get("tinted_alpha", 0.92):.3f}'}})
+        default_tinted = default_tinted_ladder[min(idx, len(default_tinted_ladder) - 1)]
+        tinted_alpha = float(g.get('tinted_alpha', default_tinted))
+        fill_specs.append({'appearance': 'tinted', 'value': {'solid': f'gray:1.000,{tinted_alpha:.3f}'}})
 
         use_glass = g.get('glass', True)
         grp = {
@@ -183,11 +246,14 @@ def build_custom_icon(out_bundle, spec):
             'position': {'scale': float(g.get('scale', 1.0)), 'translation-in-points': g.get('offset', [0, 0])},
         }
         if use_glass:
-            grp['translucency-specializations'] = [{'value': {'enabled': True, 'value': float(g.get('translucency', 0.30))}}]
+            t_specs = [{'value': {'enabled': True, 'value': float(g.get('translucency', 0.38))}}]
+            if 'translucency_dark' in g:
+                t_specs.append({'appearance': 'dark', 'value': {'enabled': True, 'value': float(g['translucency_dark'])}})
+            grp['translucency-specializations'] = t_specs
             grp['specular'] = bool(g.get('specular', True))
             grp['refractivity'] = True
-            grp['refractivity-strength'] = float(g.get('refractivity', 0.48))
-            grp['refractivity-depth'] = float(g.get('depth', 0.25))
+            grp['refractivity-strength'] = float(g.get('refractivity', 0.58))
+            grp['refractivity-depth'] = float(g.get('depth', 0.30))
             if g.get('blur', 0) > 0:
                 grp['blur-material'] = float(g['blur'])
         groups.append(grp)
@@ -228,10 +294,10 @@ def make_icon(out_bundle, symbol, bg_stops, weight='semibold', symbol_size=540):
             'fill': ['#FFFFFFFF', '#FFFFFFE0'],
             'fill_dark': stops,
             'glass': True,
-            'translucency': 0.22,
-            'refractivity': 0.50,
-            'depth': 0.26,
-            'shadow': 0.55,
+            'translucency': 0.38,
+            'refractivity': 0.58,
+            'depth': 0.30,
+            'shadow': 0.45,
             'specular': True,
         }],
     })

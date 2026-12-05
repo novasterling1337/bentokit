@@ -50,6 +50,11 @@ Every tile is rejected if ANY of the following appear:
    - NEVER use `.clear` on hero wordmarks, NEVER use `--stack 2`, NEVER add fake inner stroke bevels, and NEVER add dark drop-shadow halos behind hero glass letters.
 7. **ZERO AI slop copy or decoration.**
    - No ALL-CAPS eyebrow labels (`NEW FEATURE`), no sparkle icons/emojis, no redundant status badges, no fake CSS-drawn MacBooks/notches, no `"&"` (write `"and"`), no straight quotes (use `’`, `“`, `”`), and zero em dashes (`U+2014`).
+8. **Calm Apple Restraint (Zero Effect Scatter).**
+   - Never put a procedural background effect on every tile. Keep at least 50-65% of non-hero tiles pure, calm solid surfaces (`#FFFFFF` light / `#12161C` dark) and reserve subtle surface effects (`rings`, `radial_ticks`, `studio_spotlight`, `sonic_arcs`, etc.) for **3 to 4 focal tiles per Bento** only.
+9. **Exact Device Menu Bar & Dynamic Island Alignment.**
+   - On macOS desktop bezel screens (`iMac`, `MacBook`, `Studio Display`), compensate for `bezel.py`'s `3 px` top bleed so `visible_top_pad == visible_bottom_pad`, and match horizontal corner padding to top padding (`left_pad == right_pad == visible_top_pad`, hugging corners like real macOS rather than pushing menu items 30-45 px inwards).
+   - On iPhone screens, vertically center `"9:41"` and status icons on the exact hardware Dynamic Island pill centerline with `59 pt` safe-area clearance above app headers.
 
 ## 2. Brand Setup (`brand.json`)
 

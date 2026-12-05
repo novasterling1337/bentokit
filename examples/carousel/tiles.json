@@ -25,7 +25,18 @@
     "carousel_slot": "p1-small",
     "label": "Messenger",
     "kind": "wall-float",
-    "shadow": false,
+    "shadow": {
+      "y": 14,
+      "blur": 30,
+      "color": "#001E5A",
+      "alpha": 0.24,
+      "contact": {
+        "y": 4,
+        "blur": 10,
+        "color": "#00143D",
+        "alpha": 0.20
+      }
+    },
     "bg": {
       "linear": {
         "angle": 148,
@@ -47,17 +58,6 @@
     "label": "Stories and Reels",
     "kind": "card-sequence",
     "shadow": false,
-    "bg": {
-      "dot_matrix": {
-        "base": "#FFFFFF",
-        "color": "#0866FF",
-        "spacing": 28,
-        "dot_radius": 2.4,
-        "opacity": 0.14,
-        "center": [0.5, 0.45],
-        "falloff": 0.48
-      }
-    },
     "sources": [
       {
         "image": "assets/card-story-1.png",
@@ -83,17 +83,6 @@
     "peek_width_frac": 0.88,
     "peek_cut": 44,
     "shadow": false,
-    "bg": {
-      "caustic_bands": {
-        "base": "#FFFFFF",
-        "color": "#0866FF",
-        "accent_color": "#5CA8FF",
-        "angle": -22,
-        "bands": 3,
-        "opacity": 0.13,
-        "curve": 0.18
-      }
-    },
     "sources": [
       {
         "image": "assets/ui-groups.png",
@@ -108,18 +97,28 @@
     "carousel_slot": "p2-tall",
     "label": "Facebook Live",
     "kind": "render-float",
-    "shadow": false,
+    "shadow": {
+      "y": 20,
+      "blur": 44,
+      "color": "#0866FF",
+      "alpha": 0.28,
+      "contact": {
+        "y": 6,
+        "blur": 14,
+        "color": "#000000",
+        "alpha": 0.45
+      }
+    },
     "bg": {
-      "pulse_rings": {
-        "base": "#18191A",
+      "studio_spotlight": {
+        "base": "#0B1120",
         "color": "#0866FF",
-        "center": [0.5, 0.40],
-        "count": 5,
-        "spacing": 70,
-        "width": 24,
-        "opacity": 0.20,
-        "start": 94,
-        "glow": 0.24
+        "accent_color": "#38BDF8",
+        "center": [0.5, 0.32],
+        "radius_x": 0.72,
+        "radius_y": 0.56,
+        "opacity": 0.34,
+        "floor_bounce": 0.10
       }
     },
     "sources": [
@@ -135,14 +134,20 @@
     "id": "marketplace",
     "carousel_slot": "p3-big",
     "label": "Marketplace",
-    "kind": "render-peek",
-    "peek": "bottom-right",
+    "kind": "render-float",
     "label_pos": "top",
-    "peek_width_frac": 0.94,
-    "peek_height_frac": 1.04,
-    "peek_cut_x": 96,
-    "peek_cut_y": 58,
-    "shadow": false,
+    "shadow": {
+      "y": 16,
+      "blur": 36,
+      "color": "#0A1E46",
+      "alpha": 0.14,
+      "contact": {
+        "y": 5,
+        "blur": 12,
+        "color": "#0A1E46",
+        "alpha": 0.12
+      }
+    },
     "sources": [
       {
         "image": "assets/device-macbook.png",
@@ -156,18 +161,16 @@
     "label": "Events",
     "kind": "icon",
     "bg": {
-      "radial_ticks": {
+      "halftone_bloom": {
         "base": "#FFFFFF",
         "color": "#0866FF",
-        "count": 60,
-        "major_every": 5,
-        "inner_r": 146,
-        "outer_r": 236,
-        "minor_width": 1.6,
-        "major_width": 3.0,
-        "opacity": 0.22,
+        "spacing": 22,
+        "max_radius": 5.0,
+        "min_radius": 0.8,
         "center": [0.5, 0.42],
-        "falloff": 0.30
+        "falloff": 0.48,
+        "opacity": 0.16,
+        "inner_clear": 0.16
       }
     },
     "sources": [
@@ -183,11 +186,25 @@
     "label": "Pages and Insights",
     "label_color": "#FFFFFF",
     "kind": "card-sequence",
-    "shadow": false,
+    "shadow": {
+      "y": 14,
+      "blur": 32,
+      "color": "#00184D",
+      "alpha": 0.26,
+      "contact": {
+        "y": 4,
+        "blur": 10,
+        "color": "#001033",
+        "alpha": 0.22
+      }
+    },
     "bg": {
-      "mesh": {
-        "colors": ["#054ECC", "#0866FF", "#3D8EFF", "#00359E"],
-        "points": [[0.14, 0.20], [0.55, 0.24], [0.88, 0.22], [0.50, 0.88]]
+      "backdrop": {
+        "style": "silk",
+        "primary": "#0866FF",
+        "secondary": "#0050D8",
+        "mood": "vivid",
+        "seed": 5
       }
     },
     "sources": [
@@ -211,16 +228,16 @@
     "label": "Reactions and Watch",
     "kind": "icon-row",
     "bg": {
-      "rings": {
+      "glass_ribbons": {
         "base": "#FFFFFF",
         "color": "#0866FF",
-        "center": [0.5, 0.42],
-        "count": 8,
-        "spacing": 44,
-        "width": 14,
-        "opacity": 0.13,
-        "start": 110,
-        "falloff": 0.25
+        "accent_color": "#38BDF8",
+        "bands": 3,
+        "angle": -18,
+        "curve": 0.22,
+        "sheen": 0.24,
+        "opacity": 0.15,
+        "seed": 3
       }
     },
     "sources": [
@@ -236,17 +253,6 @@
     "label": "Memories",
     "kind": "render-float",
     "shadow": false,
-    "bg": {
-      "dot_matrix": {
-        "base": "#FFFFFF",
-        "color": "#050505",
-        "spacing": 24,
-        "dot_radius": 2.1,
-        "opacity": 0.11,
-        "center": [0.5, 0.42],
-        "falloff": 0.46
-      }
-    },
     "sources": [
       {
         "image": "assets/ui-memories.png",
@@ -266,19 +272,6 @@
     "peek_width_frac": 0.76,
     "peek_cut": 135,
     "shadow": false,
-    "bg": {
-      "sonic_arcs": {
-        "base": "#FFFFFF",
-        "color": "#0866FF",
-        "center": [0.5, 0.68],
-        "count": 5,
-        "spacing": 52,
-        "width": 12,
-        "opacity": 0.14,
-        "start": 135,
-        "spread": 40
-      }
-    },
     "sources": [
       {
         "image": "assets/device-iphone.png",

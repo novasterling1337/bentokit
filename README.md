@@ -51,7 +51,7 @@ Built in production for [Droppy](https://getdroppy.app) on the `macos` 20x12 tem
 
 ### 2. X (Dark Mode Showcase)
 
-Runnable open-source example (`examples/x/`) on the `ios` 20x12 template with first-class dark theme support (`#000000` obsidian field, `#12161C` charcoal tiles, `#1D9BF0` X Blue accents), native `.glassEffect(.regular)` hero glass, MacBook Pro Space Black and Studio Display XDR Dark bezels, 3D tilted analytics, Liquid Glass keycaps, and multi-layer Icon Composer icons.
+Runnable open-source example (`examples/x/`) on the `ios` 20x12 template with first-class dark theme support (`#000000` obsidian field, calm solid `#12161C` majority tiles with selective focal effects, `#1D9BF0` X Blue accents), 1:1 WWDC25 Liquid Glass `𝕏` monogram over obsidian-blue `aurora`, photorealistic MacBook Pro Space Black, Studio Display XDR Dark, and iPhone 18 Pro Black bezels, 3D tilted analytics, high-contrast smoked Liquid Glass keycaps, and multi-layer Icon Composer icons.
 
 <a href="examples/x/x-bento.png">
   <img src="assets/x-bento-1600.png" alt="X Dark Brand Bento Showcase" width="100%">
@@ -59,7 +59,7 @@ Runnable open-source example (`examples/x/`) on the `ios` 20x12 template with fi
 
 ### 3. Reddit (Warm Editorial Showcase)
 
-Runnable open-source example (`examples/reddit/`) on the `watchos` 20x12 template with signature Reddit Orange-Red (`#FF4500`), crisp white tiles, and deep Reddit charcoal (`#0B1416`) contrast, combining bespoke Snoo and Upvotes Icon Composer icons, staggered custom-feed pills, dark pulse rings, chronograph radial ticks, and 3D Mod Tools.
+Runnable open-source example (`examples/reddit/`) on the `macos` 20x12 template with signature Reddit Orange-Red (`#FF4500`), calm crisp white majority tiles, and deep Reddit charcoal (`#0B1416`) contrast, combining a 1:1 WWDC25 Liquid Glass `reddit` hero over warm `silk`, Orange iMac M4, Paired Two-iPhone Fan-Pair (`composite-duo`), bespoke Snoo, Upvotes, and Saved Icon Composer icons, `pill-wall` custom feeds, `render-stack` live threads, and `top-left` corner-peeking 3D Mod Tools.
 
 <a href="examples/reddit/reddit-bento.png">
   <img src="assets/reddit-bento-1600.png" alt="Reddit Brand Bento Showcase" width="100%">
@@ -67,7 +67,7 @@ Runnable open-source example (`examples/reddit/`) on the `watchos` 20x12 templat
 
 ### 4. Facebook: Flowing 4-Panel Social Media Carousel (`4800 x 1500`)
 
-One command slices a seamless `4800 x 1500` canvas into four `1200 x 1500` panels (`examples/carousel/panel-{1,2,3,4}.png`) ready for X, Threads, and Instagram, bridging tiles across seams without cutting through text, icons, controls, or the Liquid Glass hero. Shown below in signature Facebook Blue (`#0866FF`) on `carousel-b`.
+One command slices a seamless `4800 x 1500` canvas into four `1200 x 1500` panels (`examples/carousel/panel-{1,2,3,4}.png`) ready for X, Threads, and Instagram, bridging tiles across seams without cutting through text, icons, controls, or the 1:1 WWDC25 Liquid Glass hero. Shown below in signature Facebook Blue (`#0866FF`) on `carousel-b` with Sky Blue MacBook Air, Deep Blue iPhone 17 Pro, symmetric `version-lockup`, and brand-adaptive `silk` seam bridging.
 
 <a href="assets/bentokit-carousel-preview.png">
   <img src="assets/bentokit-carousel-preview.png" alt="Facebook Four-Panel Flowing Social Media Carousel" width="100%">
@@ -77,7 +77,7 @@ One command slices a seamless `4800 x 1500` canvas into four `1200 x 1500` panel
 python3 apple-bento/tools/render_bento.py \
   --tiles examples/reddit/tiles.json \
   --brand examples/reddit/brand.json \
-  --template watchos \
+  --template macos \
   --out examples/reddit/reddit-bento.png
 ```
 
@@ -97,7 +97,7 @@ Full-resolution contact sheets covering every new v4 hardware colorway, procedur
 - [Hardware Gallery: iPhone & Studio Duos](assets/previews/preview-02-hardware-iphone-duo.png) - iPhone 18 Pro / 17 Pro / 17 (9), Foldable iPhone Duo (4), and `bezel.py composite-duo` pairings
 - [16 Procedural Effects & 9 3D Tilt Stages](assets/previews/preview-03-effects-and-3d.png) - 4-step composable BG pipeline, `vignette`, `film_grain`, radial/angled `scrim`, dual-pass shadows, and `bin/tilt3d`
 - [Card Layout Variations](assets/previews/preview-04-card-layouts.png) - `icon-grid`, `render-stack`, `render-pair`, `render-beside`, `pill-wall`, and `spotlight-crop`
-- [OKLCH Brand Wallpapers & 1:1 WWDC25 Liquid Glass](assets/previews/preview-05-brand-wallpapers-and-glass.png) - 8 geometries x 4 moods, optical inner bevel `glassword`, halo-free `glyph`, and 2x Retina `keycaps`
+- [OKLCH Brand Wallpapers & 1:1 WWDC25 Liquid Glass](assets/previews/preview-05-brand-wallpapers-and-glass.png) - 8 geometries x 4 moods, 1:1 WWDC25 SDF Fresnel `glassword`, halo-free `glyph`, and 2x Retina `keycaps`
 - [Multi-Source Brand Ingestion & Smart Auto-Curator](assets/previews/preview-06-brand-ingestion-and-curator.png) - `tools/ingest_brand.py` and `tools/curate_style.py` end-to-end visual summary
 
 ## What's Inside
@@ -114,9 +114,9 @@ Full-resolution contact sheets covering every new v4 hardware colorway, procedur
   - **Foldable iPhone Duo (4):** Night Sky and Star White (Closed Outer Portrait with `punch-camera` and Open Inner Landscape)
   - Plus **`bezel.py composite-duo`** for paired studio hardware mockups (`staggered`, `side-by-side`, `fan-pair`).
 - **8 perceptual OKLCH brand-adaptive wallpaper geometries x 4 moods (`bin/backdrop`) + `$brand.*` token interpolation**: `aurora`, `sheets`, `silk`, `prism`, `studio-horizon`, `mesh-flow`, `glass-folds`, and `dusk-bloom` across `vivid`, `light`, `deep`, and `obsidian` moods (plus 11 classic named studio palettes), with symbolic `$brand.primary`, `$brand.secondary`, and `$brand.accent_gradient` tokens in `tiles.json`.
-- **1:1 Apple WWDC25 Typography & Liquid Glass (`bin/glassword`, `bin/compose`, `bin/glyph`, `bin/keycaps`)**: pure native `.glassEffect(.regular)` heroes with winding normalization (`light`, `dark`, and `obsidian` schemes, zero synthetic `.stroke()` bevels) and 400% refraction proofs, optical ink-centered typography across SF Pro Display, SF Pro Rounded, SF Mono, New York, or custom brand fonts, halo-free native Liquid Glass SF Symbol strips, 2x Retina SF Symbol light/dark keycaps, and exact symmetric `version-lockup` alignment.
-- **16 procedural surface/lighting/depth effects + 4-step composable BG pipeline**: stack base gradients/wallpapers with procedural lighting/geometry overlays, `vignette`, `film_grain`, directional/radial `scrim`, dual-pass tinted contact shadows, and `opacity`/`blend_mode` layers.
-- **Expanded card layout recipes (`tools/kinds.py`) and 9 hardware-accelerated 3D tilt presets (`bin/tilt3d`)**: includes `icon-grid`, `render-stack`, `render-pair`, `render-beside`, `pill-wall`, `spotlight-crop`, `staggered-pills`, and 8-direction `render-peek`, plus `tilt3d` angles `left`, `right`, `hero-back`, `isometric`, `fan-stack`, `float-slight`, `hero-lift`, `cascade`, and `duo-angle` with `--specular-rim` and `--shadow-color`.
+- **1:1 Apple WWDC25 Typography & Liquid Glass (`bin/glassword`, `bin/compose`, `bin/glyph`, `bin/keycaps`)**: 1:1 WWDC25 optical SDF Fresnel Liquid Glass heroes (translucent wallpaper-tinted crystal interior, luminous specular rim, subtle ambient grounding shadow, `--svg` brand mark & built-in `𝕏` support, 400% refraction proofs), optical ink-centered typography across SF Pro Display, SF Pro Rounded, SF Mono, New York, or custom brand fonts, halo-free native Liquid Glass SF Symbol strips, high-contrast 2x Retina SF Symbol light/dark keycaps, and exact symmetric `version-lockup` alignment.
+- **16 procedural surface/lighting/depth effects + 4-step composable BG pipeline + Calm Apple Restraint**: stack base gradients/wallpapers with selective focal lighting/geometry overlays (`curate_style.py` and `lint.py` enforce calm majority solid tiles with 3-4 focal effects per Bento), `vignette`, `film_grain`, directional/radial `scrim`, dual-pass tinted contact shadows, and `opacity`/`blend_mode` layers.
+- **Expanded card layout recipes (`tools/kinds.py`) and 9 hardware-accelerated 3D tilt presets (`bin/tilt3d`)**: includes `icon-grid`, `render-stack`, `render-pair`, `render-beside`, `pill-wall`, `spotlight-crop`, `staggered-pills`, and 8-direction `render-peek` (including `label_pos: "right"|"left"` on corner peeks), plus `tilt3d` angles `left`, `right`, `hero-back`, `isometric`, `fan-stack`, `float-slight`, `hero-lift`, `cascade`, and `duo-angle` with `--specular-rim` and `--shadow-color`.
 - **Six Apple 20x12 Bento templates and three 4-panel carousels**: `macos`, `ios`, `ipados`, `tvos`, `visionos`, `watchos` (`3840 x 2160` 16:9 and `3200 x 2000` 16:10) plus `carousel-a`, `carousel-b`, `carousel-c` (`4800 x 1500` -> four `1200 x 1500` panels).
 - **SOTA multi-layer Apple Icon Composer builder (`tools/make_icon.py`)**: authors overlapping vector SVG `.icon` bundles and renders them via Xcode's `ictool --platform macOS --design-generation 27` (`Default`, `Dark`, `ClearLight`, `ClearDark`).
 - **Automated zero-upscale composer and visual linter (`bin/compose`, `tools/lint.py`)**: enforces 1:1 sharpness, clean transparent edges, UI text legibility floors (`>= 20 px` on Bentos, `>= 25 px` on carousels), white-tile balance, sentence case, and carousel seam safety.
@@ -138,7 +138,7 @@ python3 apple-bento/tools/ingest_brand.py --repo /path/to/your/repo --out ./bran
 python3 apple-bento/tools/render_bento.py \
   --tiles examples/reddit/tiles.json \
   --brand examples/reddit/brand.json \
-  --template watchos \
+  --template macos \
   --out reddit-preview.png \
   --export-1600 \
   --review-dir review

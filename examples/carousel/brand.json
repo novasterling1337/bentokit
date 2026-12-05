@@ -6,14 +6,14 @@
   "social_handle": "@facebook",
   "colors": {
     "primary": "#0866FF",
-    "secondary": "#4998FF",
+    "secondary": "#0050D8",
     "field": "#E9E9E9",
     "surface_light": "#FFFFFF",
-    "surface_dark": "#18191A",
+    "surface_dark": "#0B1120",
     "ink_light": "#050505",
     "ink_dark": "#FFFFFF",
     "accent": "#0866FF",
-    "accent_gradient": ["#0044C4", "#0866FF", "#4998FF"]
+    "accent_gradient": ["#0044C4", "#0866FF", "#38BDF8"]
   },
   "typography": {
     "display": "SF Pro",
@@ -21,7 +21,15 @@
   },
   "assets": {
     "icon": "assets/fb-app-icon.png",
-    "hero_recipe": "glass-milky"
+    "hero_wallpaper": "assets/fb-hero-wall.png",
+    "hero_recipe": "glass-milky",
+    "hero_style": "aurora",
+    "hero_mood": "vivid",
+    "hero_seed": 2
+  },
+  "backdrop_defaults": {
+    "style": "silk",
+    "mood": "vivid"
   },
   "proper_nouns": [
     "Facebook",

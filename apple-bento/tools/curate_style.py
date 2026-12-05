@@ -514,7 +514,11 @@ def curate_hardware(bezels, tone):
 
 
 def curate_wallpapers(tone):
-    """Curate hero wallpaper style/mood + 2 distinct complementary accent tile bg.backdrop recipes."""
+    """Curate hero wallpaper style/mood + 2 distinct complementary accent tile bg.backdrop recipes.
+
+    Prefers smooth silky hero wallpapers (aurora, silk, dusk-bloom, sheets) so multi-letter
+    Liquid Glass hero wordmarks always read cleanly without busy high-frequency background stripes.
+    """
     primary_hex = tone['primary']['hex']
     secondary_hex = tone['secondary']['hex']
     Lp, Cp, Hp = tone['primary']['oklch']
@@ -525,19 +529,19 @@ def curate_wallpapers(tone):
         hero_why = 'Monochrome palette shines on obsidian silk ribbon folds with crisp specular sheen'
     elif 195.0 <= Hp <= 275.0:
         hero_style, hero_mood = 'aurora', 'vivid'
-        hero_why = 'Cool blue/indigo hue sings with luminous diagonal aurora glass folds'
+        hero_why = 'Cool blue/indigo hue sings with smooth luminous aurora glass gradients'
     elif 125.0 <= Hp < 195.0:
-        hero_style, hero_mood = 'glass-folds', 'vivid'
-        hero_why = 'Emerald/green primary feels architectural and crisp on layered glass folds'
+        hero_style, hero_mood = 'sheets', 'vivid'
+        hero_why = 'Emerald/green primary stays clean and airy across smooth layered studio sheets'
     elif 275.0 < Hp <= 345.0:
-        hero_style, hero_mood = 'prism', 'vivid'
-        hero_why = 'Violet/magenta chroma highlights prismatic spectral light dispersion'
+        hero_style, hero_mood = 'silk', 'vivid'
+        hero_why = 'Violet/magenta chroma glides cleanly over silky ribbon gradients behind glass type'
     elif Hp < 68.0 or Hp >= 345.0:
         hero_style, hero_mood = 'dusk-bloom', 'vivid'
-        hero_why = 'Warm red/orange/amber primary radiates naturally with dusk-bloom studio warmth'
+        hero_why = 'Warm red/orange/amber primary radiates naturally with smooth dusk-bloom studio warmth'
     else:
-        hero_style, hero_mood = 'mesh-flow', 'vivid'
-        hero_why = 'Golden/citrus primary stays luminous and silky across organic mesh-flow curves'
+        hero_style, hero_mood = 'sheets', 'vivid'
+        hero_why = 'Golden/citrus primary stays luminous and calm across smooth translucent sheets'
 
     deep_partner = oklch_to_hex(
         clamp(Lp * 0.68, 0.24, 0.46),
@@ -550,12 +554,13 @@ def curate_wallpapers(tone):
         (Hs + 24.0) % 360.0,
     )
 
+    # Keep glass-folds strictly as a rare fallback accent (never a primary multi-letter hero wall)
     if tone['temperature'] == 'warm':
         pool = ('studio-horizon', 'silk', 'sheets', 'prism', 'glass-folds')
     elif tone['temperature'] == 'cool':
         pool = ('sheets', 'studio-horizon', 'silk', 'mesh-flow', 'prism')
     else:
-        pool = ('silk', 'prism', 'studio-horizon', 'sheets', 'mesh-flow')
+        pool = ('silk', 'sheets', 'studio-horizon', 'prism', 'mesh-flow')
     alt_styles = [s for s in pool if s != hero_style][:2]
 
     accent_tiles = [
@@ -891,7 +896,12 @@ def curate_surface_effects(tone):
     return {
         'light_base': [all_light[k] for k in light_keys],
         'dark_base': [all_dark[k] for k in dark_keys],
-        'rotation_rule': 'Assign at most one subtle light-base effect per white tile and never place identical effects on edge-adjacent tiles.',
+        'max_effect_tiles': 4,
+        'rotation_rule': (
+            'Calm Apple Restraint: assign procedural surface effects to at most 3 to 4 focal tiles '
+            'across the entire Bento (~20-28% of non-hero tiles), never place identical effects on '
+            'edge-adjacent tiles, and leave all other white/dark tiles pure calm solid surfaces.'
+        ),
     }
 
 
@@ -1315,6 +1325,11 @@ def curate_layout_plan(template_name, wallpapers, effects, hardware=None):
     dark_fx = effects['dark_base']
     accent_walls = wallpapers['accent_backdrops']
 
+    # Calm Apple Restraint Budget: at most 3 to 4 procedural effect tiles total across a 13-19 tile Bento
+    max_effect_tiles = 4
+    effect_budget = min(max_effect_tiles, max(3 if n_nh >= 12 else 1, int(round(n_nh * 0.25))))
+    used_effect_tiles = 0
+
     for s in slots:
         sid = s['id']
         if s.get('size_class') == 'hero':
@@ -1330,12 +1345,16 @@ def curate_layout_plan(template_name, wallpapers, effects, hardware=None):
             assigned_effect[sid] = f"backdrop:{w_recipe['bg']['backdrop']['style']} ({w_recipe['key']})"
         elif sid in dark_ids:
             idx = dark_ids.index(sid)
-            # Portrait dark slots love specular_arc; wide dark jewels love studio_spotlight/pulse_rings/radial_glow
-            if _slot_archetype(s) == 'tall-portrait':
-                assigned_effect[sid] = 'specular_arc'
+            # Only the primary focal dark tile carries a subtle dark procedural effect;
+            # any secondary dark tile stays a calm solid dark surface.
+            if idx == 0 and used_effect_tiles < effect_budget:
+                if _slot_archetype(s) == 'tall-portrait':
+                    assigned_effect[sid] = 'specular_arc'
+                else:
+                    assigned_effect[sid] = dark_fx[0]['name']
+                used_effect_tiles += 1
             else:
-                d_fx = dark_fx[idx % len(dark_fx)]
-                assigned_effect[sid] = d_fx['name']
+                assigned_effect[sid] = 'pure-dark'
             assigned_surface[sid] = 'dark'
         else:
             assigned_surface[sid] = 'white'
@@ -1365,37 +1384,66 @@ def curate_layout_plan(template_name, wallpapers, effects, hardware=None):
         if is_dark:
             dark_kinds_used.add(best_k)
 
-    # Assign subtle light-base effects evenly across left/center/right white tiles (rest pure crisp white)
+    # Calm Apple Restraint: reserve subtle light-base effects for the remaining focal budget only,
+    # leaving all other white tiles pure calm solid #FFFFFF surfaces.
     white_slots = [s for s in nh_slots if assigned_surface[s['id']] == 'white']
-    fx_target = min(len(light_fx), max(3, len(white_slots) // 2))
-    if white_slots and fx_target > 0:
-        stride_indices = {
-            int(round(i * (len(white_slots) - 1) / max(1, fx_target - 1)))
-            for i in range(fx_target)
-        }
-    else:
-        stride_indices = set()
+    for s in white_slots:
+        assigned_effect[s['id']] = 'pure-white'
+
+    remaining_fx = max(0, effect_budget - used_effect_tiles)
     fx_cursor = 0
-    for idx, s in enumerate(white_slots):
-        sid = s['id']
-        # Tall portrait hardware peeks get sonic_arcs directly when eligible & not adjacent to another sonic_arcs
-        if _slot_archetype(s) == 'tall-portrait' and assigned_kind[sid] == 'render-peek':
-            neighbor_fx = {assigned_effect.get(n) for n in adj[sid]}
-            if 'sonic_arcs' not in neighbor_fx:
-                assigned_effect[sid] = 'sonic_arcs'
-                continue
-        if idx not in stride_indices:
-            assigned_effect[sid] = 'pure-white'
-            continue
-        neighbor_fx = {assigned_effect.get(n) for n in adj[sid]}
-        chosen = None
-        for step in range(len(light_fx)):
-            cand_fx = light_fx[(fx_cursor + step) % len(light_fx)]['name']
-            if cand_fx not in neighbor_fx:
-                chosen = cand_fx
-                fx_cursor = (fx_cursor + step + 1) % len(light_fx)
-                break
-        assigned_effect[sid] = chosen or 'pure-white'
+
+    # Priority 1: at most one tall-portrait hardware peek gets subtle sonic_arcs within the budget
+    if remaining_fx > 0:
+        for s in white_slots:
+            sid = s['id']
+            if _slot_archetype(s) == 'tall-portrait' and assigned_kind[sid] == 'render-peek':
+                neighbor_fx = {assigned_effect.get(n) for n in adj[sid]}
+                if 'sonic_arcs' not in neighbor_fx:
+                    assigned_effect[sid] = 'sonic_arcs'
+                    used_effect_tiles += 1
+                    remaining_fx -= 1
+                    break
+
+    # Priority 2: distribute remaining focal light effects evenly across non-adjacent white slots
+    if remaining_fx > 0 and white_slots:
+        eligible = [s for s in white_slots if assigned_effect[s['id']] == 'pure-white']
+        if eligible:
+            if remaining_fx == 1:
+                pick_indices = [len(eligible) // 2]
+            else:
+                pick_indices = sorted({
+                    int(round(i * (len(eligible) - 1) / max(1, remaining_fx - 1)))
+                    for i in range(remaining_fx)
+                })
+            # Prefer non-adjacent focal slots first, then fall back to remaining eligible slots if needed
+            ordered_cands = [eligible[i] for i in pick_indices] + [
+                s for idx, s in enumerate(eligible) if idx not in pick_indices
+            ]
+            for s in ordered_cands:
+                if remaining_fx <= 0:
+                    break
+                sid = s['id']
+                if assigned_effect[sid] != 'pure-white':
+                    continue
+                neighbor_fx = {assigned_effect.get(n) for n in adj[sid]}
+                # Avoid clumping procedural effects on adjacent white tiles
+                if any(
+                    nfx not in (None, 'pure-white', 'pure-dark') and not str(nfx).startswith('backdrop:')
+                    for nfx in neighbor_fx
+                ):
+                    continue
+                chosen = None
+                for step in range(len(light_fx)):
+                    cand_fx = light_fx[(fx_cursor + step) % len(light_fx)]['name']
+                    if cand_fx not in neighbor_fx:
+                        chosen = cand_fx
+                        fx_cursor = (fx_cursor + step + 1) % len(light_fx)
+                        break
+                if chosen:
+                    assigned_effect[sid] = chosen
+                    used_effect_tiles += 1
+                    remaining_fx -= 1
 
     # Assemble ordered slot plan with explicit peeking/stacking/hovering/3D tilt directives
     slot_plan = []
@@ -1412,6 +1460,8 @@ def curate_layout_plan(template_name, wallpapers, effects, hardware=None):
         directives = _build_slot_directives(
             s, kind, surf, hardware, wide_hw_idx, tall_idx, sq_tilt_idx, template_name
         )
+        if fx_name in ('pure-white', 'pure-dark'):
+            directives.pop('bg_overlay_hint', None)
         if arch == 'wide-hardware' and surf != 'hero':
             wide_hw_idx += 1
         if arch == 'tall-portrait':
@@ -1436,6 +1486,8 @@ def curate_layout_plan(template_name, wallpapers, effects, hardware=None):
             item['bg_recipe'] = copy.deepcopy(fx_obj) if fx_obj else '$brand.surface_light'
         elif surf == 'white':
             item['bg_recipe'] = '$brand.surface_light'
+        elif surf == 'dark' and fx_name == 'pure-dark':
+            item['bg_recipe'] = '$brand.surface_dark'
         elif surf == 'dark':
             fx_obj = next((f['bg'] for f in dark_fx if f['name'] == fx_name), None)
             if fx_obj is None and fx_name in all_dark_lib:
@@ -1454,6 +1506,26 @@ def curate_layout_plan(template_name, wallpapers, effects, hardware=None):
     dark_adj_pairs = sum(
         1 for i, a in enumerate(dark_ids) for b in dark_ids[i + 1:] if b in adj[a]
     )
+    calm_solid_tiles = sum(
+        1 for s in nh_slots if assigned_effect[s['id']] in ('pure-white', 'pure-dark')
+    )
+    procedural_effect_tiles = sum(
+        1
+        for s in nh_slots
+        if assigned_effect[s['id']] not in ('pure-white', 'pure-dark')
+        and not str(assigned_effect[s['id']]).startswith('backdrop:')
+    )
+    backdrop_tiles = len(wall_ids)
+    restraint_summary = {
+        'max_effect_tiles': max_effect_tiles,
+        'calm_solid_tiles': calm_solid_tiles,
+        'procedural_effect_tiles': procedural_effect_tiles,
+        'backdrop_tiles': backdrop_tiles,
+        'non_hero_tiles': n_nh,
+        'calm_solid_share': round(calm_solid_tiles / max(1, n_nh), 4),
+        'procedural_effect_share': round(procedural_effect_tiles / max(1, n_nh), 4),
+    }
+
     used_kinds = {k: v for k, v in sorted(kind_counts.items()) if v > 0}
     peek_slots = sum(1 for r in slot_plan if r['directives'].get('peek') or r['directives'].get('peek_edge'))
     tilt_slots = sum(1 for r in slot_plan if r['directives'].get('tilt3d'))
@@ -1461,9 +1533,13 @@ def curate_layout_plan(template_name, wallpapers, effects, hardware=None):
 
     assert white_share >= 0.65, f'Internal invariant violation: white_share={white_share:.2%}'
     assert dark_count <= 2 and dark_adj_pairs == 0, 'Internal invariant violation: dark tiles'
+    assert procedural_effect_tiles <= max_effect_tiles, (
+        f'Internal invariant violation: procedural_effect_tiles={procedural_effect_tiles} > {max_effect_tiles}'
+    )
 
     return {
         'template': template_name,
+        'restraint_summary': restraint_summary,
         'summary': {
             'total_tiles': len(slots),
             'non_hero_tiles': n_nh,
@@ -1472,6 +1548,9 @@ def curate_layout_plan(template_name, wallpapers, effects, hardware=None):
             'accent_wall_tiles': len(wall_ids),
             'dark_tiles': dark_count,
             'dark_adjacent_pairs': dark_adj_pairs,
+            'calm_solid_tiles': calm_solid_tiles,
+            'procedural_effect_tiles': procedural_effect_tiles,
+            'backdrop_tiles': backdrop_tiles,
             'distinct_kinds': len(used_kinds),
             'kind_counts': used_kinds,
             'peeking_slots': peek_slots,
@@ -1516,6 +1595,7 @@ def curate_brand_style(brand_path, template_name='auto', prompt='', avoid_templa
         'hardware': hardware,
         'wallpapers': wallpapers,
         'surface_effects': effects,
+        'restraint_summary': layout_plan['restraint_summary'],
         'layout_plan': layout_plan,
     }
 
@@ -1599,11 +1679,13 @@ def print_human_report(plan):
     print('  Light-base: ' + ', '.join(item['name'] for item in fx['light_base']))
     print('  Dark-base : ' + ', '.join(item['name'] for item in fx['dark_base']))
 
+    rs = lp.get('restraint_summary') or plan.get('restraint_summary') or {}
     print(
-        f"\n4. Layout Variety & Spatial Directives ({lp['template']}: {sm['white_tiles']}/{sm['non_hero_tiles']} white "
+        f"\n4. Layout Variety & Calm Restraint ({lp['template']}: {sm['white_tiles']}/{sm['non_hero_tiles']} white "
         f"= {sm['white_share']:.0%}, {sm['dark_tiles']} dark [adj={sm['dark_adjacent_pairs']}], "
-        f"{sm['accent_wall_tiles']} accent walls, {sm['distinct_kinds']} kinds, "
-        f"peek={sm['peeking_slots']}, tilt3d={sm['tilt3d_slots']}, hover={sm['hover_depth_slots']})"
+        f"{sm['accent_wall_tiles']} accent walls, {rs.get('calm_solid_tiles', 0)} calm solid, "
+        f"{rs.get('procedural_effect_tiles', 0)}/{rs.get('max_effect_tiles', 4)} procedural effects, "
+        f"{sm['distinct_kinds']} kinds, peek={sm['peeking_slots']}, tilt3d={sm['tilt3d_slots']}, hover={sm['hover_depth_slots']})"
     )
     for row in lp['slots']:
         d_str = _summarize_directive(row['directives'])

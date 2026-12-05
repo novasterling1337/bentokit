@@ -77,20 +77,19 @@
     "kind": "render-peek",
     "peek": "bottom",
     "label_pos": "top",
-    "peek_width_frac": 0.66,
-    "peek_cut": 205,
+    "peek_width_frac": 0.72,
+    "peek_cut": 285,
     "shadow": false,
     "bg": {
-      "sonic_arcs": {
+      "specular_arc": {
         "base": "#12161C",
         "color": "#1D9BF0",
-        "center": [0.5, 0.72],
-        "count": 4,
-        "spacing": 52,
-        "width": 12,
-        "opacity": 0.20,
-        "start": 130,
-        "spread": 40
+        "accent_color": "#38BDF8",
+        "center": [0.5, 1.12],
+        "radius": 0.86,
+        "thickness": 0.16,
+        "opacity": 0.26,
+        "span": 1.25
       }
     },
     "sources": [
@@ -106,19 +105,7 @@
     "label": "Creator payouts",
     "kind": "render-float",
     "shadow": false,
-    "bg": {
-      "pulse_rings": {
-        "base": "#0A0D12",
-        "color": "#1D9BF0",
-        "center": [0.5, 0.40],
-        "count": 5,
-        "spacing": 72,
-        "width": 24,
-        "opacity": 0.20,
-        "start": 94,
-        "glow": 0.26
-      }
-    },
+    "bg": "#12161C",
     "sources": [
       {
         "image": "assets/ui-payouts.png",
@@ -135,20 +122,10 @@
     "kind": "render-peek",
     "peek": "bottom",
     "label_pos": "top",
-    "peek_width_frac": 0.72,
-    "peek_cut": 205,
+    "peek_width_frac": 0.66,
+    "peek_cut": 122,
     "shadow": false,
-    "bg": {
-      "dot_matrix": {
-        "base": "#12161C",
-        "color": "#1D9BF0",
-        "spacing": 26,
-        "dot_radius": 2.4,
-        "opacity": 0.16,
-        "center": [0.5, 0.62],
-        "falloff": 0.48
-      }
-    },
+    "bg": "#12161C",
     "sources": [
       {
         "image": "assets/device-macbook.png",
@@ -162,17 +139,7 @@
     "label": "Real-time trends",
     "kind": "render-float",
     "shadow": false,
-    "bg": {
-      "dot_matrix": {
-        "base": "#12161C",
-        "color": "#8B98A5",
-        "spacing": 24,
-        "dot_radius": 2.0,
-        "opacity": 0.14,
-        "center": [0.5, 0.42],
-        "falloff": 0.46
-      }
-    },
+    "bg": "#12161C",
     "sources": [
       {
         "image": "assets/ui-trends.png",
@@ -189,9 +156,12 @@
     "kind": "wall-float",
     "shadow": false,
     "bg": {
-      "linear": {
-        "angle": 148,
-        "stops": ["#0D63AE", "#1D9BF0", "#0C4880"]
+      "backdrop": {
+        "style": "dusk-bloom",
+        "mood": "vivid",
+        "primary": "#1D9BF0",
+        "secondary": "#0A4FA3",
+        "seed": 3
       }
     },
     "sources": [
@@ -208,11 +178,24 @@
     "kind": "render-peek",
     "peek": "top-right",
     "label_pos": "bottom",
-    "peek_width_frac": 1.12,
-    "peek_height_frac": 1.24,
-    "peek_cut_x": 115,
-    "peek_cut_y": 118,
-    "shadow": false,
+    "peek_width_frac": 1.00,
+    "peek_height_frac": 1.02,
+    "peek_cut_x": 28,
+    "peek_cut_y": 46,
+    "shadow": {
+      "x": 0,
+      "y": 18,
+      "blur": 38,
+      "alpha": 0.24,
+      "color": "#030B1A",
+      "contact": {
+        "x": 0,
+        "y": 6,
+        "blur": 14,
+        "alpha": 0.30,
+        "color": "#041630"
+      }
+    },
     "bg": "#12161C",
     "sources": [
       {
@@ -259,14 +242,12 @@
     "kind": "render-float",
     "shadow": false,
     "bg": {
-      "caustic_bands": {
-        "base": "#0A0D12",
-        "color": "#1D9BF0",
-        "accent_color": "#8B98A5",
-        "angle": -26,
-        "bands": 3,
-        "opacity": 0.24,
-        "curve": 0.20
+      "backdrop": {
+        "style": "prism",
+        "mood": "obsidian",
+        "primary": "#1D9BF0",
+        "secondary": "#0A4FA3",
+        "seed": 2
       }
     },
     "sources": [
@@ -285,15 +266,18 @@
     "kind": "render-peek",
     "peek": "bottom-right",
     "label_pos": "top",
-    "peek_width_frac": 0.94,
-    "peek_height_frac": 1.06,
-    "peek_cut_x": 100,
-    "peek_cut_y": 82,
+    "peek_width_frac": 0.96,
+    "peek_height_frac": 1.04,
+    "peek_cut_x": 92,
+    "peek_cut_y": 72,
     "shadow": false,
     "bg": {
-      "mesh": {
-        "colors": ["#1D9BF0", "#0E6BB8", "#124E8A", "#0A2B4E"],
-        "points": [[0.14, 0.18], [0.86, 0.22], [0.20, 0.84], [0.85, 0.86]]
+      "backdrop": {
+        "style": "silk",
+        "mood": "deep",
+        "primary": "#1D9BF0",
+        "secondary": "#0A4FA3",
+        "seed": 4
       }
     },
     "sources": [
@@ -308,19 +292,7 @@
     "slot": "r4",
     "label": "Bookmarks",
     "kind": "icon",
-    "bg": {
-      "rings": {
-        "base": "#12161C",
-        "color": "#1D9BF0",
-        "center": [0.5, 0.42],
-        "count": 7,
-        "spacing": 38,
-        "width": 14,
-        "opacity": 0.16,
-        "start": 88,
-        "falloff": 0.25
-      }
-    },
+    "bg": "#12161C",
     "sources": [
       {
         "image": "assets/icon-bookmarks.png",
@@ -334,14 +306,16 @@
     "label": "API v2",
     "kind": "icon-row",
     "bg": {
-      "caustic_bands": {
+      "pulse_rings": {
         "base": "#12161C",
         "color": "#1D9BF0",
-        "accent_color": "#8B98A5",
-        "angle": -24,
-        "bands": 3,
-        "opacity": 0.18,
-        "curve": 0.18
+        "center": [0.5, 0.44],
+        "count": 5,
+        "spacing": 56,
+        "width": 18,
+        "opacity": 0.22,
+        "start": 88,
+        "glow": 0.24
       }
     },
     "sources": [

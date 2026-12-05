@@ -491,6 +491,21 @@ def lint(layout_path, carousel=None, manifest=None, brand=None):
     elif ic_share > 0.25:
         R.warn('composition', f'{len(ic)} of {len(nh)} tiles are bare icons ({ic_share:.0%}); aim for ~1 in 5')
 
+    # Calm Apple Restraint: warn when too many non-hero tiles scatter procedural background effects
+    fx_tiles = [
+        t for t in nh
+        if isinstance(t.get('bg'), dict)
+        and (any(k in t['bg'] for k in PROCEDURAL_BG_KEYS) or 'film_grain' in t['bg'])
+    ]
+    info['procedural_effect_tiles'] = len(fx_tiles)
+    fx_warn_limit = max(5, int(len(nh) * 0.45))
+    if nh and len(fx_tiles) > fx_warn_limit:
+        R.warn(
+            'restraint',
+            f'{len(fx_tiles)}/{len(nh)} non-hero tiles use procedural effects (> 45%); '
+            'keep at least half of non-hero tiles calm solid surfaces like Apple WWDC25 slides',
+        )
+
     for i, a in enumerate(tiles):
         x, y, w, h = a['rect']
         if x < 0 or y < 0 or x + w > W or y + h > H:

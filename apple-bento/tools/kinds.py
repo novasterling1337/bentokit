@@ -594,6 +594,31 @@ def build_tile(slot, e, ctx, base, work, brand=None):
             is_top = peek.startswith('top')
             is_left = peek.endswith('left')
             pos = e.get('label_pos', 'bottom' if is_top else 'top')
+            if pos in ('right', 'left'):
+                wf = e.get('peek_width_frac', 0.68)
+                hf = e.get('peek_height_frac', 1.18)
+                k = fit_k(srcs[0], w * wf, h * hf, tid, ctx['floor'], w * max(0.84, wf), h * max(1.35, hf))
+                iw, ih = size(srcs[0])
+                cut_x = e.get('peek_cut_x', e.get('peek_cut', 0)) * s
+                cut_y = e.get('peek_cut_y', e.get('peek_cut', 0)) * s
+                if cut_x == 0 and 'peek_cut_x' not in e and 'peek_cut' not in e:
+                    cut_x = iw * k * 0.08
+                if cut_y == 0 and 'peek_cut_y' not in e and 'peek_cut' not in e:
+                    cut_y = ih * k * 0.08
+                x0 = -cut_x if is_left else w - iw * k + cut_x
+                y0 = -cut_y if is_top else h - ih * k + cut_y
+                t['bg'] = _default_bg(e, slot, work, tid, base, brand, bg_resolved, surface_light)
+                t['layers'] = [layer(srcs[0], k, x0, y0, sh if (e.get('shadow') is True or isinstance(e.get('shadow'), dict)) else None)]
+                if pos == 'right':
+                    lx = max(w * 0.56, x0 + iw * k + 24 * s)
+                    lb = [lx, 0, max(120 * s, w - lx - 36 * s), h]
+                else:
+                    rx = min(w * 0.44, x0 - 24 * s)
+                    lb = [36 * s, 0, max(120 * s, rx - 36 * s), h]
+                wrap_mode = e.get('wrap', 'balance')
+                lkw = {'wrap': wrap_mode} if wrap_mode else {}
+                t['label'] = label(e['label'], 'center', ink, lb, **lkw)
+                return _finish(t, e, kind)
             wf = e.get('peek_width_frac', 0.92)
             hf = e.get('peek_height_frac', 1.18)
             k = fit_k(srcs[0], w * wf, (h - band) * hf, tid, ctx['floor'], w * max(1.08, wf), (h - band) * max(1.35, hf))
