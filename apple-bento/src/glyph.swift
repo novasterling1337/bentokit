@@ -49,7 +49,8 @@ let pitch = named["pitch"].flatMap(Double.init) ?? 0
 if names.count > 1 && pitch <= 0 { fail("a row needs --pitch PX") }
 let scale = CGFloat(named["scale"].flatMap(Double.init) ?? 3)
 let pad = CGFloat(named["pad"].flatMap(Double.init) ?? 12)
-let spill = CGFloat(named["spill"].flatMap(Double.init) ?? 2)
+// Default spill=0 keeps exact antialiased vector alpha with zero background halo on any tile colour
+let spill = CGFloat(named["spill"].flatMap(Double.init) ?? 0)
 let weights: [String: NSFont.Weight] = ["regular": .regular, "medium": .medium, "semibold": .semibold, "bold": .bold, "heavy": .heavy]
 let weight = weights[named["weight"] ?? "semibold"] ?? .semibold
 
@@ -296,7 +297,12 @@ func swiftColor(_ c: RGB) -> Color { Color(.sRGB, red: c.r, green: c.g, blue: c.
 let tintA = named["tint"].flatMap(Double.init) ?? 1.0
 let stack = Int(named["stack"] ?? "1") ?? 1
 func tintColor(_ i: Int) -> Color {
-    if let t = named["tint-rgb"], t != "glyph" { let v = t.split(separator: ",").map { Double($0)! }; return Color(.sRGB, red: v[0], green: v[1], blue: v[2]) }
+    if let t = named["tint-rgb"], t != "glyph" {
+        let parts = t.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
+        if parts.count >= 3, let r = Double(parts[0]), let g = Double(parts[1]), let b = Double(parts[2]) {
+            return Color(.sRGB, red: r, green: g, blue: b)
+        }
+    }
     let c = colors[i]; return Color(.sRGB, red: c.r, green: c.g, blue: c.b)
 }
 func glass(_ i: Int) -> Glass {
@@ -404,11 +410,13 @@ func coverage(grow: CGFloat) -> [Double] {
         for k in 0..<(pw * ph) {
             let a = cov[k], i = k * 4
             if a <= 0 { px[i] = 0; px[i + 1] = 0; px[i + 2] = 0; px[i + 3] = 0; continue }
+            let aByte = Int((a * 255).rounded())
+            if aByte <= 0 { px[i] = 0; px[i + 1] = 0; px[i + 2] = 0; px[i + 3] = 0; continue }
             for ch in 0..<3 {
-                let fg = (Double(px[i + ch]) - (1 - a) * bg[ch]) / a
-                px[i + ch] = UInt8(max(0, min(255, (fg * a).rounded())))
+                let premul = Double(px[i + ch]) - (1 - a) * bg[ch]
+                px[i + ch] = UInt8(max(0, min(aByte, Int(premul.rounded()))))
             }
-            px[i + 3] = UInt8((a * 255).rounded())
+            px[i + 3] = UInt8(aByte)
         }
     }
     let ctx = CGContext(data: &px, width: pw, height: ph, bitsPerComponent: 8, bytesPerRow: pw * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!,

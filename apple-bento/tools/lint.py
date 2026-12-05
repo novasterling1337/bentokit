@@ -15,13 +15,22 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from brand_config import load_brand  # noqa: E402
+from kinds import PROCEDURAL_BG_KEYS  # noqa: E402
+from palette_math import parse_color, relative_luminance  # noqa: E402
 
 NOUNS = os.path.normpath(os.path.join(HERE, '..', 'templates', 'proper-nouns.txt'))
 FONTS = {'medium': '/Library/Fonts/SF-Pro-Display-Medium.otf', 'semibold': '/Library/Fonts/SF-Pro-Display-Semibold.otf',
          'bold': '/Library/Fonts/SF-Pro-Display-Bold.otf', 'regular': '/Library/Fonts/SF-Pro-Display-Regular.otf'}
 PALETTES = ('aurora', 'cobalt', 'ocean', 'teal', 'dusk', 'sky', 'indigo', 'ember', 'forest', 'obsidian', 'graphite', 'night', 'ice')
+BACKDROP_STYLES = ('aurora', 'sheets', 'silk', 'prism', 'studio-horizon', 'mesh-flow', 'glass-folds', 'dusk-bloom')
+NON_ICON_KINDS = frozenset({
+    'icon-grid', 'icon-row', 'render-stack', 'render-pair', 'render-beside',
+    'pill-wall', 'spotlight-crop', 'staggered-pills', 'card-sequence',
+    'render-float', 'render-peek', 'wall-float', 'full-bleed', 'version-lockup',
+})
 WALL_HINTS = ('bg-', 'wall-', 'wallpaper', 'backdrop', 'gradient')
 VERSION_RE = re.compile(r'(\d+\.\d+)|(\bbeta\s*\d+)|(\bnightly\b)|(\brelease\b)', re.I)
+DARK_DEFAULT_OVERLAYS = ('studio_spotlight', 'pulse_rings', 'radial_glow', 'specular_arc')
 
 
 class Report:
@@ -169,48 +178,101 @@ def classify_bg(bg, base):
     if isinstance(bg, str):
         L = lum(hex_rgb(bg))
         return ('white' if L >= 0.92 else 'dark' if L <= 0.13 else 'coloured'), bg.upper()[:7], L
-    if any(k in bg for k in ('linear', 'rings', 'ripples', 'sonic_arcs', 'pulse_rings', 'dot_matrix', 'radial_ticks', 'caustic_bands', 'mesh')):
-        if 'linear' in bg:
-            stops = [c if isinstance(c, str) else c.get('color', '#808080') for c in bg['linear'].get('stops', [])]
-            key = 'linear:' + ','.join(stops)
-        elif 'mesh' in bg:
-            stops = [c for c in bg['mesh'].get('colors', []) if isinstance(c, str)]
-            key = 'mesh:' + ','.join(stops)
-        else:
-            pk = next(k for k in ('rings', 'ripples', 'sonic_arcs', 'pulse_rings', 'dot_matrix', 'radial_ticks', 'caustic_bands') if k in bg)
-            r = bg[pk]
-            key = f'{pk}:' + ','.join(c for c in (r.get('base'), r.get('color')) if isinstance(c, str))
-            stops = [r.get('base') if isinstance(r.get('base'), str) else '#FFFFFF']
-        stops = stops or ['#808080']
-        L = sum(lum(hex_rgb(c)) for c in stops) / len(stops)
-        return ('white' if L >= 0.92 else 'dark' if L <= 0.13 else 'coloured'), key, L
-    if 'gradient' in bg:
-        cols = [hex_rgb(c) for c in bg['gradient']]
-        L = sum(lum(c) for c in cols) / len(cols)
-        return ('white' if L >= 0.92 else 'dark' if L <= 0.13 else 'coloured'), 'gradient:' + ','.join(bg['gradient']), L
+    if 'backdrop' in bg or 'backdrop_meta' in bg:
+        bd = bg.get('backdrop_meta') if isinstance(bg.get('backdrop_meta'), dict) else (
+            bg['backdrop'] if isinstance(bg.get('backdrop'), dict) else {'style': str(bg.get('backdrop') or 'aurora')}
+        )
+        style = str(bd.get('style') or 'aurora')
+        mood = str(bd.get('mood') or 'vivid')
+        primary = str(bd.get('primary') or bd.get('palette') or 'brand').upper()
+        seed = str(bd.get('seed', 1))
+        key = f'backdrop:{style}:{mood}:{primary}:{seed}'
+        img = bg.get('image', '')
+        path = resolve(img, base) if img else ''
+        if path and os.path.exists(path):
+            try:
+                from PIL import Image, ImageStat
+                im = Image.open(path).convert('RGB')
+                if bg.get('crop'):
+                    sx, sy, sw, sh = bg['crop']
+                    im = im.crop((int(sx), int(sy), int(sx + sw), int(sy + sh)))
+                im.thumbnail((160, 160))
+                st = ImageStat.Stat(im)
+                L = lum(st.mean)
+                sat = max(st.mean) - min(st.mean)
+                cls = 'white' if L >= 0.92 and sat < 12 else 'dark' if L <= 0.16 else 'coloured'
+                return cls, key, L
+            except Exception:
+                pass
+        if mood.lower() in ('dark', 'obsidian', 'night'):
+            return 'dark', key, None
+        return 'coloured', key, None
+    # Step 1 bases take precedence over Step 2 procedural overlay defaults
     img = bg.get('image', '')
-    name = os.path.basename(img).lower()
-    pal = next((p for p in PALETTES if p in name), None)
-    key = 'palette:' + pal if pal else 'image:' + os.path.normpath(resolve(img, base))
-    path = resolve(img, base)
-    if os.path.exists(path):
-        try:
-            from PIL import Image, ImageStat
-            im = Image.open(path).convert('RGB')
-            if bg.get('crop'):
-                sx, sy, sw, sh = bg['crop']
-                im = im.crop((int(sx), int(sy), int(sx + sw), int(sy + sh)))
-            im.thumbnail((160, 160))
-            st = ImageStat.Stat(im)
-            L = lum(st.mean)
-            sat = max(st.mean) - min(st.mean)
-            cls = 'white' if L >= 0.92 and sat < 12 else 'dark' if L <= 0.16 else 'coloured'
-            return cls, key, L
-        except Exception:
-            pass
-    if any(k in name for k in ('obsidian', 'graphite', 'night', 'black', 'dark', 'slate')):
-        return 'dark', key, None
-    return 'coloured', key, None
+    if isinstance(img, str) and img:
+        name = os.path.basename(img).lower()
+        pal = next((p for p in PALETTES if p in name), None)
+        style_hint = next((st for st in BACKDROP_STYLES if st in name), None)
+        if pal:
+            key = 'palette:' + pal
+        elif style_hint and is_generated_wall(img):
+            key = 'backdrop-img:' + os.path.normpath(resolve(img, base))
+        else:
+            key = 'image:' + os.path.normpath(resolve(img, base))
+        path = resolve(img, base)
+        if os.path.exists(path):
+            try:
+                from PIL import Image, ImageStat
+                im = Image.open(path).convert('RGB')
+                if bg.get('crop'):
+                    sx, sy, sw, sh = bg['crop']
+                    im = im.crop((int(sx), int(sy), int(sx + sw), int(sy + sh)))
+                im.thumbnail((160, 160))
+                st = ImageStat.Stat(im)
+                L = lum(st.mean)
+                sat = max(st.mean) - min(st.mean)
+                cls = 'white' if L >= 0.92 and sat < 12 else 'dark' if L <= 0.16 else 'coloured'
+                return cls, key, L
+            except Exception:
+                pass
+        if any(k in name for k in ('obsidian', 'graphite', 'night', 'black', 'dark', 'slate')):
+            return 'dark', key, None
+        return 'coloured', key, None
+    if 'linear' in bg and isinstance(bg['linear'], dict):
+        stops = [c if isinstance(c, str) else c.get('color', '#808080') for c in bg['linear'].get('stops', [])]
+        key = 'linear:' + ','.join(stops)
+        stops = stops or ['#808080']
+        wcag_L = sum(relative_luminance(parse_color(c) or '#808080') for c in stops) / len(stops)
+        srgb_L = sum(lum(hex_rgb(parse_color(c) or '#808080')) for c in stops) / len(stops)
+        return ('white' if wcag_L >= 0.55 else 'dark' if srgb_L < 0.20 else 'coloured'), key, srgb_L
+    if 'mesh' in bg and isinstance(bg['mesh'], dict):
+        stops = [c for c in bg['mesh'].get('colors', []) if isinstance(c, str)]
+        key = 'mesh:' + ','.join(stops)
+        stops = stops or ['#808080']
+        wcag_L = sum(relative_luminance(parse_color(c) or '#808080') for c in stops) / len(stops)
+        srgb_L = sum(lum(hex_rgb(parse_color(c) or '#808080')) for c in stops) / len(stops)
+        return ('white' if wcag_L >= 0.55 else 'dark' if srgb_L < 0.20 else 'coloured'), key, srgb_L
+    if 'gradient' in bg and isinstance(bg['gradient'], list) and bg['gradient']:
+        cols = [hex_rgb(parse_color(c) or '#808080') for c in bg['gradient']]
+        L = sum(lum(c) for c in cols) / len(cols)
+        return ('white' if L >= 0.92 else 'dark' if L <= 0.13 else 'coloured'), 'gradient:' + ','.join(str(c) for c in bg['gradient']), L
+    if isinstance(bg.get('solid') or bg.get('color'), str):
+        hx = parse_color(bg.get('solid') or bg.get('color')) or '#FFFFFF'
+        wcag_L = relative_luminance(hx)
+        srgb_L = lum(hex_rgb(hx))
+        return ('white' if wcag_L >= 0.55 else 'dark' if srgb_L < 0.20 else 'coloured'), hx, srgb_L
+    # Step 2 procedural overlay defaults when no explicit Step 1 base is set
+    pk = next((k for k in PROCEDURAL_BG_KEYS if k in bg), None)
+    if pk is not None:
+        r = bg[pk] if isinstance(bg[pk], dict) else {}
+        key = f'{pk}:' + ','.join(str(c) for c in (r.get('base'), r.get('color'), r.get('accent')) if isinstance(c, str))
+        default_hex = '#0C0E14' if pk in DARK_DEFAULT_OVERLAYS else '#FFFFFF'
+        raw_base = r.get('base')
+        base_hex = (parse_color(raw_base) if isinstance(raw_base, str) else None) or default_hex
+        wcag_L = relative_luminance(base_hex)
+        srgb_L = lum(hex_rgb(base_hex))
+        return ('white' if wcag_L >= 0.55 else 'dark' if srgb_L < 0.20 else 'coloured'), key, srgb_L
+    return 'white', '#FFFFFF', 1.0
 
 
 def is_generated_wall(img):
@@ -399,8 +461,11 @@ def lint(layout_path, carousel=None, manifest=None, brand=None):
             R.err('repetition', f'{os.path.basename(src_path)} is used by {len(ids)} tiles ({", ".join(map(str, ids))})')
 
     def icon_only(t):
+        ck = t.get('content_kind')
+        if ck in NON_ICON_KINDS:
+            return False
         ims = [l for l in t.get('layers', []) if l.get('image')]
-        if t.get('content_kind') == 'icon' and len(ims) <= 1:
+        if ck == 'icon' and len(ims) <= 1:
             return True
         if t.get('recipe') in ('R1', 'icon') and len(ims) <= 1:
             return True
