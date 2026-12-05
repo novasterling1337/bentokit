@@ -1,11 +1,13 @@
 {
   "name": "X",
   "theme": "dark",
-  "hero_word": "X",
+  "hero_word": "𝕏",
   "version": "2026",
   "channel": "Everything app",
   "social_handle": "@X",
   "colors": {
+    "primary": "#1D9BF0",
+    "secondary": "#0A4FA3",
     "field": "#000000",
     "surface_light": "#12161C",
     "surface_dark": "#0A0D12",
@@ -18,9 +20,14 @@
     "display": "SF Pro",
     "hero_weight": "semibold"
   },
+  "backdrop_defaults": {
+    "style": "aurora",
+    "mood": "obsidian"
+  },
   "assets": {
     "icon": "assets/x-app-icon.png",
-    "hero_recipe": "glass-milky"
+    "hero_recipe": "glass-dark",
+    "hero_wallpaper": "assets/x-hero-wall.png"
   },
   "proper_nouns": [
     "X",

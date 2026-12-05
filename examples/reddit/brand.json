@@ -6,14 +6,14 @@
   "social_handle": "@reddit",
   "colors": {
     "primary": "#FF4500",
-    "secondary": "#FF7338",
+    "secondary": "#FF8717",
     "field": "#E9E9E9",
     "surface_light": "#FFFFFF",
     "surface_dark": "#0B1416",
     "ink_light": "#0F181B",
     "ink_dark": "#FFFFFF",
     "accent": "#FF4500",
-    "accent_gradient": ["#D93200", "#FF4500", "#FF7833"]
+    "accent_gradient": ["#D93200", "#FF4500", "#FF8717"]
   },
   "typography": {
     "display": "SF Pro",

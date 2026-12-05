@@ -573,7 +573,15 @@ struct DesktopScreenView: View {
     let height: CGFloat
 
     var body: some View {
-        let barH: CGFloat = height > 1150 ? 54 : 46
+        let isMacBook = height > 1150
+        // Compensate for bezel.py 3 px screen bleed (3.0-4.0 px in 1920-wide source coords)
+        // so visible top/bottom/left/right menu-bar padding stays strictly equal after compositing
+        let bleedComp: CGFloat = isMacBook ? 4.0 : 3.5
+        let visBarH: CGFloat = isMacBook ? 50.0 : 44.0
+        let barH: CGFloat = visBarH + bleedComp
+        let estGlyphH: CGFloat = 15.0
+        let visGap: CGFloat = (visBarH - estGlyphH) / 2.0
+        let sidePad: CGFloat = visGap + bleedComp
         VStack(spacing: 0) {
             // Authentic macOS menu bar (~4.3% height) keeping left menus & right status completely clear of center notch/pill
             HStack {
@@ -593,8 +601,10 @@ struct DesktopScreenView: View {
                 }
             }
             .foregroundStyle(t.ink)
-            .padding(.horizontal, 36)
-            .frame(height: barH)
+            .padding(.horizontal, sidePad)
+            .frame(height: visBarH)
+            .padding(.top, bleedComp)
+            .frame(height: barH, alignment: .bottom)
             .background(t.surface.opacity(t.dark ? 0.96 : 0.98))
 
             Rectangle()
@@ -1897,7 +1907,7 @@ def build_board_3(screens_dir):
     # Render 5 tilt3d presets + 2 keycaps (light/dark) + 1 glyph row + 2 backdrops for keycap tiles
     src_palette = CAROUSEL_ASSETS / "ui-groups.png"
     src_grading = screens_dir / "ember_grading.png"
-    src_patch = REDDIT_ASSETS / "ui-notifications.png"
+    src_patch = X_ASSETS / "ui-payouts.png"
 
     # Pad full-bleed BentoKit icon with transparent margin for crisp drop shadows
     bentokit_icon_padded = fx_dir / "bentokit-icon-padded.png"
@@ -2505,9 +2515,9 @@ def build_board_4(screens_dir):
                 "label": "staggered-pills (R-L-R)",
                 "bg": "#FFFFFF",
                 "sources": [
-                    str(REDDIT_ASSETS / "ui-feed-1.png"),
-                    str(REDDIT_ASSETS / "ui-feed-2.png"),
-                    str(REDDIT_ASSETS / "ui-feed-3.png"),
+                    str(X_ASSETS / "ui-pill-1.png"),
+                    str(X_ASSETS / "ui-pill-2.png"),
+                    str(X_ASSETS / "ui-pill-3.png"),
                 ],
             },
         )

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # hero.sh <out.png> <w> <h> [word] [recipe] [wall_image] [--brand brand.json] [--focus-y 0.50] [--font "SF Pro"]
-#         [--primary #RRGGBB] [--secondary #RRGGBB] [--style STYLE] [--mood MOOD] [--seed N] [key=value ...]
-# Renders the Bento or carousel hero word in real SwiftUI Liquid Glass (.glassEffect) over a custom wallpaper
-# image or a deterministic procedural studio backdrop, at exactly w x h pixels.
+#         [--svg mark.svg] [--primary #RRGGBB] [--secondary #RRGGBB] [--style STYLE] [--mood MOOD] [--seed N] [key=value ...]
+# Renders the Bento or carousel hero wordmark (or custom SVG mark) in 1:1 Apple WWDC25 Liquid Glass
+# over a custom wallpaper image or a deterministic procedural studio backdrop, at exactly w x h pixels.
 #
 # Optional env vars for brand-adaptive procedural wallpapers (when no custom wall_image is supplied):
 #   HERO_PRIMARY=#RRGGBB     HERO_SECONDARY=#RRGGBB
@@ -36,6 +36,7 @@ BRAND=""
 FOCUS_Y_ARG=""
 FONT_ARG=""
 WEIGHT_ARG=""
+SVG_ARG=""
 PRIMARY_ARG=""
 SECONDARY_ARG=""
 STYLE_ARG=""
@@ -47,6 +48,7 @@ while [ $# -gt 0 ]; do
     --focus-y)   FOCUS_Y_ARG="$2"; shift 2 ;;
     --font)      FONT_ARG="$2"; shift 2 ;;
     --weight)    WEIGHT_ARG="$2"; shift 2 ;;
+    --svg)       SVG_ARG="$2"; shift 2 ;;
     --primary)   PRIMARY_ARG="$2"; shift 2 ;;
     --secondary) SECONDARY_ARG="$2"; shift 2 ;;
     --style)     STYLE_ARG="$2"; shift 2 ;;
@@ -74,9 +76,10 @@ B_SECONDARY=""
 B_HERO_STYLE=""
 B_HERO_MOOD=""
 B_HERO_SEED=""
+B_HERO_SVG=""
 
 if [ -n "$BRAND" ]; then
-  IFS=$'\t' read -r B_WORD B_RECIPE B_WALL B_FY B_FONT B_WT B_PRIMARY B_SECONDARY B_HERO_STYLE B_HERO_MOOD B_HERO_SEED < <(python3 - "$ROOT/tools" "$BRAND" <<'PY'
+  IFS=$'\t' read -r B_WORD B_RECIPE B_WALL B_FY B_FONT B_WT B_PRIMARY B_SECONDARY B_HERO_STYLE B_HERO_MOOD B_HERO_SEED B_HERO_SVG < <(python3 - "$ROOT/tools" "$BRAND" <<'PY'
 import sys
 sys.path.insert(0, sys.argv[1])
 from brand_config import load_brand
@@ -98,6 +101,7 @@ print('\t'.join([
     esc(a.get('hero_style') or bd.get('style') or ''),
     esc(a.get('hero_mood') or bd.get('mood') or ''),
     esc(a.get('hero_seed') if a.get('hero_seed') is not None else ''),
+    esc(a.get('hero_svg') or ''),
 ]))
 PY
 )
@@ -107,6 +111,7 @@ PY
   FOCUS_Y_ARG="${FOCUS_Y_ARG:-$B_FY}"
   FONT_ARG="${FONT_ARG:-$B_FONT}"
   WEIGHT_ARG="${WEIGHT_ARG:-$B_WT}"
+  SVG_ARG="${SVG_ARG:-$B_HERO_SVG}"
 fi
 
 WORD="${WORD:-MyApp}"
@@ -134,15 +139,31 @@ if [ ${#NEED[@]} -gt 0 ]; then
   bash "$ROOT/tools/compile.sh" "${NEED[@]}"
 fi
 
-# Size font so word ink stays comfortably around ~55-68% of tile width (shrinking gracefully for longer names)
-read -r WPT HPT FPT TRK < <(python3 - "$W" "$H" "$WORD" <<'PY'
+# Size font to Apple WWDC25 proportions (132pt cap height ~28% of hero height at 1500x680),
+# expanding generously for single-character monograms (e.g. X / 𝕏) and keeping long words cleanly framed.
+read -r WPT HPT FPT TRK ANCHOR_MODE < <(python3 - "$W" "$H" "$WORD" "$SVG_ARG" <<'PY'
 import sys
-w, h, word = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
+w, h, word, svg = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3], sys.argv[4]
 k = min(w / 1500.0, h / 680.0)
-len_factor = 1.0 if len(word) <= 8 else max(0.62, 8.2 / len(word))
-fpt = round(136.0 * k * len_factor, 3)
-trk = round(-1.5 * k * len_factor, 3)
-print(w / 2.0, h / 2.0, fpt, trk)
+n = len(word.strip())
+if svg or n == 1:
+    # Single-char monogram or custom SVG mark: iconic ~56-62% hero height, geometric ink center
+    fpt = round(256.0 * (h / 680.0), 3)
+    trk = 0.0
+    anchor = "ink"
+else:
+    # Match Apple macOS (132pt @ 1500x680) and scale smoothly for longer names or narrower carousel tiles
+    ar_factor = min(1.0, (w / max(1.0, h)) / (1500.0 / 680.0) * 1.12)
+    if n <= 6:
+        len_factor = 1.0
+    elif n <= 8:
+        len_factor = min(1.0, 0.96 * ar_factor + 0.04) if (w / max(1.0, h)) < 2.0 else 0.98
+    else:
+        len_factor = max(0.62, 8.0 / n)
+    fpt = round(132.0 * k * len_factor, 3)
+    trk = round(-1.5 * k * len_factor, 3)
+    anchor = "cap"
+print(w / 2.0, h / 2.0, fpt, trk, anchor)
 PY
 )
 
@@ -170,9 +191,9 @@ case "$RECIPE" in
       WALL_ARGS=(aurora band=0.22 rim=0.65)
     fi
     if [ "$MOOD_VAL" = "obsidian" ]; then
-      GLASS_ARGS=("$WEIGHT" regular 0 0.48 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49 --scheme obsidian)
+      GLASS_ARGS=("$WEIGHT" regular 0 0.48 0 1,1,1 0 "$TRK" --anchor "$ANCHOR_MODE" --capmid 0.495 --scheme obsidian)
     else
-      GLASS_ARGS=("$WEIGHT" regular 0 0.50 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49)
+      GLASS_ARGS=("$WEIGHT" regular 0 0.50 0 1,1,1 0 "$TRK" --anchor "$ANCHOR_MODE" --capmid 0.495)
     fi
     ;;
   glass-dark|glass-obsidian|dark)
@@ -189,7 +210,7 @@ case "$RECIPE" in
     else
       WALL_ARGS=(aurora band=0.22 rim=0.65 behind=0.8)
     fi
-    GLASS_ARGS=("$WEIGHT" regular 0 0.48 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49 --scheme obsidian)
+    GLASS_ARGS=("$WEIGHT" regular 0 0.48 0 1,1,1 0 "$TRK" --anchor "$ANCHOR_MODE" --capmid 0.495 --scheme obsidian)
     ;;
   brand|sheets|silk|prism|studio-horizon|mesh-flow|glass-folds|dusk-bloom)
     EFF_STYLE="$RECIPE"
@@ -202,9 +223,9 @@ case "$RECIPE" in
       WALL_ARGS+=(band=0.22 rim=0.65)
     fi
     if [ "$MOOD_VAL" = "obsidian" ]; then
-      GLASS_ARGS=("$WEIGHT" regular 0 0.48 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49 --scheme obsidian)
+      GLASS_ARGS=("$WEIGHT" regular 0 0.48 0 1,1,1 0 "$TRK" --anchor "$ANCHOR_MODE" --capmid 0.495 --scheme obsidian)
     else
-      GLASS_ARGS=("$WEIGHT" regular 0 0.50 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49)
+      GLASS_ARGS=("$WEIGHT" regular 0 0.50 0 1,1,1 0 "$TRK" --anchor "$ANCHOR_MODE" --capmid 0.495)
     fi
     ;;
   aurora|cobalt|ocean|teal|dusk|sky|indigo|ember|forest|obsidian|graphite)
@@ -214,9 +235,9 @@ case "$RECIPE" in
       append_brand_wall_kv
     fi
     if [ "$RECIPE" = "obsidian" ] || [ "$RECIPE" = "graphite" ] || [ "$MOOD_VAL" = "obsidian" ]; then
-      GLASS_ARGS=("$WEIGHT" regular 0 0.48 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49 --scheme obsidian)
+      GLASS_ARGS=("$WEIGHT" regular 0 0.48 0 1,1,1 0 "$TRK" --anchor "$ANCHOR_MODE" --capmid 0.495 --scheme obsidian)
     else
-      GLASS_ARGS=("$WEIGHT" regular 0 0.50 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49)
+      GLASS_ARGS=("$WEIGHT" regular 0 0.50 0 1,1,1 0 "$TRK" --anchor "$ANCHOR_MODE" --capmid 0.495)
     fi
     ;;
   *)
@@ -236,6 +257,9 @@ fi
 
 if [ -n "$FONT_ARG" ]; then
   GLASS_ARGS+=(--font "$FONT_ARG")
+fi
+if [ -n "$SVG_ARG" ]; then
+  GLASS_ARGS+=(--svg "$SVG_ARG")
 fi
 
 if [ -n "$WALL_OVERRIDE" ]; then
