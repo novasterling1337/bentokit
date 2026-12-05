@@ -17,6 +17,12 @@ import re
 import subprocess
 import sys
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+from palette_math import harmonize_brand_palette  # noqa: E402
+
 SKIP_DIRS = {
     '.git', 'node_modules', '.build', 'DerivedData', 'build', 'dist', '.next', '.nuxt',
     'target', '__pycache__', '.venv', 'venv', 'Pods', 'Carthage', '.swiftpm', '.cache',
@@ -250,31 +256,28 @@ def build_brand_draft(repo, existing_brand, colors, icons, wallpapers, release):
     if isinstance(existing_brand, dict) and existing_brand.get('name'):
         return existing_brand
     hx = colors['detected_brand_hex']
-    primary = hx[0] if len(hx) >= 1 else '#1D4ED8'
-    secondary = hx[1] if len(hx) >= 2 else '#06B6D4'
-    grad = hx[:3] if len(hx) >= 3 else [primary, secondary]
-    hero_wall = wallpapers[0]['path'] if wallpapers else ''
-    accent_walls = {f'accent_{i + 1}': w['path'] for i, w in enumerate(wallpapers[1:4])}
     icon_src = (
         icons['icon_composer_bundles'][0] if icons['icon_composer_bundles']
         else (icons['square_png_icons'][0]['path'] if icons['square_png_icons'] else '')
     )
+    icon_abs = os.path.join(repo, icon_src) if (icon_src and not icon_src.endswith('.icon')) else None
+    hero_wall = wallpapers[0]['path'] if wallpapers else ''
+    wall_abs = os.path.join(repo, hero_wall) if hero_wall else None
+    cands = [{'hex': c, 'source': 'css_token', 'weight': max(1.0, 4.0 - idx * 0.4)} for idx, c in enumerate(hx)]
+    harmonized = harmonize_brand_palette(cands, icon_path=icon_abs, wallpaper_path=wall_abs)
+    accent_walls = {f'accent_{i + 1}': w['path'] for i, w in enumerate(wallpapers[1:4])}
     version = (release.get('last_tag') or '1.0').lstrip('vV')
     major = version.split('.')[0] if version and version[0].isdigit() else ''
+    bdef = harmonized['backdrop_defaults']
     return {
         'name': name,
         'hero_word': f'{name} {major}'.strip() if major else name,
         'version': version,
         'channel': 'Release',
-        'colors': {
-            'primary': primary,
-            'secondary': secondary,
-            'accent_gradient': grad,
-            'field': '#E9E9E9',
-            'surface_light': '#FFFFFF',
-            'surface_dark': '#0C0E14',
-            'ink_light': '#1D1D1F',
-            'ink_dark': '#FFFFFF',
+        'colors': harmonized['colors'],
+        'backdrop_defaults': {
+            'style': bdef['style'],
+            'mood': bdef['mood'],
         },
         'typography': {
             'display': 'SF Pro',
@@ -287,6 +290,8 @@ def build_brand_draft(repo, existing_brand, colors, icons, wallpapers, release):
             'hero_focus_y': 0.50,
             'hero_recipe': 'glass-milky',
             'accent_wallpapers': accent_walls,
+            'screenshots': [],
+            'logos': [],
         },
         'proper_nouns': [name],
     }
@@ -297,7 +302,42 @@ def main():
     ap.add_argument('repo', nargs='?', default='.', help='Path to target project repository (default: current directory)')
     ap.add_argument('--out', default='', help='Optional output path to write the discovery JSON manifest')
     ap.add_argument('--write-brand', default='', help='Optional path to write a ready-to-use brand.json draft')
+    ap.add_argument('--package', default='', help='Passthrough to ingest_brand.py: existing brand package directory')
+    ap.add_argument('--app', default='', help='Passthrough to ingest_brand.py: installed macOS .app bundle')
+    ap.add_argument('--web-dir', default='', help='Passthrough to ingest_brand.py: local web app / static site directory')
+    ap.add_argument('--url', default='', help='Passthrough to ingest_brand.py: live http/https website')
+    ap.add_argument('--ingest-out', default='', help='Output directory for multi-source ingestion (required if using --package/--app/--web-dir/--url without --write-brand)')
+    ap.add_argument('--generate-wallpapers', action='store_true', help='Generate a 3-wallpaper brand suite during ingestion if none found')
     args = ap.parse_args()
+
+    # Multi-source ingestion passthrough when any extended source flag is supplied
+    if any((args.package, args.app, args.web_dir, args.url, args.ingest_out)):
+        from ingest_brand import ingest_brand  # noqa: E402
+        out_dir = args.ingest_out or (os.path.dirname(os.path.abspath(args.write_brand)) if args.write_brand else os.path.join(os.getcwd(), 'brand-ingested'))
+        repo_arg = os.path.abspath(args.repo) if (args.repo and args.repo != '.' and os.path.isdir(args.repo)) else None
+        brand, report = ingest_brand(
+            out_dir=out_dir,
+            package=args.package or None,
+            repo=repo_arg,
+            app=args.app or None,
+            web_dir=args.web_dir or None,
+            url=args.url or None,
+            generate_wallpapers=args.generate_wallpapers,
+        )
+        if args.write_brand and os.path.abspath(args.write_brand) != os.path.abspath(report['brand_json']):
+            os.makedirs(os.path.dirname(os.path.abspath(args.write_brand)), exist_ok=True)
+            with open(args.write_brand, 'w', encoding='utf-8') as f:
+                json.dump(brand, f, indent=2)
+                f.write('\n')
+        text = json.dumps(report, indent=2)
+        if args.out:
+            os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+            with open(args.out, 'w', encoding='utf-8') as f:
+                f.write(text + '\n')
+            print(f'discover_brand: wrote ingestion report -> {args.out}', file=sys.stderr)
+        else:
+            print(text)
+        return
 
     repo = os.path.abspath(args.repo)
     if not os.path.isdir(repo):
@@ -331,7 +371,11 @@ def main():
         'colors_and_fonts': colors,
         'release_context': release,
         'template_rotation': templates,
-        'recommended_effects': ['rings', 'dot_matrix', 'radial_ticks', 'caustic_bands', 'sonic_arcs', 'pulse_rings'],
+        'recommended_effects': [
+            'rings', 'dot_matrix', 'radial_ticks', 'caustic_bands', 'sonic_arcs', 'pulse_rings',
+            'studio_spotlight', 'conic_prism', 'contour_waves', 'grid_perspective', 'glass_ribbons',
+            'radial_glow', 'halftone_bloom', 'chromatic_mist', 'specular_arc',
+        ],
         'brand_draft': brand_draft,
     }
 

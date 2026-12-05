@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Shared brand.json loader for Apple Bento v3 Kit.
+"""Shared brand.json loader for Apple Bento v3/v4 Kit.
 
 Resolves relative asset paths against the directory containing brand.json, and provides safe defaults
 when no brand.json is supplied."""
+import copy
 import json
 import os
 
@@ -23,6 +24,10 @@ DEFAULT_BRAND = {
         'ink_light': '#1D1D1F',
         'ink_dark': '#FFFFFF',
     },
+    'backdrop_defaults': {
+        'style': 'aurora',
+        'mood': 'vivid',
+    },
     'typography': {
         'display': 'SF Pro',
         'label_weight': 'medium',
@@ -34,18 +39,21 @@ DEFAULT_BRAND = {
         'hero_focus_y': 0.50,
         'hero_recipe': 'glass-refractive',
         'accent_wallpapers': {},
+        'screenshots': [],
+        'logos': [],
     },
+    'ingestion': {},
     'proper_nouns': [],
 }
 
 
 def _deep_merge(base, override):
-    out = dict(base)
+    out = copy.deepcopy(base)
     for k, v in (override or {}).items():
         if isinstance(v, dict) and isinstance(out.get(k), dict):
             out[k] = _deep_merge(out[k], v)
         else:
-            out[k] = v
+            out[k] = copy.deepcopy(v)
     return out
 
 
@@ -56,6 +64,21 @@ def resolve_asset(path, base_dir):
     if os.path.isabs(p):
         return p
     return os.path.normpath(os.path.join(base_dir, p))
+
+
+def _resolve_asset_list(items, base_dir):
+    out = []
+    for item in (items or []):
+        if isinstance(item, str):
+            resolved = resolve_asset(item, base_dir)
+            if resolved:
+                out.append(resolved)
+        elif isinstance(item, dict):
+            entry = dict(item)
+            if entry.get('path'):
+                entry['path'] = resolve_asset(entry['path'], base_dir)
+            out.append(entry)
+    return out
 
 
 def load_brand(path=None):
@@ -82,18 +105,27 @@ def load_brand(path=None):
     for k, v in (assets.get('accent_wallpapers') or {}).items():
         acc[k] = resolve_asset(v, base_dir)
     assets['accent_wallpapers'] = acc
+    assets['screenshots'] = _resolve_asset_list(assets.get('screenshots'), base_dir)
+    assets['logos'] = _resolve_asset_list(assets.get('logos'), base_dir)
     data['assets'] = assets
     return data
 
 
 def ensure_compiled(ab_root, names=None):
-    """Auto-compile any missing Swift binaries under apple-bento/bin/ via tools/compile.sh."""
+    """Auto-compile any missing or stale Swift binaries under apple-bento/bin/ via tools/compile.sh."""
     import subprocess
     bin_dir = os.path.join(ab_root, 'bin')
     src_dir = os.path.join(ab_root, 'src')
     if names is None:
         names = [os.path.splitext(f)[0] for f in os.listdir(src_dir) if f.endswith('.swift')]
-    missing = [n for n in names if not os.path.isfile(os.path.join(bin_dir, n))]
-    if missing:
+    stale = []
+    for n in names:
+        bin_path = os.path.join(bin_dir, n)
+        src_path = os.path.join(src_dir, f'{n}.swift')
+        if not os.path.isfile(bin_path):
+            stale.append(n)
+        elif os.path.isfile(src_path) and os.path.getmtime(src_path) > os.path.getmtime(bin_path):
+            stale.append(n)
+    if stale:
         compile_sh = os.path.join(ab_root, 'tools', 'compile.sh')
-        subprocess.run(['bash', compile_sh] + missing, check=True)
+        subprocess.run(['bash', compile_sh] + stale, check=True)

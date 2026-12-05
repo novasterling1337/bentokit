@@ -47,7 +47,7 @@ def filter_entries(raw_entries, profile, carousel=False):
     return out
 
 
-def render_hero(hero_out, w, h, brand_path=None, hero_word=None, rehero=False):
+def render_hero(hero_out, w, h, brand_path=None, brand=None, hero_word=None, rehero=False):
     if os.path.exists(hero_out) and not rehero:
         return
     cmd = ['bash', os.path.join(AB, 'tools', 'hero.sh'), hero_out, str(w), str(h)]
@@ -55,7 +55,21 @@ def render_hero(hero_out, w, h, brand_path=None, hero_word=None, rehero=False):
         cmd.append(hero_word)
     if brand_path:
         cmd += ['--brand', brand_path]
-    subprocess.run(cmd, check=True)
+    env = os.environ.copy()
+    assets = (brand or {}).get('assets') or {}
+    hero_wall = assets.get('hero_wallpaper') or ''
+    if not hero_wall or not os.path.isfile(hero_wall):
+        colors = (brand or {}).get('colors') or {}
+        bdef = (brand or {}).get('backdrop_defaults') or {}
+        if colors.get('primary'):
+            env.setdefault('HERO_PRIMARY', str(colors['primary']))
+        if colors.get('secondary'):
+            env.setdefault('HERO_SECONDARY', str(colors['secondary']))
+        if bdef.get('style'):
+            env.setdefault('HERO_STYLE', str(bdef['style']))
+        if bdef.get('mood'):
+            env.setdefault('HERO_MOOD', str(bdef['mood']))
+    subprocess.run(cmd, check=True, env=env)
 
 
 def main():
@@ -109,7 +123,7 @@ def main():
         tmpl = load_template(a.template, W, H)
         hero_slot = next(s for s in tmpl['slots'] if s['size_class'] == 'hero')
         hw, hh = hero_slot['rect'][2], hero_slot['rect'][3]
-        render_hero(hero_png, hw, hh, brand_path=brand_path, hero_word=a.hero_word or None, rehero=a.rehero)
+        render_hero(hero_png, hw, hh, brand_path=brand_path, brand=brand, hero_word=a.hero_word or None, rehero=a.rehero)
 
         layout = build_layout(tmpl, entries, base_dir, pwork, meta={'profile': prof}, brand=brand)
         layout_path = os.path.join(pwork, f'layout-{prof}.json')
@@ -162,7 +176,7 @@ def main():
         ctmpl = load_template(a.carousel)
         hero_slot = next(s for s in ctmpl['slots'] if s['size_class'] == 'hero')
         render_hero(hero_png, hero_slot['rect'][2], hero_slot['rect'][3],
-                    brand_path=brand_path, hero_word=a.hero_word or None, rehero=a.rehero)
+                    brand_path=brand_path, brand=brand, hero_word=a.hero_word or None, rehero=a.rehero)
         entries = filter_entries(raw_entries, 'carousel', carousel=True)
         for e in entries:
             if e.get('kind') == 'hero':

@@ -1,7 +1,14 @@
 #!/usr/bin/env bash
 # hero.sh <out.png> <w> <h> [word] [recipe] [wall_image] [--brand brand.json] [--focus-y 0.50] [--font "SF Pro"]
+#         [--primary #RRGGBB] [--secondary #RRGGBB] [--style STYLE] [--mood MOOD] [--seed N] [key=value ...]
 # Renders the Bento or carousel hero word in real SwiftUI Liquid Glass (.glassEffect) over a custom wallpaper
 # image or a deterministic procedural studio backdrop, at exactly w x h pixels.
+#
+# Optional env vars for brand-adaptive procedural wallpapers (when no custom wall_image is supplied):
+#   HERO_PRIMARY=#RRGGBB     HERO_SECONDARY=#RRGGBB
+#   HERO_STYLE=aurora|sheets|silk|prism|studio-horizon|mesh-flow|glass-folds|dusk-bloom
+#   HERO_MOOD=vivid|light|deep|obsidian     HERO_SEED=<int>
+#   HERO_BACKDROP_ARGS="key=val ..."
 #
 # Writes:
 #   <out>.png            the hero (real .glassEffect capture via offscreen CARenderer)
@@ -11,26 +18,42 @@
 #   <out>.json           placed geometry (ink box, cap middle, font), wall source, and recipe metadata
 #
 # Recipes:
-#   glass-milky      (DEFAULT) single-pass Apple WWDC25 Liquid Glass (.regular, pure white tint 0.55, shadow 0, stack 1)
-#   glass-refractive alias for glass-milky (smooth .regular white 0.55, zero chiseled .clear caustic creases)
-#   glass-dark       dark appearance .regular glass (pure white tint 0.55, shadow 0, stack 1)
-#   aurora | cobalt | ocean | dusk | sky | indigo | ember | forest | obsidian | graphite
+#   glass-milky      (DEFAULT) single-pass Apple WWDC25 Liquid Glass (.regular, pure white tint 0.50, shadow 0, stack 1)
+#   glass-apple      alias for glass-milky
+#   glass-refractive alias for glass-milky (pure native .regular white 0.50, zero chiseled .clear creases or fake strokes)
+#   glass-dark       obsidian/dark-wall luminous Liquid Glass (.regular white tint 0.48 in .aqua appearance, zero muddy gray)
+#   glass-obsidian   alias for glass-dark
+#   aurora | cobalt | ocean | teal | dusk | sky | indigo | ember | forest | obsidian | graphite
 #                    renders a procedural wall with bin/backdrop in that palette + Apple WWDC25 Liquid Glass
+#   brand | sheets | silk | prism | studio-horizon | mesh-flow | glass-folds | dusk-bloom
+#                    renders a brand-adaptive OKLCH studio wall via bin/backdrop + Apple WWDC25 Liquid Glass
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 POS=()
+EXTRA_KV=()
 BRAND=""
 FOCUS_Y_ARG=""
 FONT_ARG=""
 WEIGHT_ARG=""
+PRIMARY_ARG=""
+SECONDARY_ARG=""
+STYLE_ARG=""
+MOOD_ARG=""
+SEED_ARG=""
 while [ $# -gt 0 ]; do
   case "$1" in
-    --brand)   BRAND="$2"; shift 2 ;;
-    --focus-y) FOCUS_Y_ARG="$2"; shift 2 ;;
-    --font)    FONT_ARG="$2"; shift 2 ;;
-    --weight)  WEIGHT_ARG="$2"; shift 2 ;;
-    *)         POS+=("$1"); shift ;;
+    --brand)     BRAND="$2"; shift 2 ;;
+    --focus-y)   FOCUS_Y_ARG="$2"; shift 2 ;;
+    --font)      FONT_ARG="$2"; shift 2 ;;
+    --weight)    WEIGHT_ARG="$2"; shift 2 ;;
+    --primary)   PRIMARY_ARG="$2"; shift 2 ;;
+    --secondary) SECONDARY_ARG="$2"; shift 2 ;;
+    --style)     STYLE_ARG="$2"; shift 2 ;;
+    --mood)      MOOD_ARG="$2"; shift 2 ;;
+    --seed)      SEED_ARG="$2"; shift 2 ;;
+    *=*)         EXTRA_KV+=("$1"); shift ;;
+    *)           POS+=("$1"); shift ;;
   esac
 done
 
@@ -46,15 +69,23 @@ WORD="${POS[3]:-}"
 RECIPE="${POS[4]:-}"
 WALL_OVERRIDE="${POS[5]:-}"
 
+B_PRIMARY=""
+B_SECONDARY=""
+B_HERO_STYLE=""
+B_HERO_MOOD=""
+B_HERO_SEED=""
+
 if [ -n "$BRAND" ]; then
-  IFS=$'\t' read -r B_WORD B_RECIPE B_WALL B_FY B_FONT B_WT < <(python3 - "$ROOT/tools" "$BRAND" <<'PY'
+  IFS=$'\t' read -r B_WORD B_RECIPE B_WALL B_FY B_FONT B_WT B_PRIMARY B_SECONDARY B_HERO_STYLE B_HERO_MOOD B_HERO_SEED < <(python3 - "$ROOT/tools" "$BRAND" <<'PY'
 import sys
 sys.path.insert(0, sys.argv[1])
 from brand_config import load_brand
 b = load_brand(sys.argv[2])
 a = b.get('assets', {})
+bd = b.get('backdrop_defaults', {})
 t = b.get('typography', {})
-def esc(v): return str(v or '').replace('\t', ' ').replace('\n', ' ')
+c = b.get('colors', {})
+def esc(v): return str('' if v is None else v).replace('\t', ' ').replace('\n', ' ')
 print('\t'.join([
     esc(b.get('hero_word') or b.get('name') or 'MyApp'),
     esc(a.get('hero_recipe') or 'glass-refractive'),
@@ -62,6 +93,11 @@ print('\t'.join([
     esc(a.get('hero_focus_y', 0.50)),
     esc(t.get('display') or 'SF Pro'),
     esc(t.get('hero_weight') or 'semibold'),
+    esc(c.get('primary') or ''),
+    esc(c.get('secondary') or ''),
+    esc(a.get('hero_style') or bd.get('style') or ''),
+    esc(a.get('hero_mood') or bd.get('mood') or ''),
+    esc(a.get('hero_seed') if a.get('hero_seed') is not None else ''),
 ]))
 PY
 )
@@ -78,6 +114,17 @@ RECIPE="${RECIPE:-glass-refractive}"
 WALL_FOCUS_Y="${FOCUS_Y_ARG:-0.50}"
 WEIGHT="${WEIGHT_ARG:-semibold}"
 BASE="${OUT%.png}"
+
+PRIMARY_VAL="${PRIMARY_ARG:-${HERO_PRIMARY:-$B_PRIMARY}}"
+SECONDARY_VAL="${SECONDARY_ARG:-${HERO_SECONDARY:-$B_SECONDARY}}"
+STYLE_VAL="${STYLE_ARG:-${HERO_STYLE:-$B_HERO_STYLE}}"
+MOOD_VAL="${MOOD_ARG:-${HERO_MOOD:-$B_HERO_MOOD}}"
+SEED_VAL="${SEED_ARG:-${HERO_SEED:-$B_HERO_SEED}}"
+
+HAS_BRAND_STYLE=0
+if [ -n "$PRIMARY_VAL" ] || [ -n "$SECONDARY_VAL" ] || [ -n "$STYLE_VAL" ] || [ -n "$MOOD_VAL" ] || [ -n "$SEED_VAL" ]; then
+  HAS_BRAND_STYLE=1
+fi
 
 # Auto-compile native binaries on first run
 NEED=()
@@ -103,24 +150,89 @@ GLASS_ARGS=()
 WALL_ARGS=()
 WALL_IMG=""
 
+append_brand_wall_kv() {
+  if [ -n "$PRIMARY_VAL" ];   then WALL_ARGS+=("primary=$PRIMARY_VAL"); fi
+  if [ -n "$SECONDARY_VAL" ]; then WALL_ARGS+=("secondary=$SECONDARY_VAL"); fi
+  if [ -n "$MOOD_VAL" ];      then WALL_ARGS+=("mood=$MOOD_VAL"); fi
+  if [ -n "$SEED_VAL" ];      then WALL_ARGS+=("seed=$SEED_VAL"); fi
+}
+
 case "$RECIPE" in
-  glass-milky|milky|glass-refractive|refractive|glass-liquid|glass-clear|clear)
-    WALL_ARGS=(aurora band=0.22 rim=0.65)
-    GLASS_ARGS=("$WEIGHT" regular 0 0.55 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49)
+  glass-milky|glass-apple|milky|glass-refractive|refractive|glass-liquid|glass-clear|clear)
+    if [ "$HAS_BRAND_STYLE" -eq 1 ]; then
+      EFF_STYLE="${STYLE_VAL:-aurora}"
+      WALL_ARGS=(brand "style=$EFF_STYLE")
+      append_brand_wall_kv
+      if [ "$EFF_STYLE" = "aurora" ]; then
+        WALL_ARGS+=(band=0.22 rim=0.65)
+      fi
+    else
+      WALL_ARGS=(aurora band=0.22 rim=0.65)
+    fi
+    if [ "$MOOD_VAL" = "obsidian" ]; then
+      GLASS_ARGS=("$WEIGHT" regular 0 0.48 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49 --scheme obsidian)
+    else
+      GLASS_ARGS=("$WEIGHT" regular 0 0.50 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49)
+    fi
     ;;
-  glass-dark|dark)
-    WALL_ARGS=(aurora band=0.22 rim=0.65 behind=0.8)
-    GLASS_ARGS=("$WEIGHT" regular 0 0.55 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49 --scheme dark)
+  glass-dark|glass-obsidian|dark)
+    if [ "$HAS_BRAND_STYLE" -eq 1 ]; then
+      EFF_STYLE="${STYLE_VAL:-dusk-bloom}"
+      EFF_MOOD="${MOOD_VAL:-obsidian}"
+      WALL_ARGS=(brand "style=$EFF_STYLE" "mood=$EFF_MOOD")
+      if [ -n "$PRIMARY_VAL" ];   then WALL_ARGS+=("primary=$PRIMARY_VAL"); fi
+      if [ -n "$SECONDARY_VAL" ]; then WALL_ARGS+=("secondary=$SECONDARY_VAL"); fi
+      if [ -n "$SEED_VAL" ];      then WALL_ARGS+=("seed=$SEED_VAL"); fi
+      if [ "$EFF_STYLE" = "aurora" ]; then
+        WALL_ARGS+=(band=0.22 rim=0.65 behind=0.8)
+      fi
+    else
+      WALL_ARGS=(aurora band=0.22 rim=0.65 behind=0.8)
+    fi
+    GLASS_ARGS=("$WEIGHT" regular 0 0.48 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49 --scheme obsidian)
+    ;;
+  brand|sheets|silk|prism|studio-horizon|mesh-flow|glass-folds|dusk-bloom)
+    EFF_STYLE="$RECIPE"
+    if [ "$RECIPE" = "brand" ]; then
+      EFF_STYLE="${STYLE_VAL:-aurora}"
+    fi
+    WALL_ARGS=(brand "style=$EFF_STYLE")
+    append_brand_wall_kv
+    if [ "$EFF_STYLE" = "aurora" ]; then
+      WALL_ARGS+=(band=0.22 rim=0.65)
+    fi
+    if [ "$MOOD_VAL" = "obsidian" ]; then
+      GLASS_ARGS=("$WEIGHT" regular 0 0.48 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49 --scheme obsidian)
+    else
+      GLASS_ARGS=("$WEIGHT" regular 0 0.50 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49)
+    fi
     ;;
   aurora|cobalt|ocean|teal|dusk|sky|indigo|ember|forest|obsidian|graphite)
     WALL_ARGS=("$RECIPE")
-    GLASS_ARGS=("$WEIGHT" regular 0 0.55 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49)
+    if [ "$HAS_BRAND_STYLE" -eq 1 ]; then
+      if [ -n "$STYLE_VAL" ]; then WALL_ARGS+=("style=$STYLE_VAL"); fi
+      append_brand_wall_kv
+    fi
+    if [ "$RECIPE" = "obsidian" ] || [ "$RECIPE" = "graphite" ] || [ "$MOOD_VAL" = "obsidian" ]; then
+      GLASS_ARGS=("$WEIGHT" regular 0 0.48 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49 --scheme obsidian)
+    else
+      GLASS_ARGS=("$WEIGHT" regular 0 0.50 0 1,1,1 0 "$TRK" --anchor cap --capmid 0.49)
+    fi
     ;;
   *)
     echo "hero.sh: unknown recipe $RECIPE" >&2
     exit 64
     ;;
 esac
+
+if [ -n "${HERO_BACKDROP_ARGS:-}" ]; then
+  # shellcheck disable=SC2206
+  ENV_KV=($HERO_BACKDROP_ARGS)
+  WALL_ARGS+=("${ENV_KV[@]}")
+fi
+if [ ${#EXTRA_KV[@]} -gt 0 ]; then
+  WALL_ARGS+=("${EXTRA_KV[@]}")
+fi
 
 if [ -n "$FONT_ARG" ]; then
   GLASS_ARGS+=(--font "$FONT_ARG")

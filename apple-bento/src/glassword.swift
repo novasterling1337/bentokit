@@ -16,7 +16,7 @@
 //   --capmid 0.49        cap-middle vertical fraction (0.49 matches Apple recap hero slides)
 //   --cx 0.5             horizontal centre of the ink box (fraction of width)
 //   --stack N            N real glass layers on the same glyph shape (default 1)
-//   --scheme light|dark  window appearance the glass renders in (default light)
+//   --scheme light|dark|obsidian  window appearance (default light; obsidian uses luminous .aqua glass)
 //   --font NAME          optional font family (default: system SF Pro)
 //   --noglass PATH       also write the pixel-registered no-glass baseline from the same process
 //   --glass clear|regular, --tint A, --tint-rgb r,g,b, --round R, --shadow A, --tracking T, --weight W, --dy D
@@ -72,6 +72,9 @@ struct GlyphShape: Shape {
                                           : rect.midY + b.midY + dy
         var t = CGAffineTransform(translationX: tx, y: ty).scaledBy(x: 1, y: -1)
         var moved: CGPath = p.copy(using: &t)!
+        // Dissolve internal variable-font overlapping subpaths (e.g. 'a'/'m'/'n'/'e' stem junctions in .SFNS)
+        // so .glassEffect traces ONLY true outer + counter boundaries
+        moved = moved.normalized(using: .winding)
         if round > 0 {
             let stroke = moved.copy(strokingWithWidth: 2 * round, lineCap: .round, lineJoin: .round, miterLimit: 1)
             moved = moved.union(stroke, using: .winding)
@@ -113,6 +116,30 @@ struct Hero: View {
     }
 }
 
+func resolveHeroFont(family: String?, size: CGFloat, weight: NSFont.Weight) -> CTFont {
+    let fam = (family ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+    let lower = fam.lowercased()
+    if fam.isEmpty || ["sf pro", "sf pro display", "sf pro text", "san francisco", "system", "-apple-system", ".applesystemuifont", "sfns"].contains(lower) {
+        return NSFont.systemFont(ofSize: size, weight: weight) as CTFont
+    }
+    if ["sf pro rounded", "rounded"].contains(lower) {
+        let base = NSFont.systemFont(ofSize: size, weight: weight)
+        if let desc = base.fontDescriptor.withDesign(.rounded), let f = NSFont(descriptor: desc, size: size) { return f as CTFont }
+    }
+    if ["sf mono", "mono", "monospaced"].contains(lower) {
+        let base = NSFont.systemFont(ofSize: size, weight: weight)
+        if let desc = base.fontDescriptor.withDesign(.monospaced), let f = NSFont(descriptor: desc, size: size) { return f as CTFont }
+    }
+    if ["new york", "serif"].contains(lower) {
+        let base = NSFont.systemFont(ofSize: size, weight: weight)
+        if let desc = base.fontDescriptor.withDesign(.serif), let f = NSFont(descriptor: desc, size: size) { return f as CTFont }
+    }
+    if let custom = NSFont(descriptor: NSFontDescriptor(fontAttributes: [.family: fam, .traits: [NSFontDescriptor.TraitKey.weight: weight]]), size: size) {
+        return custom as CTFont
+    }
+    return NSFont.systemFont(ofSize: size, weight: weight) as CTFont
+}
+
 @MainActor func run() -> Int32 {
     var pos: [String] = [], named: [String: String] = [:]
     var it = CommandLine.arguments.makeIterator()
@@ -121,7 +148,7 @@ struct Hero: View {
     }
     let a = pos
     guard a.count >= 8 else {
-        FileHandle.standardError.write("usage: glassword backdrop out wPt hPt scale word fontPt [weight] [variant] [dy] [tint] [round] [tintRGB|-] [shadowAlpha] [tracking] [--anchor cap --capmid 0.49 --stack N --scheme light|dark --noglass PATH ...]\n".data(using: .utf8)!)
+        FileHandle.standardError.write("usage: glassword backdrop out wPt hPt scale word fontPt [weight] [variant] [dy] [tint] [round] [tintRGB|-] [shadowAlpha] [tracking] [--anchor cap --capmid 0.49 --stack N --scheme light|dark|obsidian --noglass PATH ...]\n".data(using: .utf8)!)
         return 64
     }
     guard let bd = NSImage(contentsOfFile: a[1]) else { FileHandle.standardError.write("glassword: cannot read \(a[1])\n".data(using: .utf8)!); return 66 }
@@ -133,12 +160,15 @@ struct Hero: View {
     let weight = weightMap[weightName] ?? .semibold
     let variant = a.count > 9 ? a[9] : "regular"
     let dy = CGFloat(Double(named["dy"] ?? (a.count > 10 ? a[10] : "0")) ?? 0)
-    let tint = Double(named["tint"] ?? (a.count > 11 ? a[11] : "0.55")) ?? 0.55
+    let scheme = (named["scheme"] ?? "light").lowercased()
+    let tint = Double(named["tint"] ?? (a.count > 11 ? a[11] : "0.50")) ?? 0.50
     let round = CGFloat(Double(named["round"] ?? (a.count > 12 ? a[12] : "0")) ?? 0)
     var tintColor = Color.white
     if let rgb = named["tint-rgb"] ?? (a.count > 13 && a[13] != "-" ? a[13] : nil) {
-        let c = rgb.split(separator: ",").map { Double($0)! }
-        tintColor = Color(.sRGB, red: c[0], green: c[1], blue: c[2])
+        let parts = rgb.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
+        if parts.count >= 3, let r = Double(parts[0]), let g = Double(parts[1]), let b = Double(parts[2]) {
+            tintColor = Color(.sRGB, red: r, green: g, blue: b)
+        }
     }
     let shadowAlpha = Double(named["shadow"] ?? (a.count > 14 ? a[14] : "0")) ?? 0
     let tracking = CGFloat(Double(named["tracking"] ?? (a.count > 15 ? a[15] : "0")) ?? 0)
@@ -148,13 +178,7 @@ struct Hero: View {
     if let v = named["cx"].flatMap(Double.init) { place.cx = CGFloat(v) }
     let stack = Int(named["stack"] ?? "1") ?? 1
 
-    let font: CTFont
-    if let fam = named["font"], !fam.isEmpty, !["SF Pro", "SF Pro Display", "system"].contains(fam),
-       let custom = NSFont(descriptor: NSFontDescriptor(fontAttributes: [.family: fam, .traits: [NSFontDescriptor.TraitKey.weight: weight]]), size: fs) {
-        font = custom as CTFont
-    } else {
-        font = NSFont.systemFont(ofSize: fs, weight: weight) as CTFont
-    }
+    let font = resolveHeroFont(family: named["font"], size: fs, weight: weight)
 
     let app = NSApplication.shared; app.setActivationPolicy(.prohibited)
     let size = CGSize(width: w, height: h)
@@ -167,7 +191,8 @@ struct Hero: View {
         let host = NSHostingView(rootView: root)
         let win = OffscreenWindow(contentRect: CGRect(x: -20000, y: -20000, width: w, height: h), styleMask: [.borderless], backing: .buffered, defer: true)
         win.isReleasedWhenClosed = false; win.isOpaque = false; win.backgroundColor = .clear; win.hasShadow = false
-        win.appearance = NSAppearance(named: named["scheme"] == "dark" ? .darkAqua : .aqua)
+        // Light aqua appearance gives luminous crystal glass even on dark/obsidian walls (darkAqua turns .regular muddy gray)
+        win.appearance = NSAppearance(named: scheme == "dark-muted" ? .darkAqua : .aqua)
         host.frame = CGRect(origin: .zero, size: size); win.contentView = host; host.wantsLayer = true
         let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: pw, height: ph, mipmapped: false)
         d.usage = [.renderTarget, .shaderRead]; d.storageMode = .shared
@@ -201,7 +226,7 @@ struct Hero: View {
         win.contentView = nil
     }
     render(variant, to: out)
-    print("glassword: wrote \(out) \(pw)x\(ph) [\(variant) \(weightName) tint=\(tint) sh=\(shadowAlpha) stack=\(stack) anchor=\(place.anchorCap ? "cap@\(place.capMid)" : "ink")]")
+    print("glassword: wrote \(out) \(pw)x\(ph) [\(variant) \(weightName) tint=\(tint) sh=\(shadowAlpha) stack=\(stack) scheme=\(scheme) anchor=\(place.anchorCap ? "cap@\(place.capMid)" : "ink")]")
     if let ng = named["noglass"] { render("none", to: ng); print("glassword: wrote \(ng) (same frame, no glass)") }
     if let info = named["info"] {
         let path = GlyphShape(word: word, font: font, dy: dy, tracking: tracking, place: place).path(in: CGRect(origin: .zero, size: size)).cgPath

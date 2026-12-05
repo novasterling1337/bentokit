@@ -14,7 +14,10 @@
         1948,
         1260
       ],
-      "corner_radius": 34
+      "corner_radius": 34,
+      "family": "macbook-pro",
+      "colorway": "space-black",
+      "chassis_hex": "#252629"
     },
     "mbp16-proled-black-nopill": {
       "file": "mbp16-proled-black-nopill.png",
@@ -30,7 +33,10 @@
         1948,
         1260
       ],
-      "corner_radius": 34
+      "corner_radius": 34,
+      "family": "macbook-pro",
+      "colorway": "space-black",
+      "chassis_hex": "#252629"
     },
     "mbp16-black-notch": {
       "file": "mbp16-black-notch.png",
@@ -46,7 +52,10 @@
         1948,
         1260
       ],
-      "corner_radius": 34
+      "corner_radius": 8,
+      "family": "macbook-pro",
+      "colorway": "space-black",
+      "chassis_hex": "#252629"
     },
     "studio-xdr-light": {
       "file": "studio-xdr-light.png",
@@ -62,7 +71,10 @@
         2276,
         1281
       ],
-      "corner_radius": 6
+      "corner_radius": 6,
+      "family": "studio-display",
+      "colorway": "silver",
+      "chassis_hex": "#D4D6DA"
     },
     "studio-xdr-dark": {
       "file": "studio-xdr-dark.png",
@@ -78,7 +90,181 @@
         2276,
         1281
       ],
-      "corner_radius": 6
+      "corner_radius": 6,
+      "family": "studio-display",
+      "colorway": "dark",
+      "chassis_hex": "#26282C"
+    },
+    "imac-silver": {
+      "file": "imac-silver.png",
+      "label": "iMac 24\" M4 (Silver, Notchless)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1517
+      ],
+      "screen_rect": [
+        45,
+        45,
+        1710,
+        962
+      ],
+      "corner_radius": 8,
+      "family": "imac",
+      "colorway": "silver",
+      "chassis_hex": "#D7D8DA"
+    },
+    "imac-blue": {
+      "file": "imac-blue.png",
+      "label": "iMac 24\" M4 (Blue, Notchless)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1517
+      ],
+      "screen_rect": [
+        45,
+        45,
+        1710,
+        962
+      ],
+      "corner_radius": 8,
+      "family": "imac",
+      "colorway": "blue",
+      "chassis_hex": "#7CA2D4"
+    },
+    "imac-green": {
+      "file": "imac-green.png",
+      "label": "iMac 24\" M4 (Green, Notchless)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1517
+      ],
+      "screen_rect": [
+        45,
+        45,
+        1710,
+        962
+      ],
+      "corner_radius": 8,
+      "family": "imac",
+      "colorway": "green",
+      "chassis_hex": "#6FB394"
+    },
+    "imac-yellow": {
+      "file": "imac-yellow.png",
+      "label": "iMac 24\" M4 (Yellow, Notchless)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1517
+      ],
+      "screen_rect": [
+        45,
+        45,
+        1710,
+        962
+      ],
+      "corner_radius": 8,
+      "family": "imac",
+      "colorway": "yellow",
+      "chassis_hex": "#F2D26B"
+    },
+    "imac-orange": {
+      "file": "imac-orange.png",
+      "label": "iMac 24\" M4 (Orange, Notchless)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1517
+      ],
+      "screen_rect": [
+        45,
+        45,
+        1710,
+        962
+      ],
+      "corner_radius": 8,
+      "family": "imac",
+      "colorway": "orange",
+      "chassis_hex": "#EE9362"
+    },
+    "imac-pink": {
+      "file": "imac-pink.png",
+      "label": "iMac 24\" M4 (Pink, Notchless)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1517
+      ],
+      "screen_rect": [
+        45,
+        45,
+        1710,
+        962
+      ],
+      "corner_radius": 8,
+      "family": "imac",
+      "colorway": "pink",
+      "chassis_hex": "#EC88A2"
+    },
+    "imac-purple": {
+      "file": "imac-purple.png",
+      "label": "iMac 24\" M4 (Purple, Notchless)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1517
+      ],
+      "screen_rect": [
+        45,
+        45,
+        1710,
+        962
+      ],
+      "corner_radius": 8,
+      "family": "imac",
+      "colorway": "purple",
+      "chassis_hex": "#968CC2"
+    },
+    "macbook-neo-silver": {
+      "file": "macbook-neo-silver.png",
+      "label": "MacBook Neo (Silver, Notchless)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1098
+      ],
+      "screen_rect": [
+        176,
+        49,
+        1449,
+        906
+      ],
+      "corner_radius": 8,
+      "family": "macbook-neo",
+      "colorway": "silver",
+      "chassis_hex": "#C8CACE"
+    },
+    "macbook-neo-blush": {
+      "file": "macbook-neo-blush.png",
+      "label": "MacBook Neo (Blush, Notchless)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1098
+      ],
+      "screen_rect": [
+        176,
+        49,
+        1449,
+        906
+      ],
+      "corner_radius": 8,
+      "family": "macbook-neo",
+      "colorway": "blush",
+      "chassis_hex": "#D8A6AC"
     },
     "macbook-neo-citrus": {
       "file": "macbook-neo-citrus.png",
@@ -86,63 +272,619 @@
       "cutout_type": "notchless",
       "size": [
         1800,
-        1092
+        1098
       ],
       "screen_rect": [
-        175,
-        48,
-        1451,
-        909
+        176,
+        49,
+        1449,
+        906
       ],
-      "corner_radius": 22
+      "corner_radius": 8,
+      "family": "macbook-neo",
+      "colorway": "citrus",
+      "chassis_hex": "#D4D46E"
     },
-    "macbook-air-midnight": {
-      "file": "macbook-air-midnight.png",
-      "label": "MacBook Air (Sky Blue, Physical Notch)",
-      "cutout_type": "notch",
-      "size": [
-        1800,
-        1076
-      ],
-      "screen_rect": [
-        179,
-        32,
-        1442,
-        937
-      ],
-      "corner_radius": 20
-    },
-    "imac-green": {
-      "file": "imac-green.png",
-      "label": "iMac 24\" (Green, Notchless)",
+    "macbook-neo-indigo": {
+      "file": "macbook-neo-indigo.png",
+      "label": "MacBook Neo (Indigo, Notchless)",
       "cutout_type": "notchless",
       "size": [
         1800,
-        1511
+        1098
       ],
       "screen_rect": [
-        44,
-        18,
-        1713,
-        988
+        176,
+        49,
+        1449,
+        906
       ],
-      "corner_radius": 4
+      "corner_radius": 8,
+      "family": "macbook-neo",
+      "colorway": "indigo",
+      "chassis_hex": "#4B5B82"
+    },
+    "macbook-air-midnight": {
+      "file": "macbook-air-midnight.png",
+      "label": "MacBook Air 13\" M5 (Midnight, Physical Notch)",
+      "cutout_type": "notch",
+      "size": [
+        1800,
+        1090
+      ],
+      "screen_rect": [
+        181,
+        34,
+        1438,
+        935
+      ],
+      "corner_radius": 8,
+      "family": "macbook-air",
+      "colorway": "midnight",
+      "chassis_hex": "#2A3342"
+    },
+    "macbook-air-starlight": {
+      "file": "macbook-air-starlight.png",
+      "label": "MacBook Air 13\" M5 (Starlight, Physical Notch)",
+      "cutout_type": "notch",
+      "size": [
+        1800,
+        1090
+      ],
+      "screen_rect": [
+        181,
+        34,
+        1438,
+        935
+      ],
+      "corner_radius": 8,
+      "family": "macbook-air",
+      "colorway": "starlight",
+      "chassis_hex": "#DDD5C6"
+    },
+    "macbook-air-silver": {
+      "file": "macbook-air-silver.png",
+      "label": "MacBook Air 13\" M5 (Silver, Physical Notch)",
+      "cutout_type": "notch",
+      "size": [
+        1800,
+        1090
+      ],
+      "screen_rect": [
+        181,
+        34,
+        1438,
+        935
+      ],
+      "corner_radius": 8,
+      "family": "macbook-air",
+      "colorway": "silver",
+      "chassis_hex": "#CFD1D5"
+    },
+    "macbook-air-sky-blue": {
+      "file": "macbook-air-sky-blue.png",
+      "label": "MacBook Air 13\" M5 (Sky Blue, Physical Notch)",
+      "cutout_type": "notch",
+      "size": [
+        1800,
+        1090
+      ],
+      "screen_rect": [
+        181,
+        34,
+        1438,
+        935
+      ],
+      "corner_radius": 8,
+      "family": "macbook-air",
+      "colorway": "sky-blue",
+      "chassis_hex": "#90B1C9"
+    },
+    "mbp16-proled-silver": {
+      "file": "mbp16-proled-silver.png",
+      "label": "MacBook Pro 16\" ProLED (Silver, Camera Island)",
+      "cutout_type": "proled",
+      "size": [
+        1800,
+        1090
+      ],
+      "screen_rect": [
+        154,
+        20,
+        1492,
+        973
+      ],
+      "corner_radius": 19,
+      "family": "macbook-pro",
+      "colorway": "silver",
+      "chassis_hex": "#D2D4D8"
+    },
+    "ipad-pro-space-black": {
+      "file": "ipad-pro-space-black.png",
+      "label": "iPad Pro 13\" M5 (Space Black, Landscape)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1379
+      ],
+      "screen_rect": [
+        58,
+        58,
+        1687,
+        1266
+      ],
+      "corner_radius": 25,
+      "family": "ipad",
+      "colorway": "space-black",
+      "chassis_hex": "#27272A"
+    },
+    "ipad-pro-silver": {
+      "file": "ipad-pro-silver.png",
+      "label": "iPad Pro 13\" M5 (Silver, Landscape)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1379
+      ],
+      "screen_rect": [
+        58,
+        58,
+        1687,
+        1266
+      ],
+      "corner_radius": 25,
+      "family": "ipad",
+      "colorway": "silver",
+      "chassis_hex": "#D0D2D6"
+    },
+    "ipad-pro-space-black-portrait": {
+      "file": "ipad-pro-space-black-portrait.png",
+      "label": "iPad Pro 13\" M5 (Space Black, Portrait)",
+      "cutout_type": "notchless",
+      "size": [
+        1050,
+        1371
+      ],
+      "screen_rect": [
+        42,
+        44,
+        964,
+        1285
+      ],
+      "corner_radius": 21,
+      "family": "ipad",
+      "colorway": "space-black",
+      "chassis_hex": "#27272A"
+    },
+    "ipad-pro-silver-portrait": {
+      "file": "ipad-pro-silver-portrait.png",
+      "label": "iPad Pro 13\" M5 (Silver, Portrait)",
+      "cutout_type": "notchless",
+      "size": [
+        1050,
+        1371
+      ],
+      "screen_rect": [
+        42,
+        44,
+        964,
+        1285
+      ],
+      "corner_radius": 21,
+      "family": "ipad",
+      "colorway": "silver",
+      "chassis_hex": "#D0D2D6"
+    },
+    "ipad-blue": {
+      "file": "ipad-blue.png",
+      "label": "iPad A16 (Blue, Landscape)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1301
+      ],
+      "screen_rect": [
+        83,
+        83,
+        1638,
+        1138
+      ],
+      "corner_radius": 23,
+      "family": "ipad",
+      "colorway": "blue",
+      "chassis_hex": "#5F8EC2"
+    },
+    "ipad-pink": {
+      "file": "ipad-pink.png",
+      "label": "iPad A16 (Pink, Landscape)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1301
+      ],
+      "screen_rect": [
+        83,
+        83,
+        1638,
+        1138
+      ],
+      "corner_radius": 23,
+      "family": "ipad",
+      "colorway": "pink",
+      "chassis_hex": "#EB6782"
+    },
+    "ipad-yellow": {
+      "file": "ipad-yellow.png",
+      "label": "iPad A16 (Yellow, Landscape)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1301
+      ],
+      "screen_rect": [
+        83,
+        83,
+        1638,
+        1138
+      ],
+      "corner_radius": 23,
+      "family": "ipad",
+      "colorway": "yellow",
+      "chassis_hex": "#E0BE4A"
+    },
+    "ipad-silver": {
+      "file": "ipad-silver.png",
+      "label": "iPad A16 (Silver, Landscape)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1301
+      ],
+      "screen_rect": [
+        83,
+        83,
+        1638,
+        1138
+      ],
+      "corner_radius": 23,
+      "family": "ipad",
+      "colorway": "silver",
+      "chassis_hex": "#D0D2D6"
+    },
+    "ipad-air-purple": {
+      "file": "ipad-air-purple.png",
+      "label": "iPad Air 13\" M4 (Purple, Landscape)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1380
+      ],
+      "screen_rect": [
+        61,
+        61,
+        1680,
+        1260
+      ],
+      "corner_radius": 18,
+      "family": "ipad",
+      "colorway": "purple",
+      "chassis_hex": "#A89CC2"
+    },
+    "ipad-air-starlight": {
+      "file": "ipad-air-starlight.png",
+      "label": "iPad Air 13\" M4 (Starlight, Landscape)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1380
+      ],
+      "screen_rect": [
+        61,
+        61,
+        1680,
+        1260
+      ],
+      "corner_radius": 18,
+      "family": "ipad",
+      "colorway": "starlight",
+      "chassis_hex": "#D6CFC2"
+    },
+    "ipad-air-blue": {
+      "file": "ipad-air-blue.png",
+      "label": "iPad Air 13\" M4 (Blue, Landscape)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1380
+      ],
+      "screen_rect": [
+        61,
+        61,
+        1680,
+        1260
+      ],
+      "corner_radius": 18,
+      "family": "ipad",
+      "colorway": "blue",
+      "chassis_hex": "#7CA8B8"
+    },
+    "ipad-air-space-gray": {
+      "file": "ipad-air-space-gray.png",
+      "label": "iPad Air 13\" M4 (Space Gray, Landscape)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1380
+      ],
+      "screen_rect": [
+        61,
+        61,
+        1680,
+        1260
+      ],
+      "corner_radius": 18,
+      "family": "ipad",
+      "colorway": "space-gray",
+      "chassis_hex": "#6A6C70"
+    },
+    "iphone-18-pro-black": {
+      "file": "iphone-18-pro-black.png",
+      "label": "iPhone 18 Pro (Black, Dynamic Island)",
+      "cutout_type": "dynamic-island",
+      "size": [
+        1050,
+        2165
+      ],
+      "screen_rect": [
+        45,
+        38,
+        960,
+        2090
+      ],
+      "corner_radius": 113,
+      "family": "iphone",
+      "colorway": "black",
+      "chassis_hex": "#252528"
+    },
+    "iphone-18-pro-silver": {
+      "file": "iphone-18-pro-silver.png",
+      "label": "iPhone 18 Pro (Silver, Dynamic Island)",
+      "cutout_type": "dynamic-island",
+      "size": [
+        1050,
+        2165
+      ],
+      "screen_rect": [
+        45,
+        38,
+        960,
+        2090
+      ],
+      "corner_radius": 113,
+      "family": "iphone",
+      "colorway": "silver",
+      "chassis_hex": "#D2D4D8"
+    },
+    "iphone-18-pro-glacier": {
+      "file": "iphone-18-pro-glacier.png",
+      "label": "iPhone 18 Pro (Glacier, Dynamic Island)",
+      "cutout_type": "dynamic-island",
+      "size": [
+        1050,
+        2165
+      ],
+      "screen_rect": [
+        45,
+        38,
+        960,
+        2090
+      ],
+      "corner_radius": 113,
+      "family": "iphone",
+      "colorway": "glacier",
+      "chassis_hex": "#85A6C4"
+    },
+    "iphone-18-pro-burgundy": {
+      "file": "iphone-18-pro-burgundy.png",
+      "label": "iPhone 18 Pro (Burgundy, Dynamic Island)",
+      "cutout_type": "dynamic-island",
+      "size": [
+        1050,
+        2165
+      ],
+      "screen_rect": [
+        45,
+        38,
+        960,
+        2090
+      ],
+      "corner_radius": 113,
+      "family": "iphone",
+      "colorway": "burgundy",
+      "chassis_hex": "#6D2D3B"
+    },
+    "iphone-17-pro-cosmic-orange": {
+      "file": "iphone-17-pro-cosmic-orange.png",
+      "label": "iPhone 17 Pro (Cosmic Orange, Dynamic Island)",
+      "cutout_type": "dynamic-island",
+      "size": [
+        1050,
+        2165
+      ],
+      "screen_rect": [
+        45,
+        38,
+        960,
+        2090
+      ],
+      "corner_radius": 114,
+      "family": "iphone",
+      "colorway": "cosmic-orange",
+      "chassis_hex": "#E77E47"
+    },
+    "iphone-17-pro-deep-blue": {
+      "file": "iphone-17-pro-deep-blue.png",
+      "label": "iPhone 17 Pro (Deep Blue, Dynamic Island)",
+      "cutout_type": "dynamic-island",
+      "size": [
+        1050,
+        2165
+      ],
+      "screen_rect": [
+        45,
+        38,
+        960,
+        2090
+      ],
+      "corner_radius": 114,
+      "family": "iphone",
+      "colorway": "deep-blue",
+      "chassis_hex": "#2E4166"
+    },
+    "iphone-17-sage": {
+      "file": "iphone-17-sage.png",
+      "label": "iPhone 17 (Sage, Dynamic Island)",
+      "cutout_type": "dynamic-island",
+      "size": [
+        1050,
+        2169
+      ],
+      "screen_rect": [
+        42,
+        34,
+        966,
+        2101
+      ],
+      "corner_radius": 118,
+      "family": "iphone",
+      "colorway": "sage",
+      "chassis_hex": "#849B74"
+    },
+    "iphone-17-lavender": {
+      "file": "iphone-17-lavender.png",
+      "label": "iPhone 17 (Lavender, Dynamic Island)",
+      "cutout_type": "dynamic-island",
+      "size": [
+        1050,
+        2169
+      ],
+      "screen_rect": [
+        42,
+        34,
+        966,
+        2101
+      ],
+      "corner_radius": 118,
+      "family": "iphone",
+      "colorway": "lavender",
+      "chassis_hex": "#A495BE"
+    },
+    "iphone-duo-night-sky-open": {
+      "file": "iphone-duo-night-sky-open.png",
+      "label": "iPhone Duo (Night Sky, Inner Open Landscape)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1290
+      ],
+      "screen_rect": [
+        37,
+        42,
+        1721,
+        1211
+      ],
+      "corner_radius": 63,
+      "family": "iphone-duo",
+      "colorway": "night-sky",
+      "chassis_hex": "#26344B"
+    },
+    "iphone-duo-night-sky-closed": {
+      "file": "iphone-duo-night-sky-closed.png",
+      "label": "iPhone Duo (Night Sky, Outer Closed Portrait, Punch Camera)",
+      "cutout_type": "punch-camera",
+      "size": [
+        1050,
+        1466
+      ],
+      "screen_rect": [
+        53,
+        38,
+        959,
+        1395
+      ],
+      "corner_radius": 51,
+      "corner_radii": [
+        4,
+        55,
+        55,
+        4
+      ],
+      "family": "iphone-duo",
+      "colorway": "night-sky",
+      "chassis_hex": "#26344B"
+    },
+    "iphone-duo-star-white-open": {
+      "file": "iphone-duo-star-white-open.png",
+      "label": "iPhone Duo (Star White, Inner Open Landscape)",
+      "cutout_type": "notchless",
+      "size": [
+        1800,
+        1290
+      ],
+      "screen_rect": [
+        37,
+        42,
+        1721,
+        1211
+      ],
+      "corner_radius": 63,
+      "family": "iphone-duo",
+      "colorway": "star-white",
+      "chassis_hex": "#EBEAE5"
+    },
+    "iphone-duo-star-white-closed": {
+      "file": "iphone-duo-star-white-closed.png",
+      "label": "iPhone Duo (Star White, Outer Closed Portrait, Punch Camera)",
+      "cutout_type": "punch-camera",
+      "size": [
+        1050,
+        1466
+      ],
+      "screen_rect": [
+        53,
+        38,
+        959,
+        1395
+      ],
+      "corner_radius": 51,
+      "corner_radii": [
+        4,
+        55,
+        55,
+        4
+      ],
+      "family": "iphone-duo",
+      "colorway": "star-white",
+      "chassis_hex": "#EBEAE5"
     },
     "iphone-titanium": {
       "file": "iphone-titanium.png",
-      "label": "iPhone Pro (Natural Titanium, Dynamic Island)",
+      "label": "iPhone 18 Pro (Silver / Titanium Alias, Dynamic Island)",
       "cutout_type": "dynamic-island",
       "size": [
-        1000,
-        2040
+        1050,
+        2165
       ],
       "screen_rect": [
-        70,
-        70,
-        860,
-        1900
+        45,
+        38,
+        960,
+        2090
       ],
-      "corner_radius": 118
+      "corner_radius": 113,
+      "family": "iphone",
+      "colorway": "silver",
+      "chassis_hex": "#D2D4D8"
     }
   }
 }

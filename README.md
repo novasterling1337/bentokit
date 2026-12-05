@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/bentokit-icon.png" width="112" height="112" alt="BentoKit">
   <h1>BentoKit, by <a href="https://getdroppy.app">Droppy for Mac</a></h1>
-  <p>Apple-grade 20x12 Bento grids, native Liquid Glass, Icon Composer icons, and photorealistic hardware bezels for macOS apps and AI coding agents.</p>
+  <p>Apple-grade 20x12 Bento grids, 1:1 WWDC25 Liquid Glass, Icon Composer icons, 46 photorealistic multi-colorway hardware bezels, and brand-adaptive OKLCH studio wallpapers for macOS apps and AI coding agents.</p>
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1219ED?style=flat-square" alt="MIT License"></a>
     <img src="https://img.shields.io/badge/Platform-macOS%2026%2B-1D1D1F?style=flat-square" alt="macOS 26+">
@@ -19,10 +19,24 @@
 
 ## One Prompt: `"Use BentoKit for my next release"`
 
-Install `skill/bentokit/` into Claude Code, Codex, Antigravity, or Cursor and ask your agent to build your release Bento and 4-panel social carousel. Built-in `apple-bento/tools/discover_brand.py` automatically scans your repository for existing brand docs, color tokens, fonts, `.icon` bundles, high-resolution wallpapers, changelog deltas, and previously used templates so your agent adopts your real brand and real rendered app UI automatically with zero boilerplate.
+Install `skill/bentokit/` into Claude Code, Codex, Antigravity, or Cursor and ask your agent to build your release Bento and 4-panel social carousel. Multi-source brand ingestion (`apple-bento/tools/ingest_brand.py`), repo discovery (`apple-bento/tools/discover_brand.py`), and smart style curation (`apple-bento/tools/curate_style.py`) automatically pull brand assets, colors, fonts, icons, and changelog deltas from your repo, installed `.app` bundle, web directory, live URL, or brand package, then pick brand-matched hardware colorways, OKLCH studio wallpapers, procedural effects, and a rotated 20x12 template with zero boilerplate.
 
 ```bash
+# Ingest brand assets from any repo, .app bundle, web directory, live URL, or package:
+python3 apple-bento/tools/ingest_brand.py \
+  --repo /path/to/your/repo \
+  --out ./brand-out \
+  --generate-wallpapers
+
+# Or run lightweight repo auto-discovery directly:
 python3 apple-bento/tools/discover_brand.py /path/to/your/repo --write-brand brand.json
+
+# Auto-curate template (default: auto), hardware colorways, wallpapers, effects, and spatial plan:
+python3 apple-bento/tools/curate_style.py \
+  --brand brand.json \
+  --prompt "macOS audio synth studio release" \
+  --avoid-template watchos,ios \
+  --write-plan curated-plan.json
 ```
 
 ## Showcase
@@ -67,23 +81,44 @@ python3 apple-bento/tools/render_bento.py \
   --out examples/reddit/reddit-bento.png
 ```
 
-### 5. Apple-Grade Procedural Tile Effects
+### 5. Apple-Grade Procedural Tile Effects & Composable BG Pipeline
 
-Beyond concentric ripples, BentoKit's Swift CoreGraphics composer renders precision studio dot matrices (`bg.dot_matrix`), chronograph dial ticks (`bg.radial_ticks`), sweeping Liquid Glass optical caustics (`bg.caustic_bands`), bilateral sonic arcs (`bg.sonic_arcs`), and dark pulse rings (`bg.pulse_rings`) natively with triangular dithering and zero banding.
+BentoKit's Swift CoreGraphics composer (`bin/compose`) includes a 4-step composable background pipeline with 16 Apple-grade procedural surface, lighting, and depth effects (including `dot_matrix`, `radial_ticks`, `caustic_bands`, `sonic_arcs`, `pulse_rings`, `studio_spotlight`, `conic_prism`, `contour_waves`, `grid_perspective`, `glass_ribbons`, `radial_glow`, `halftone_bloom`, `chromatic_mist`, `specular_arc`, `rings`, and `mesh`/`linear`), composable `vignette` and `film_grain` finishes, directional/radial `scrim`, dual-pass tinted contact shadows, and layer `opacity`/`blend_mode` blending, all rendered natively with triangular dithering and zero banding.
 
 <a href="assets/bentokit-effects-preview.png">
   <img src="assets/bentokit-effects-preview.png" alt="Procedural Apple-Grade Tile Effects" width="100%">
 </a>
 
+### 6. Visual System v4 Preview Sheets
+
+Full-resolution contact sheets covering every new v4 hardware colorway, procedural surface/lighting effect, card layout, OKLCH brand-adaptive wallpaper, Liquid Glass calibration, and brand ingestion workflow:
+
+- [Hardware Gallery: Mac & iPad](assets/previews/preview-01-hardware-mac-ipad.png) - iMac 24" M4 (7), MacBook Neo (4), MacBook Air 13" M5 (4), MacBook Pro 16" ProLED/Notch (4), Studio Display XDR (2), and iPad Pro/Air/A16 (12)
+- [Hardware Gallery: iPhone & Studio Duos](assets/previews/preview-02-hardware-iphone-duo.png) - iPhone 18 Pro / 17 Pro / 17 (9), Foldable iPhone Duo (4), and `bezel.py composite-duo` pairings
+- [16 Procedural Effects & 9 3D Tilt Stages](assets/previews/preview-03-effects-and-3d.png) - 4-step composable BG pipeline, `vignette`, `film_grain`, radial/angled `scrim`, dual-pass shadows, and `bin/tilt3d`
+- [Card Layout Variations](assets/previews/preview-04-card-layouts.png) - `icon-grid`, `render-stack`, `render-pair`, `render-beside`, `pill-wall`, and `spotlight-crop`
+- [OKLCH Brand Wallpapers & 1:1 WWDC25 Liquid Glass](assets/previews/preview-05-brand-wallpapers-and-glass.png) - 8 geometries x 4 moods, optical inner bevel `glassword`, halo-free `glyph`, and 2x Retina `keycaps`
+- [Multi-Source Brand Ingestion & Smart Auto-Curator](assets/previews/preview-06-brand-ingestion-and-curator.png) - `tools/ingest_brand.py` and `tools/curate_style.py` end-to-end visual summary
+
 ## What's Inside
 
-- **Zero-config brand and release auto-discovery (`tools/discover_brand.py`)**: inspects any Mac, iOS, web, or CLI repo for brand guidelines, `.icon` bundles, wallpapers, color tokens, changelog changes, and template rotation.
-- **Six Apple 20x12 Bento templates and three 4-panel carousels**: `macos`, `ios`, `ipados`, `tvos`, `visionos`, `watchos` (`3840 x 2160` 16:9 and `3200 x 2000` 16:10, showcased above across `tvos`, `macos`, `watchos`, and `ios`) plus `carousel-a`, `carousel-b`, `carousel-c` (`4800 x 1500` -> four `1200 x 1500` panels).
-- **Native macOS 27 Liquid Glass (`bin/glassword`, `bin/glyph`, `bin/keycaps`)**: offscreen Metal `CARenderer` captures of smooth `.glassEffect(.regular)` hero wordmarks with automatic 400% rim refraction proofs, brand-gradient SF Symbol strips, and borderless shortcut keycaps.
+- **Multi-source brand ingestion & autonomous style curator (`tools/ingest_brand.py`, `tools/discover_brand.py`, `tools/curate_style.py`)**: ingest icons, color tokens, wallpapers, and fonts from `--package`, `--repo`, `--app`, `--web-dir`, or `--url`, auto-generate a 3-wallpaper OKLCH brand suite (`--generate-wallpapers`), and autonomously pick a non-cloned template (`--template auto`, `--prompt`, `--avoid-template`, `--write-plan`), matched hardware colorways, tile effects, and spatial slot directives.
+- **46 photorealistic multi-colorway official Apple hardware frames (`apple-bento/bezels/` + `tools/bezel.py`)**: 8 device families with fail-closed cutout matching (`proled`, `proled-nopill`, `notch`, `notchless`, `dynamic-island`, `punch-camera`):
+  - **iMac 24" M4 (7):** Blue, Green, Orange, Pink, Purple, Silver, Yellow
+  - **MacBook Neo (4):** Blush, Citrus, Indigo, Silver
+  - **MacBook Air 13" M5 (4):** Midnight, Silver, Sky Blue, Starlight
+  - **MacBook Pro 16" (4):** ProLED Space Black (Camera Island and Clean Screen), ProLED Silver, and Space Black Physical Notch
+  - **Studio Display XDR (2):** Silver and Dark
+  - **iPad (12):** iPad Pro 13" M5 (Silver and Space Black, Landscape and Portrait), iPad Air 13" M4 (Blue, Purple, Space Gray, Starlight), and iPad A16 (Blue, Pink, Silver, Yellow)
+  - **iPhone (9):** iPhone 18 Pro (Black, Burgundy, Glacier, Silver, plus real `iphone-titanium` alias), iPhone 17 Pro (Cosmic Orange, Deep Blue), and iPhone 17 (Lavender, Sage)
+  - **Foldable iPhone Duo (4):** Night Sky and Star White (Closed Outer Portrait with `punch-camera` and Open Inner Landscape)
+  - Plus **`bezel.py composite-duo`** for paired studio hardware mockups (`staggered`, `side-by-side`, `fan-pair`).
+- **8 perceptual OKLCH brand-adaptive wallpaper geometries x 4 moods (`bin/backdrop`) + `$brand.*` token interpolation**: `aurora`, `sheets`, `silk`, `prism`, `studio-horizon`, `mesh-flow`, `glass-folds`, and `dusk-bloom` across `vivid`, `light`, `deep`, and `obsidian` moods (plus 11 classic named studio palettes), with symbolic `$brand.primary`, `$brand.secondary`, and `$brand.accent_gradient` tokens in `tiles.json`.
+- **1:1 Apple WWDC25 Typography & Liquid Glass (`bin/glassword`, `bin/compose`, `bin/glyph`, `bin/keycaps`)**: pure native `.glassEffect(.regular)` heroes with winding normalization (`light`, `dark`, and `obsidian` schemes, zero synthetic `.stroke()` bevels) and 400% refraction proofs, optical ink-centered typography across SF Pro Display, SF Pro Rounded, SF Mono, New York, or custom brand fonts, halo-free native Liquid Glass SF Symbol strips, 2x Retina SF Symbol light/dark keycaps, and exact symmetric `version-lockup` alignment.
+- **16 procedural surface/lighting/depth effects + 4-step composable BG pipeline**: stack base gradients/wallpapers with procedural lighting/geometry overlays, `vignette`, `film_grain`, directional/radial `scrim`, dual-pass tinted contact shadows, and `opacity`/`blend_mode` layers.
+- **Expanded card layout recipes (`tools/kinds.py`) and 9 hardware-accelerated 3D tilt presets (`bin/tilt3d`)**: includes `icon-grid`, `render-stack`, `render-pair`, `render-beside`, `pill-wall`, `spotlight-crop`, `staggered-pills`, and 8-direction `render-peek`, plus `tilt3d` angles `left`, `right`, `hero-back`, `isometric`, `fan-stack`, `float-slight`, `hero-lift`, `cascade`, and `duo-angle` with `--specular-rim` and `--shadow-color`.
+- **Six Apple 20x12 Bento templates and three 4-panel carousels**: `macos`, `ios`, `ipados`, `tvos`, `visionos`, `watchos` (`3840 x 2160` 16:9 and `3200 x 2000` 16:10) plus `carousel-a`, `carousel-b`, `carousel-c` (`4800 x 1500` -> four `1200 x 1500` panels).
 - **SOTA multi-layer Apple Icon Composer builder (`tools/make_icon.py`)**: authors overlapping vector SVG `.icon` bundles and renders them via Xcode's `ictool --platform macOS --design-generation 27` (`Default`, `Dark`, `ClearLight`, `ClearDark`).
-- **Nine bundled photorealistic hardware bezels (`apple-bento/bezels/` + `tools/bezel.py`)**: MacBook Pro 16" ProLED (with and without Camera Island), MacBook Pro 16" Notch, MacBook Neo Citrus, MacBook Air, Studio Display XDR (Silver and Dark), iMac 24", and iPhone Pro Natural Titanium, with fail-closed cutout matching (`proled`, `notch`, `notchless`, `dynamic-island`).
-- **Core Animation 3D tilted UI stages (`bin/tilt3d`) and staggered portrait pills (`staggered-pills`)**: hardware-accelerated 3D perspective stages (`left`, `right`, `hero-back`, `isometric`, `fan-stack`) plus alternating Right -> Left -> Right edge-peeking control stacks for tall tiles.
-- **7-direction edge peeks and procedural backgrounds**: `top`, `bottom`, `left`, `right`, `bottom-right`, `bottom-left`, `top-right`, `top-left` peeks plus `bg.rings`, `bg.dot_matrix`, `bg.radial_ticks`, `bg.caustic_bands`, `bg.sonic_arcs`, `bg.pulse_rings`, `bg.mesh`, and 10 studio wave backdrops (`bin/backdrop`).
 - **Automated zero-upscale composer and visual linter (`bin/compose`, `tools/lint.py`)**: enforces 1:1 sharpness, clean transparent edges, UI text legibility floors (`>= 20 px` on Bentos, `>= 25 px` on carousels), white-tile balance, sentence case, and carousel seam safety.
 
 ## Quickstart
@@ -96,8 +131,8 @@ git clone https://gitlab.com/droppyformac1/bentokit.git
 cd bentokit
 python3 -m pip install pillow numpy
 
-# 2. Customize brand.json (or test directly with examples/reddit/brand.json or examples/x/brand.json)
-cp brand.example.json brand.json
+# 2. Ingest your brand (or test directly with examples/reddit/brand.json or examples/x/brand.json)
+python3 apple-bento/tools/ingest_brand.py --repo /path/to/your/repo --out ./brand-out --generate-wallpapers
 
 # 3. Compile native Swift renderers, compose, and run the visual linter
 python3 apple-bento/tools/render_bento.py \
@@ -113,7 +148,7 @@ Expect `0 error(s), 0 warning(s)` and a full `review/` inspection pack containin
 
 ## Use as an AI Agent Skill
 
-Drop `skill/bentokit/` straight into your coding agent so it follows the 20x12 grid, SOTA multi-layer Icon Composer rules, cutout-matched hardware bezels, and visual lint gates automatically:
+Drop `skill/bentokit/` straight into your coding agent so it follows the 20x12 grid, SOTA multi-layer Icon Composer rules, 46 cutout-matched hardware bezels, OKLCH brand-adaptive wallpapers, and visual lint gates automatically:
 
 ```bash
 # Claude Code
@@ -131,7 +166,7 @@ mkdir -p .cursor/rules && cp skill/bentokit/SKILL.md .cursor/rules/bentokit.mdc
 
 ## Documentation
 
-- [CATALOG.md](CATALOG.md) - Copy-paste CLI recipes for icons, bezels, 3D tilts, edge peeks, procedural backgrounds, and Liquid Glass strips
-- [apple-bento/spec.md](apple-bento/spec.md) - Full 20x12 grid geometry, recipe table, and carousel seam specification
+- [CATALOG.md](CATALOG.md) - Copy-paste CLI and JSON recipes for all 46 bezels, `composite-duo`, 16 procedural effects, OKLCH brand wallpapers, 9 `tilt3d` stages, 6 new card layouts, brand ingestion, and auto-curation
+- [apple-bento/spec.md](apple-bento/spec.md) - Full 20x12 grid geometry, tile recipe table, 4-step composable BG pipeline, typography, and carousel seam specification
 - [CONTRIBUTING.md](CONTRIBUTING.md) - Craft standards and contribution guide
 - [LICENSE](LICENSE) - MIT License, Copyright (c) 2026 Droppy / Jordy Spruit
