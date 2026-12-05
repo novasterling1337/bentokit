@@ -54,7 +54,7 @@ Every tile is rejected if ANY of the following appear:
 ## 2. Brand Setup (`brand.json`)
 
 Read `brand.json` first for:
-- `name`, `hero_word` (include major version on releases, e.g. `"Lumina 2"`), `version`, `channel`, `social_handle`.
+- `name`, `hero_word` (include major version on releases, e.g. `"Droppy 10"` or `"reddit"`), `version`, `channel`, `social_handle`.
 - `colors`: `primary`, `secondary`, `accent_gradient` (horizontal left-to-right stops for version lockup and glyph rows), `field` (`#E9E9E9`), `surface_light`, `surface_dark`, `ink_light`, `ink_dark`.
 - `typography`: `display` (`"SF Pro"`, `"SF Pro Rounded"`, `"SF Mono"`, `"New York"`, or custom font family), `label_weight` (`"medium"`), `hero_weight` (`"semibold"`).
 - `assets`: `icon` (rendered via `ictool --design-generation 27`), `hero_wallpaper`, `hero_focus_y`, `hero_recipe`, and `accent_wallpapers`.

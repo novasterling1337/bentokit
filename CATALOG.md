@@ -385,7 +385,7 @@ Every image layer supports `opacity` (`0..1`), `blend_mode` (`"normal" | "multip
 
 ### Liquid Glass Hero Wordmark (`tools/hero.sh` -> `bin/glassword`)
 ```bash
-./apple-bento/tools/hero.sh work/hero.png 1488 672 "Lumina 2" glass-milky assets/wallpaper-hero.png
+./apple-bento/tools/hero.sh work/hero.png 1488 672 "reddit" glass-milky examples/reddit/assets/reddit-hero-wall.png
 ```
 Pure native single-pass `.glassEffect(.regular)` (`stack=1`, `shadow=0`, zero synthetic `.stroke()` bevels) with glyph winding normalization and `--scheme light | dark | obsidian`. Always inspect `work/hero-proof.png` (400% rim refraction side-by-side).
 

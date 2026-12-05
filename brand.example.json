@@ -1,11 +1,11 @@
 {
   "_comment": "Copy this file to brand.json and replace with your own app name, palette, wallpapers, icon, and proper nouns. All relative paths resolve from the folder containing brand.json.",
-  "name": "Lumina",
-  "hero_word": "Lumina 2",
+  "name": "Acme",
+  "hero_word": "Acme 2",
   "version": "2.4.0",
   "channel": "Release",
   "tagline": "Calm, fast creative tools for your Mac",
-  "social_handle": "@luminaapp",
+  "social_handle": "@acmeapp",
   "colors": {
     "primary": "#2563EB",
     "secondary": "#06B6D4",
@@ -22,19 +22,15 @@
     "hero_weight": "semibold"
   },
   "assets": {
-    "icon": "examples/lumina/assets/app-icon.png",
-    "hero_wallpaper": "examples/lumina/assets/wallpaper-hero.png",
+    "icon": "examples/reddit/assets/reddit-app-icon.png",
+    "hero_wallpaper": "examples/reddit/assets/reddit-hero-wall.png",
     "hero_focus_y": 0.55,
     "hero_recipe": "glass-milky",
-    "accent_wallpapers": {
-      "ocean": "examples/lumina/assets/wallpaper-ocean.png",
-      "dusk": "examples/lumina/assets/wallpaper-dusk.png",
-      "slate": "examples/lumina/assets/wallpaper-slate.png"
-    }
+    "accent_wallpapers": {}
   },
   "proper_nouns": [
-    "Lumina",
-    "Lumina Studio",
+    "Acme",
+    "Acme Studio",
     "Focus Bar",
     "Quick Palette",
     "Smart Canvas",

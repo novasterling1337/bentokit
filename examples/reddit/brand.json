@@ -1,0 +1,35 @@
+{
+  "name": "reddit",
+  "hero_word": "reddit",
+  "version": "2026",
+  "channel": "Heart of the internet",
+  "social_handle": "@reddit",
+  "colors": {
+    "primary": "#FF4500",
+    "secondary": "#FF7338",
+    "field": "#E9E9E9",
+    "surface_light": "#FFFFFF",
+    "surface_dark": "#0B1416",
+    "ink_light": "#0F181B",
+    "ink_dark": "#FFFFFF",
+    "accent": "#FF4500",
+    "accent_gradient": ["#D93200", "#FF4500", "#FF7833"]
+  },
+  "typography": {
+    "display": "SF Pro",
+    "hero_weight": "bold"
+  },
+  "assets": {
+    "icon": "assets/reddit-app-icon.png",
+    "hero_recipe": "glass-milky",
+    "hero_wallpaper": "assets/reddit-hero-wall.png"
+  },
+  "proper_nouns": [
+    "reddit",
+    "Reddit",
+    "Reddit Answers",
+    "AMAs",
+    "Mod Tools",
+    "Dark Mode"
+  ]
+}

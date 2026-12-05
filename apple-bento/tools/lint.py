@@ -405,23 +405,36 @@ def lint(layout_path, carousel=None, manifest=None, brand=None):
     # Composition
     cls = {t.get('id'): classify_bg(t.get('bg'), base) for t in tiles}
     nh = [t for t in tiles if t not in heroes]
+    field_hex = L['canvas'].get('field', '#E9E9E9')
+    is_dark_theme = ((brand or {}).get('theme') == 'dark') or (isinstance(field_hex, str) and field_hex.startswith('#') and lum(hex_rgb(field_hex)) <= 0.16)
     whites = [t for t in nh if cls[t.get('id')][0] == 'white']
     darks = [t for t in nh if cls[t.get('id')][0] == 'dark']
     share = len(whites) / len(nh) if nh else 1
-    info.update(white_share=round(share, 2), classes={k: v[0] for k, v in cls.items()})
-    if share < 0.55:
-        R.err('composition', f'white tiles {len(whites)}/{len(nh)} = {share:.0%} of non-hero tiles (rule >= 55 %)')
-    if len(darks) > 2:
-        R.err('composition', f'{len(darks)} near-black tiles ({", ".join(t["id"] for t in darks)}): at most 2')
-    for i, a in enumerate(darks):
-        for b in darks[i + 1:]:
-            if edge_adjacent(a['rect'], b['rect'], gutter):
-                R.err('composition', f'near-black tiles {a["id"]} and {b["id"]} are edge-adjacent')
-    col = [t for t in nh if cls[t.get('id')][0] != 'white']
-    for i, a in enumerate(col):
-        for b in col[i + 1:]:
-            if edge_adjacent(a['rect'], b['rect'], gutter) and cls[a['id']][1] == cls[b['id']][1]:
-                R.err('composition', f'{a["id"]} and {b["id"]} are neighbours on the same background ({cls[a["id"]][1]})')
+    dark_share = len(darks) / len(nh) if nh else 0
+    info.update(white_share=round(share, 2), dark_theme=is_dark_theme, classes={k: v[0] for k, v in cls.items()})
+    if is_dark_theme:
+        if dark_share < 0.55:
+            R.err('composition', f'dark surface tiles {len(darks)}/{len(nh)} = {dark_share:.0%} of non-hero tiles (dark theme rule >= 55 %)')
+        base_surface = ((brand or {}).get('colors') or {}).get('surface_light', '#12161C').upper()[:7]
+        acc = [t for t in nh if cls[t.get('id')][1] != base_surface]
+        for i, a in enumerate(acc):
+            for b in acc[i + 1:]:
+                if edge_adjacent(a['rect'], b['rect'], gutter) and cls[a['id']][1] == cls[b['id']][1]:
+                    R.err('composition', f'{a["id"]} and {b["id"]} are neighbours on the same background ({cls[a["id"]][1]})')
+    else:
+        if share < 0.55:
+            R.err('composition', f'white tiles {len(whites)}/{len(nh)} = {share:.0%} of non-hero tiles (rule >= 55 %)')
+        if len(darks) > 2:
+            R.err('composition', f'{len(darks)} near-black tiles ({", ".join(t["id"] for t in darks)}): at most 2')
+        for i, a in enumerate(darks):
+            for b in darks[i + 1:]:
+                if edge_adjacent(a['rect'], b['rect'], gutter):
+                    R.err('composition', f'near-black tiles {a["id"]} and {b["id"]} are edge-adjacent')
+        col = [t for t in nh if cls[t.get('id')][0] != 'white']
+        for i, a in enumerate(col):
+            for b in col[i + 1:]:
+                if edge_adjacent(a['rect'], b['rect'], gutter) and cls[a['id']][1] == cls[b['id']][1]:
+                    R.err('composition', f'{a["id"]} and {b["id"]} are neighbours on the same background ({cls[a["id"]][1]})')
     if len(heroes) != 1:
         R.err('composition', f'{len(heroes)} hero tiles (need exactly one)')
     else:

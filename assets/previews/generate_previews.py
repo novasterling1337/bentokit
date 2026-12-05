@@ -37,8 +37,9 @@ BIN_DIR = AB_ROOT / "bin"
 TOOLS_DIR = AB_ROOT / "tools"
 WORK_DIR = None
 
-LUMINA_ASSETS = REPO_ROOT / "examples" / "lumina" / "assets"
-KORA_ASSETS = REPO_ROOT / "examples" / "kora" / "assets"
+X_ASSETS = REPO_ROOT / "examples" / "x" / "assets"
+REDDIT_ASSETS = REPO_ROOT / "examples" / "reddit" / "assets"
+CAROUSEL_ASSETS = REPO_ROOT / "examples" / "carousel" / "assets"
 BENTOKIT_ICON = REPO_ROOT / "assets" / "bentokit-icon.png"
 
 sys.path.insert(0, str(TOOLS_DIR))
@@ -1894,9 +1895,9 @@ def build_board_3(screens_dir):
     fx_dir.mkdir(parents=True, exist_ok=True)
 
     # Render 5 tilt3d presets + 2 keycaps (light/dark) + 1 glyph row + 2 backdrops for keycap tiles
-    src_palette = LUMINA_ASSETS / "ui-palette.png"
+    src_palette = CAROUSEL_ASSETS / "ui-groups.png"
     src_grading = screens_dir / "ember_grading.png"
-    src_patch = KORA_ASSETS / "ui-patch-list.png"
+    src_patch = REDDIT_ASSETS / "ui-notifications.png"
 
     # Pad full-bleed BentoKit icon with transparent margin for crisp drop shadows
     bentokit_icon_padded = fx_dir / "bentokit-icon-padded.png"
@@ -1977,20 +1978,20 @@ def build_board_3(screens_dir):
     tiles += section_label_tile("sec-fx", M, 120, W - 2 * M, "16 Composable Apple-Grade Surface, Lighting & Depth Effects (bin/compose)", "analytic anti-aliased shaders")
 
     effects_specs = [
-        ("rings", "rings", False, {"solid": "#FFFFFF", "rings": {"color": "#F97316", "count": 7, "spacing": 30, "width": 11, "opacity": 0.16, "center": [0.5, 0.42]}}, LUMINA_ASSETS / "icon-timer.png"),
-        ("dot_matrix", "dot_matrix", False, {"solid": "#FFFFFF", "dot_matrix": {"color": "#2563EB", "spacing": 22, "dot_radius": 2.6, "opacity": 0.22, "center": [0.5, 0.42], "falloff": 0.48}}, KORA_ASSETS / "icon-midi.png"),
-        ("radial_ticks", "radial_ticks", False, {"solid": "#FFFFFF", "radial_ticks": {"color": "#10B981", "count": 60, "major_every": 5, "inner_r": 108, "outer_r": 168, "opacity": 0.28, "center": [0.5, 0.42]}}, KORA_ASSETS / "icon-tempo.png"),
-        ("caustic_bands", "caustic_bands", False, {"solid": "#FFFFFF", "caustic_bands": {"color": "#1219ED", "accent_color": "#06B6D4", "angle": -26, "bands": 3, "curve": 0.18, "opacity": 0.19}}, LUMINA_ASSETS / "app-icon.png"),
-        ("sonic_arcs", "sonic_arcs", False, {"solid": "#FFFFFF", "sonic_arcs": {"color": "#2563EB", "count": 5, "spacing": 34, "width": 9, "opacity": 0.22, "start": 88, "spread": 44, "bilateral": True, "center": [0.5, 0.42]}}, KORA_ASSETS / "app-icon.png"),
-        ("pulse_rings", "pulse_rings", True, {"solid": "#0C0E14", "pulse_rings": {"color": "#38BDF8", "count": 5, "spacing": 42, "width": 16, "opacity": 0.28, "start": 74, "glow": 0.30, "center": [0.5, 0.42]}}, LUMINA_ASSETS / "tool-3.png"),
+        ("rings", "rings", False, {"solid": "#FFFFFF", "rings": {"color": "#F97316", "count": 7, "spacing": 30, "width": 11, "opacity": 0.16, "center": [0.5, 0.42]}}, REDDIT_ASSETS / "reddit-app-icon.png"),
+        ("dot_matrix", "dot_matrix", False, {"solid": "#FFFFFF", "dot_matrix": {"color": "#2563EB", "spacing": 22, "dot_radius": 2.6, "opacity": 0.22, "center": [0.5, 0.42], "falloff": 0.48}}, CAROUSEL_ASSETS / "fb-app-icon.png"),
+        ("radial_ticks", "radial_ticks", False, {"solid": "#FFFFFF", "radial_ticks": {"color": "#10B981", "count": 60, "major_every": 5, "inner_r": 108, "outer_r": 168, "opacity": 0.28, "center": [0.5, 0.42]}}, REDDIT_ASSETS / "icon-upvotes.png"),
+        ("caustic_bands", "caustic_bands", False, {"solid": "#FFFFFF", "caustic_bands": {"color": "#1219ED", "accent_color": "#06B6D4", "angle": -26, "bands": 3, "curve": 0.18, "opacity": 0.19}}, CAROUSEL_ASSETS / "icon-events.png"),
+        ("sonic_arcs", "sonic_arcs", False, {"solid": "#FFFFFF", "sonic_arcs": {"color": "#2563EB", "count": 5, "spacing": 34, "width": 9, "opacity": 0.22, "start": 88, "spread": 44, "bilateral": True, "center": [0.5, 0.42]}}, X_ASSETS / "icon-bookmarks.png"),
+        ("pulse_rings", "pulse_rings", True, {"solid": "#0C0E14", "pulse_rings": {"color": "#38BDF8", "count": 5, "spacing": 42, "width": 16, "opacity": 0.28, "start": 74, "glow": 0.30, "center": [0.5, 0.42]}}, X_ASSETS / "x-app-icon.png"),
         ("studio_spotlight", "studio_spotlight", True, {"solid": "#0C0D12", "studio_spotlight": {"color": "#FF9900", "accent_color": "#FBBF24", "center": [0.5, 0.20], "radius_x": 0.72, "radius_y": 0.56, "opacity": 0.34, "floor_bounce": 0.12}}, screens_dir / "ember_app_icon.png"),
-        ("conic_prism", "conic_prism", False, {"solid": "#FFFFFF", "conic_prism": {"colors": ["#2563EB", "#06B6D4", "#8B5CF6", "#EC4899"], "center": [0.5, 0.42], "opacity": 0.22, "inner_r": 0.08, "falloff": 0.54}}, LUMINA_ASSETS / "tool-5.png"),
-        ("contour_waves", "contour_waves", False, {"solid": "#FFFFFF", "contour_waves": {"color": "#10B981", "accent_color": "#0EA5E9", "lines": 8, "frequency": 3.0, "amplitude": 0.34, "width": 1.8, "opacity": 0.22, "angle": -14}}, KORA_ASSETS / "app-icon.png"),
-        ("grid_perspective", "grid_perspective", True, {"solid": "#0A0E1A", "grid_perspective": {"color": "#60A5FA", "spacing": 34, "line_width": 1.5, "opacity": 0.26, "horizon_y": 0.36, "fade": 0.55}}, LUMINA_ASSETS / "tool-2.png"),
-        ("glass_ribbons", "glass_ribbons", False, {"solid": "#FFFFFF", "glass_ribbons": {"color": "#4F46E5", "accent_color": "#06B6D4", "bands": 3, "angle": -22, "curve": 0.24, "sheen": 0.28, "opacity": 0.26}}, LUMINA_ASSETS / "tool-6.png"),
-        ("radial_glow", "radial_glow", True, {"solid": "#0A0C14", "radial_glow": {"colors": ["#3B82F6", "#8B5CF6", "#06B6D4"], "centers": [[0.46, 0.40], [0.64, 0.52], [0.32, 0.50]], "radii": [0.54, 0.46, 0.42], "opacity": 0.34}}, LUMINA_ASSETS / "tool-4.png"),
+        ("conic_prism", "conic_prism", False, {"solid": "#FFFFFF", "conic_prism": {"colors": ["#2563EB", "#06B6D4", "#8B5CF6", "#EC4899"], "center": [0.5, 0.42], "opacity": 0.22, "inner_r": 0.08, "falloff": 0.54}}, X_ASSETS / "icon-encrypted-dms.png"),
+        ("contour_waves", "contour_waves", False, {"solid": "#FFFFFF", "contour_waves": {"color": "#10B981", "accent_color": "#0EA5E9", "lines": 8, "frequency": 3.0, "amplitude": 0.34, "width": 1.8, "opacity": 0.22, "angle": -14}}, REDDIT_ASSETS / "icon-saved.png"),
+        ("grid_perspective", "grid_perspective", True, {"solid": "#0A0E1A", "grid_perspective": {"color": "#60A5FA", "spacing": 34, "line_width": 1.5, "opacity": 0.26, "horizon_y": 0.36, "fade": 0.55}}, screens_dir / "ember_tool_2.png"),
+        ("glass_ribbons", "glass_ribbons", False, {"solid": "#FFFFFF", "glass_ribbons": {"color": "#4F46E5", "accent_color": "#06B6D4", "bands": 3, "angle": -22, "curve": 0.24, "sheen": 0.28, "opacity": 0.26}}, screens_dir / "ember_tool_4.png"),
+        ("radial_glow", "radial_glow", True, {"solid": "#0A0C14", "radial_glow": {"colors": ["#3B82F6", "#8B5CF6", "#06B6D4"], "centers": [[0.46, 0.40], [0.64, 0.52], [0.32, 0.50]], "radii": [0.54, 0.46, 0.42], "opacity": 0.34}}, screens_dir / "ember_tool_1.png"),
         ("halftone_bloom", "halftone_bloom", False, {"solid": "#FFFFFF", "halftone_bloom": {"color": "#E11D48", "spacing": 19, "max_radius": 4.8, "min_radius": 0.8, "center": [0.5, 0.42], "falloff": 0.52, "opacity": 0.24, "inner_clear": 0.14}}, screens_dir / "ember_tool_3.png"),
-        ("chromatic_mist", "chromatic_mist", False, {"solid": "#FFFFFF", "chromatic_mist": {"color": "#6366F1", "accent_color": "#38BDF8", "angle": 135, "softness": 0.68, "opacity": 0.28}}, LUMINA_ASSETS / "tool-1.png"),
+        ("chromatic_mist", "chromatic_mist", False, {"solid": "#FFFFFF", "chromatic_mist": {"color": "#6366F1", "accent_color": "#38BDF8", "angle": 135, "softness": 0.68, "opacity": 0.28}}, CAROUSEL_ASSETS / "fb-app-icon.png"),
         ("specular_arc", "specular_arc", True, {"solid": "#0B0D14", "specular_arc": {"color": "#3B82F6", "accent_color": "#FFFFFF", "center": [0.5, 1.08], "radius": 0.84, "thickness": 0.14, "opacity": 0.32, "span": 1.3}}, bentokit_icon_padded),
         (
             "composable_stack",
@@ -2199,13 +2200,13 @@ def build_board_4(screens_dir):
     W, H = 3600, 2200
     M = 48
     G = 24
-    brand_lumina = {
+    brand_fb = {
         "colors": {
-            "primary": "#1219ED",
-            "secondary": "#06B6D4",
-            "accent_gradient": ["#1219ED", "#3B82F6", "#06B6D4"],
+            "primary": "#0866FF",
+            "secondary": "#4998FF",
+            "accent_gradient": ["#0044C4", "#0866FF", "#4998FF"],
             "surface_light": "#FFFFFF",
-            "surface_dark": "#0E1018",
+            "surface_dark": "#18191A",
             "ink_light": INK_DARK,
             "ink_dark": INK_LIGHT,
         }
@@ -2221,13 +2222,13 @@ def build_board_4(screens_dir):
             "ink_dark": INK_LIGHT,
         }
     }
-    brand_kora = {
+    brand_reddit = {
         "colors": {
-            "primary": "#10B981",
-            "secondary": "#F59E0B",
-            "accent_gradient": ["#047857", "#10B981", "#F59E0B"],
+            "primary": "#FF4500",
+            "secondary": "#FF7833",
+            "accent_gradient": ["#D93200", "#FF4500", "#FF7833"],
             "surface_light": "#FFFFFF",
-            "surface_dark": "#0C1110",
+            "surface_dark": "#0B1416",
             "ink_light": INK_DARK,
             "ink_dark": INK_LIGHT,
         }
@@ -2247,7 +2248,7 @@ def build_board_4(screens_dir):
         "W": W,
     }
 
-    def make_kinds_tile(slot_id, rect, entry, brand=brand_lumina):
+    def make_kinds_tile(slot_id, rect, entry, brand=brand_fb):
         slot = {"id": slot_id, "rect": rect, "kinds": [entry["kind"]]}
         t = bento_kinds.build_tile(slot, entry, ctx, str(REPO_ROOT), str(lay_dir), brand=brand)
         t["radius"] = 38
@@ -2305,12 +2306,12 @@ def build_board_4(screens_dir):
                 "icon_gap": 24,
                 "label": "icon-grid (3x2)",
                 "sources": [
-                    str(LUMINA_ASSETS / "tool-1.png"),
-                    str(LUMINA_ASSETS / "tool-2.png"),
-                    str(LUMINA_ASSETS / "tool-3.png"),
-                    str(LUMINA_ASSETS / "tool-4.png"),
-                    str(LUMINA_ASSETS / "tool-5.png"),
-                    str(LUMINA_ASSETS / "tool-6.png"),
+                    str(CAROUSEL_ASSETS / "fb-app-icon.png"),
+                    str(CAROUSEL_ASSETS / "icon-events.png"),
+                    str(X_ASSETS / "x-app-icon.png"),
+                    str(X_ASSETS / "icon-bookmarks.png"),
+                    str(REDDIT_ASSETS / "reddit-app-icon.png"),
+                    str(REDDIT_ASSETS / "icon-upvotes.png"),
                 ],
                 "bg": {"solid": "#FFFFFF", "caustic_bands": {"color": "#2563EB", "accent_color": "#06B6D4", "opacity": 0.10}},
             },
@@ -2392,10 +2393,10 @@ def build_board_4(screens_dir):
                 "pair_layout": "staggered",
                 "pair_gap": 28,
                 "label": "render-pair (staggered)",
-                "bg": {"solid": "#FFFFFF", "chromatic_mist": {"color": "#10B981", "accent_color": "#06B6D4", "opacity": 0.14}},
-                "sources": [str(KORA_ASSETS / "ui-master-dial.png"), str(KORA_ASSETS / "ui-phase-scope.png")],
+                "bg": {"solid": "#FFFFFF", "chromatic_mist": {"color": "#0866FF", "accent_color": "#4998FF", "opacity": 0.14}},
+                "sources": [str(CAROUSEL_ASSETS / "card-page-1.png"), str(CAROUSEL_ASSETS / "card-insights-2.png")],
             },
-            brand=brand_kora,
+            brand=brand_fb,
         )
     )
     tiles.append(
@@ -2465,8 +2466,8 @@ def build_board_4(screens_dir):
                 "peek_bleed": 0.14,
                 "visual_frac": 0.56,
                 "label": "render-beside (peek edge)",
-                "bg": {"solid": "#FFFFFF", "radial_ticks": {"color": "#1219ED", "opacity": 0.10, "inner_r": 120, "outer_r": 210}},
-                "sources": [str(LUMINA_ASSETS / "ui-audio-bar.png")],
+                "bg": {"solid": "#FFFFFF", "radial_ticks": {"color": "#FF4500", "opacity": 0.10, "inner_r": 120, "outer_r": 210}},
+                "sources": [str(REDDIT_ASSETS / "ui-search.png")],
             },
         )
     )
@@ -2484,10 +2485,10 @@ def build_board_4(screens_dir):
                 "label": "pill-wall (2-row edge bleed)",
                 "bg": "#FFFFFF",
                 "sources": [
-                    str(LUMINA_ASSETS / "ui-search-pill.png"),
-                    str(KORA_ASSETS / "ui-spatial-bar.png"),
-                    str(LUMINA_ASSETS / "ui-toggle-pill.png"),
-                    str(LUMINA_ASSETS / "ui-focus-bar.png"),
+                    str(REDDIT_ASSETS / "ui-search.png"),
+                    str(CAROUSEL_ASSETS / "ui-memories.png"),
+                    str(CAROUSEL_ASSETS / "ui-messenger.png"),
+                    str(X_ASSETS / "ui-trends.png"),
                 ],
             },
         )
@@ -2504,9 +2505,9 @@ def build_board_4(screens_dir):
                 "label": "staggered-pills (R-L-R)",
                 "bg": "#FFFFFF",
                 "sources": [
-                    str(LUMINA_ASSETS / "ui-toggle-pill.png"),
-                    str(LUMINA_ASSETS / "ui-toggle-2.png"),
-                    str(LUMINA_ASSETS / "ui-toggle-3.png"),
+                    str(REDDIT_ASSETS / "ui-feed-1.png"),
+                    str(REDDIT_ASSETS / "ui-feed-2.png"),
+                    str(REDDIT_ASSETS / "ui-feed-3.png"),
                 ],
             },
         )
@@ -2518,12 +2519,12 @@ def build_board_4(screens_dir):
             {
                 "id": "vl-short-light",
                 "kind": "version-lockup",
-                "label": "Lumina 2.4.0",
+                "label": "Facebook 2026",
                 "sublabel": "version-lockup (short horizontal)",
                 "bg": "#FFFFFF",
-                "sources": [str(LUMINA_ASSETS / "app-icon.png")],
+                "sources": [str(CAROUSEL_ASSETS / "fb-app-icon.png")],
             },
-            brand=brand_lumina,
+            brand=brand_fb,
         )
     )
     tiles.append(
@@ -2548,12 +2549,12 @@ def build_board_4(screens_dir):
             {
                 "id": "vl-tall",
                 "kind": "version-lockup",
-                "label": "Kora 3.1.0",
+                "label": "reddit 2026",
                 "sublabel": "0.0 px vertical symmetry",
                 "bg": "#FFFFFF",
-                "sources": [str(KORA_ASSETS / "app-icon.png")],
+                "sources": [str(REDDIT_ASSETS / "reddit-app-icon.png")],
             },
-            brand=brand_kora,
+            brand=brand_reddit,
         )
     )
 
@@ -2830,28 +2831,28 @@ def build_board_6(screens_dir):
 
     targets = [
         {
-            "key": "lumina",
-            "title": "Lumina Brand Package",
-            "src_badge": "--package examples/lumina",
-            "ingest_args": ["--package", str(REPO_ROOT / "examples" / "lumina")],
-            "hw_slot": "macbook-pro",
-            "screen": screens_dir / "macbook_silver.png",
-            "cutout": "proled",
-            "hero_word": "Lumina 2",
+            "key": "reddit",
+            "title": "Reddit Brand Package",
+            "src_badge": "--package examples/reddit",
+            "ingest_args": ["--package", str(REPO_ROOT / "examples" / "reddit")],
+            "hw_slot": "imac",
+            "screen": screens_dir / "desktop_orange.png",
+            "cutout": "notchless",
+            "hero_word": "reddit",
             "hero_recipe_override": "glass-milky",
             "hero_mood_override": "vivid",
         },
         {
-            "key": "kora",
-            "title": "Kora Audio Package",
-            "src_badge": "--package examples/kora",
-            "ingest_args": ["--package", str(REPO_ROOT / "examples" / "kora")],
-            "hw_slot": "imac",
-            "screen": screens_dir / "desktop_green.png",
-            "cutout": "notchless",
-            "hero_word": "Kora 3",
-            "hero_recipe_override": "glass-milky",
-            "hero_mood_override": "vivid",
+            "key": "x",
+            "title": "X Dark Brand Package",
+            "src_badge": "--package examples/x",
+            "ingest_args": ["--package", str(REPO_ROOT / "examples" / "x")],
+            "hw_slot": "macbook-pro",
+            "screen": screens_dir / "macbook_midnight.png",
+            "cutout": "proled",
+            "hero_word": "X Pro",
+            "hero_recipe_override": "glass-obsidian",
+            "hero_mood_override": "obsidian",
         },
         {
             "key": "calculator",

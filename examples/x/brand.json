@@ -1,0 +1,40 @@
+{
+  "name": "X",
+  "theme": "dark",
+  "hero_word": "X",
+  "version": "2026",
+  "channel": "Everything app",
+  "social_handle": "@X",
+  "colors": {
+    "field": "#000000",
+    "surface_light": "#12161C",
+    "surface_dark": "#0A0D12",
+    "ink_light": "#FFFFFF",
+    "ink_dark": "#FFFFFF",
+    "accent": "#1D9BF0",
+    "accent_gradient": ["#FFFFFF", "#58B8F8", "#1D9BF0"]
+  },
+  "typography": {
+    "display": "SF Pro",
+    "hero_weight": "semibold"
+  },
+  "assets": {
+    "icon": "assets/x-app-icon.png",
+    "hero_recipe": "glass-milky"
+  },
+  "proper_nouns": [
+    "X",
+    "X Pro",
+    "Grok",
+    "Spaces",
+    "Articles",
+    "DMs",
+    "API",
+    "4K",
+    "Live",
+    "Video",
+    "Communities",
+    "Bookmarks",
+    "Pro"
+  ]
+}

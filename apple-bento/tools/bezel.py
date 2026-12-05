@@ -85,7 +85,7 @@ def make_screen_mask(bw, bh, radius, corner_radii=None):
     return smask
 
 
-def render_bezel_image(screen_path, bezel_name, screenshot_cutout=None, anchor='top', bezels=None):
+def render_bezel_image(screen_path, bezel_name, screenshot_cutout=None, anchor='top', fit='auto', bezels=None):
     """Validate cutout compatibility and composite a screenshot cleanly into its hardware bezel.
 
     Returns (trimmed_rgba_image, meta_dict).
@@ -119,14 +119,32 @@ def render_bezel_image(screen_path, bezel_name, screenshot_cutout=None, anchor='
     bw = min(bezel_img.width - bx, sw + 2 * bleed)
     bh = min(bezel_img.height - by, sh + 2 * bleed)
 
-    # Aspect-fill (cover) screenshot cleanly edge-to-edge into the screen opening
-    scale = max(bw / scr.width, bh / scr.height)
-    dw = round(scr.width * scale)
-    dh = round(scr.height * scale)
-    scr_fit = scr.resize((dw, dh), Image.LANCZOS)
-    cx = (dw - bw) // 2
-    cy = 0 if anchor == 'top' else (dh - bh) // 2
-    scr_crop = scr_fit.crop((cx, cy, cx + bw, cy + bh))
+    # Aspect-fit screenshot cleanly into the screen opening.
+    # In 'auto' mode, if a macOS desktop capture (e.g. 16:10 = 1.60 AR) is slightly wider than a
+    # MacBook Pro 16" opening (1.546 AR, <= 8% delta), fit width-first so the left Apple/app icon
+    # and right menu-bar clock are NEVER cropped off, extending the bottom edge seamlessly if needed.
+    scr_ar = scr.width / scr.height
+    hole_ar = bw / bh
+    if fit == 'width' or (fit == 'auto' and anchor == 'top' and 1.0 < scr_ar / hole_ar <= 1.08):
+        dw = bw
+        dh = round(bw / scr_ar)
+        scr_fit = scr.resize((dw, dh), Image.LANCZOS)
+        if dh >= bh:
+            scr_crop = scr_fit.crop((0, 0, bw, bh))
+        else:
+            scr_crop = Image.new('RGBA', (bw, bh), (0, 0, 0, 255))
+            scr_crop.paste(scr_fit, (0, 0))
+            last_row = scr_fit.crop((0, dh - 1, bw, dh))
+            for y_fill in range(dh, bh):
+                scr_crop.paste(last_row, (0, y_fill))
+    else:
+        scale = max(bw / scr.width, bh / scr.height)
+        dw = round(scr.width * scale)
+        dh = round(scr.height * scale)
+        scr_fit = scr.resize((dw, dh), Image.LANCZOS)
+        cx = (dw - bw) // 2
+        cy = 0 if anchor == 'top' else (dh - bh) // 2
+        scr_crop = scr_fit.crop((cx, cy, cx + bw, cy + bh))
 
     # Continuous rounded screen mask (symmetric or asymmetric per-corner radii)
     smask = make_screen_mask(bw, bh, radius, corner_radii)
@@ -144,8 +162,10 @@ def render_bezel_image(screen_path, bezel_name, screenshot_cutout=None, anchor='
 
 
 def composite_bezel(screen_path, out_png, bezel_name, screenshot_cutout=None,
-                    tilt='none', target_width=0, pad=24, anchor='top'):
-    canvas, meta = render_bezel_image(screen_path, bezel_name, screenshot_cutout=screenshot_cutout, anchor=anchor)
+                    tilt='none', target_width=0, pad=24, anchor='top', fit='auto'):
+    canvas, meta = render_bezel_image(
+        screen_path, bezel_name, screenshot_cutout=screenshot_cutout, anchor=anchor, fit=fit
+    )
     bezel_cutout = meta['cutout_type']
 
     if target_width is not None and target_width > 0 and target_width < canvas.width:
@@ -397,6 +417,8 @@ def main():
     p_c.add_argument('--pad', type=int, default=24, help='Outer transparent alpha=0 ring padding')
     p_c.add_argument('--anchor', default='top', choices=['top', 'center'],
                      help='Vertical crop anchor when aspect-filling screen (top keeps menu bar / notch aligned)')
+    p_c.add_argument('--fit', default='auto', choices=['auto', 'cover', 'width'],
+                     help='Fit mode: auto preserves symmetric left/right menu-bar edges within 8%% AR delta')
 
     p_d = sub.add_parser('composite-duo', help='Composite two real screenshots into a studio paired hardware mockup')
     p_d.add_argument('screen_left', help='Path to left / rear screenshot PNG/WEBP')
@@ -423,7 +445,7 @@ def main():
     if a.cmd == 'list':
         cmd_list(family=a.family or None, as_json=a.json)
     elif a.cmd == 'composite':
-        composite_bezel(a.screen, a.out, a.bezel, a.screenshot_cutout or None, a.tilt, a.width, a.pad, a.anchor)
+        composite_bezel(a.screen, a.out, a.bezel, a.screenshot_cutout or None, a.tilt, a.width, a.pad, a.anchor, a.fit)
     elif a.cmd == 'composite-duo':
         composite_duo(
             a.screen_left, a.screen_right, a.out,

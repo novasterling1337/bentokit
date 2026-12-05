@@ -54,7 +54,7 @@ Rotate templates across releases (`macos`, `ios`, `ipados`, `tvos`, `visionos`, 
 | R20 | Split beside tile | 1 real UI render anchored right or left (`visual_side`, `visual_frac`, optional `peek_edge`) with label centered in the opposite half | `render-beside` |
 | R21 | Multi-row pill wall | Multi-row staggered UI pills bleeding off both left and right tile edges above label (`rows`, `row_gap`, `pill_gap`, `peek_bleed`) | `pill-wall` |
 | R22 | Native spotlight crop | Native-resolution (`<= 1:1`, never upscaled) focal detail crop around `focus: [fx, fy]` peeking cleanly with label breathing room | `spotlight-crop` |
-| Hero | Liquid Glass wordmark | Brand + major version (e.g. `"Lumina 2"`) in calibrated `.glassEffect(.regular)`, vertically centred (`capmid=0.49`) over hero wallpaper | `hero` |
+| Hero | Liquid Glass wordmark | Brand + major version (e.g. `"Droppy 10"` or `"reddit"`) in calibrated `.glassEffect(.regular)`, vertically centred (`capmid=0.49`) over hero wallpaper | `hero` |
 
 ## 4. 4-Step Composable Tile Background Pipeline (`bin/compose`)
 

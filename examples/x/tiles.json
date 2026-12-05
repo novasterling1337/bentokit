@@ -1,0 +1,354 @@
+[
+  {
+    "id": "hero",
+    "slot": "hero",
+    "kind": "hero",
+    "sources": [
+      "work-{profile}/hero.png"
+    ]
+  },
+  {
+    "id": "grok",
+    "slot": "l1",
+    "label": "Grok",
+    "kind": "render-peek",
+    "peek": "bottom-right",
+    "label_pos": "top",
+    "peek_width_frac": 0.90,
+    "peek_height_frac": 1.00,
+    "peek_cut_x": 64,
+    "peek_cut_y": 54,
+    "shadow": false,
+    "bg": "#12161C",
+    "sources": [
+      {
+        "image": "assets/ui-grok.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 15
+      }
+    ]
+  },
+  {
+    "id": "version",
+    "slot": "l2",
+    "label": "X",
+    "sublabel": "Everything app",
+    "kind": "version-lockup",
+    "bg": "#12161C",
+    "sources": [
+      {
+        "image": "assets/x-app-icon.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "encrypted-dms",
+    "slot": "l3",
+    "label": "Encrypted DMs",
+    "kind": "icon",
+    "bg": {
+      "radial_ticks": {
+        "base": "#12161C",
+        "color": "#1D9BF0",
+        "count": 60,
+        "major_every": 5,
+        "inner_r": 148,
+        "outer_r": 236,
+        "minor_width": 1.6,
+        "major_width": 3.0,
+        "opacity": 0.24,
+        "center": [0.5, 0.42],
+        "falloff": 0.30
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/icon-encrypted-dms.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "live-spaces",
+    "slot": "l4",
+    "label": "Live Spaces",
+    "kind": "render-peek",
+    "peek": "bottom",
+    "label_pos": "top",
+    "peek_width_frac": 0.66,
+    "peek_cut": 205,
+    "shadow": false,
+    "bg": {
+      "sonic_arcs": {
+        "base": "#12161C",
+        "color": "#1D9BF0",
+        "center": [0.5, 0.72],
+        "count": 4,
+        "spacing": 52,
+        "width": 12,
+        "opacity": 0.20,
+        "start": 130,
+        "spread": 40
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/device-iphone.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "creator-payouts",
+    "slot": "l5",
+    "label": "Creator payouts",
+    "kind": "render-float",
+    "shadow": false,
+    "bg": {
+      "pulse_rings": {
+        "base": "#0A0D12",
+        "color": "#1D9BF0",
+        "center": [0.5, 0.40],
+        "count": 5,
+        "spacing": 72,
+        "width": 24,
+        "opacity": 0.20,
+        "start": 94,
+        "glow": 0.26
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/ui-payouts.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 16
+      }
+    ]
+  },
+  {
+    "id": "x-pro",
+    "slot": "c1",
+    "label": "X Pro",
+    "kind": "render-peek",
+    "peek": "bottom",
+    "label_pos": "top",
+    "peek_width_frac": 0.72,
+    "peek_cut": 205,
+    "shadow": false,
+    "bg": {
+      "dot_matrix": {
+        "base": "#12161C",
+        "color": "#1D9BF0",
+        "spacing": 26,
+        "dot_radius": 2.4,
+        "opacity": 0.16,
+        "center": [0.5, 0.62],
+        "falloff": 0.48
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/device-macbook.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "trends",
+    "slot": "c2",
+    "label": "Real-time trends",
+    "kind": "render-float",
+    "shadow": false,
+    "bg": {
+      "dot_matrix": {
+        "base": "#12161C",
+        "color": "#8B98A5",
+        "spacing": 24,
+        "dot_radius": 2.0,
+        "opacity": 0.14,
+        "center": [0.5, 0.42],
+        "falloff": 0.46
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/ui-trends.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 18
+      }
+    ]
+  },
+  {
+    "id": "shortcuts",
+    "slot": "c3",
+    "label": "Keyboard shortcuts",
+    "kind": "wall-float",
+    "shadow": false,
+    "bg": {
+      "linear": {
+        "angle": 148,
+        "stops": ["#0D63AE", "#1D9BF0", "#0C4880"]
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/ui-shortcuts.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "analytics",
+    "slot": "c4",
+    "label": "Creator analytics",
+    "kind": "render-peek",
+    "peek": "top-right",
+    "label_pos": "bottom",
+    "peek_width_frac": 1.12,
+    "peek_height_frac": 1.24,
+    "peek_cut_x": 115,
+    "peek_cut_y": 118,
+    "shadow": false,
+    "bg": "#12161C",
+    "sources": [
+      {
+        "image": "assets/ui-analytics-3d.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "communities",
+    "slot": "r1",
+    "label": "Communities",
+    "kind": "staggered-pills",
+    "pill_width_frac": 1.04,
+    "pill_gap": 28,
+    "peek_bleed": 0.14,
+    "shadow": false,
+    "bg": "#12161C",
+    "sources": [
+      {
+        "image": "assets/ui-pill-1.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 16
+      },
+      {
+        "image": "assets/ui-pill-2.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 16
+      },
+      {
+        "image": "assets/ui-pill-3.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 16
+      }
+    ]
+  },
+  {
+    "id": "video-live",
+    "slot": "r2",
+    "label": "4K Video and Live",
+    "kind": "render-float",
+    "shadow": false,
+    "bg": {
+      "caustic_bands": {
+        "base": "#0A0D12",
+        "color": "#1D9BF0",
+        "accent_color": "#8B98A5",
+        "angle": -26,
+        "bands": 3,
+        "opacity": 0.24,
+        "curve": 0.20
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/ui-video.png",
+        "render_scale": 3,
+        "native": true,
+        "min_text_pt": 16
+      }
+    ]
+  },
+  {
+    "id": "articles",
+    "slot": "r3",
+    "label": "Articles",
+    "kind": "render-peek",
+    "peek": "bottom-right",
+    "label_pos": "top",
+    "peek_width_frac": 0.94,
+    "peek_height_frac": 1.06,
+    "peek_cut_x": 100,
+    "peek_cut_y": 82,
+    "shadow": false,
+    "bg": {
+      "mesh": {
+        "colors": ["#1D9BF0", "#0E6BB8", "#124E8A", "#0A2B4E"],
+        "points": [[0.14, 0.18], [0.86, 0.22], [0.20, 0.84], [0.85, 0.86]]
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/device-xdr.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "bookmarks",
+    "slot": "r4",
+    "label": "Bookmarks",
+    "kind": "icon",
+    "bg": {
+      "rings": {
+        "base": "#12161C",
+        "color": "#1D9BF0",
+        "center": [0.5, 0.42],
+        "count": 7,
+        "spacing": 38,
+        "width": 14,
+        "opacity": 0.16,
+        "start": 88,
+        "falloff": 0.25
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/icon-bookmarks.png",
+        "min_text_pt": 0
+      }
+    ]
+  },
+  {
+    "id": "api-v2",
+    "slot": "r5",
+    "label": "API v2",
+    "kind": "icon-row",
+    "bg": {
+      "caustic_bands": {
+        "base": "#12161C",
+        "color": "#1D9BF0",
+        "accent_color": "#8B98A5",
+        "angle": -24,
+        "bands": 3,
+        "opacity": 0.18,
+        "curve": 0.18
+      }
+    },
+    "sources": [
+      {
+        "image": "assets/api-glyph-row.png",
+        "min_text_pt": 0
+      }
+    ]
+  }
+]
